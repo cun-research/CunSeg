@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+node_modules/
+# The recommended production model in models/ IS tracked (small, ~2MB).
+examples/rust/target/
+examples/rust/Cargo.lock
+examples/csharp/bin/
+examples/csharp/obj/
+examples/java/lib/
+examples/java/build/

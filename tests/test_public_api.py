@@ -1,0 +1,258 @@
+"""Public CunSeg tests: featurization contract (no model needed) +
+shipped-model behavior (skipped until models/ is populated by a release)."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+from cunseg.features import (
+    Vocab,
+    encode_batch,
+    split_syllables,
+    split_syllables_with_offsets,
+)
+from cunseg.infer import decode_words
+
+PUBLIC = Path(__file__).resolve().parent.parent
+HAS_MODEL = (PUBLIC / "models" / "cun-seg.onnx").exists()
+
+def test_split_matches_contract():
+    assert split_syllables("Học sinh đi học, bằng xe đạp.") == \
+        ["Học", "sinh", "đi", "học", ",", "bằng", "xe", "đạp", "."]
+
+def test_offsets_reconstruct_tokens():
+    text = "Học sinh đi học, bằng xe đạp."
+    triples = split_syllables_with_offsets(text)
+    assert [s for s, _, _ in triples] == split_syllables(text)
+    for syl, a, b in triples:
+        assert text[a:b] == syl
+
+def test_decode_forces_punct_boundaries():
+    assert decode_words(["xe", "đạp", ".", "đi"], [0, 1, 1, 1]) == ["xe_đạp", ".", "đi"]
+
+def test_encode_shapes_and_oov_bucket():
+    v = Vocab.from_dict({"syll": {"học": 1, "sinh": 2}, "chars": {"h": 1},
+                         "hash_buckets": 64, "max_chars": 16})
+    syll, chars, cmask, feats, mask = encode_batch([["học", "chưa_thấy"]], v)
+    assert syll.shape == (1, 2) and syll[0, 1] >= 3  # OOV -> hash bucket region
+    assert mask[0, :, 0].tolist() == [1.0, 1.0]
+
+@pytest.mark.skipif(not HAS_MODEL, reason="models/cun-seg.onnx not populated (release pending)")
+def test_shipped_model_end_to_end():
+    from cunseg import Segmenter
+    seg = Segmenter(model_dir=PUBLIC / "models")
+    try:
+        words = seg.segment_words("Học sinh đi học bằng xe đạp.")
+        assert [s for w in words for s in w.split("_")] == \
+            split_syllables("Học sinh đi học bằng xe đạp.")
+        assert words[-1] == "."
+        spans = seg.segment_offsets("Học sinh đi học.")
+        assert spans[0].text == words[0] and spans[0].start == 0
+        info = seg.model_info()
+        assert info["bytes"] > 0 and len(info["sha256"]) == 64
+        assert seg.segment_batch(["xe đạp mới"])[0] == seg.segment("xe đạp mới")
+    finally:
+        seg.close()
+
+@pytest.mark.skipif(not (PUBLIC / "tests" / "golden.json").exists(),
+                    reason="golden.json generated at release time")
+def test_golden_vectors():
+    from cunseg import Segmenter
+    seg = Segmenter(model_dir=PUBLIC / "models", mode="neural")
+    seg_nat = Segmenter(model_dir=PUBLIC / "models", mode="native")
+    try:
+        cases = json.loads((PUBLIC / "tests" / "golden.json").read_text(encoding="utf-8"))
+        for case in cases:
+            assert [s for s, _, _ in split_syllables_with_offsets(case["text"])] == case["syllables"]
+            assert seg.segment_words(case["text"]) == case["words"], case["text"]
+            if "words_native" in case:
+                assert seg_nat.segment_words(case["text"]) == case["words_native"], case["text"]
+    finally:
+        seg.close()
+        seg_nat.close()
+
+
+def test_explicit_missing_model_path_is_error_not_fallback(tmp_path):
+    from cunseg import Segmenter
+    with pytest.raises(FileNotFoundError):
+        Segmenter(model_path=str(tmp_path / "nope.onnx"))
+
+
+HAS_NATIVE = (PUBLIC / "models" / "cun-seg.bin").exists()
+
+@pytest.mark.skipif(not HAS_NATIVE, reason="models/cun-seg.bin not populated (release pending)")
+def test_native_mode_shipped_asset():
+    from cunseg import Segmenter
+    from cunseg.native import NativeRDR
+    seg = Segmenter(model_dir=PUBLIC / "models", mode="native")
+    try:
+        assert seg.segment("Học sinh đi học bằng xe đạp.") == "Học_sinh đi học bằng xe_đạp ."
+        text = "Học sinh đi học."
+        spans = seg.segment_offsets(text)
+        assert all(text[sp.start:sp.end].replace(" ", "_") == sp.text for sp in spans)
+        assert seg.model_info()["mode"] == "native"
+    finally:
+        seg.close()
+    nat = NativeRDR(PUBLIC / "models" / "cun-seg.bin")
+    assert nat.segment("hà nội là thủ đô của việt nam") == "hà_nội là thủ_đô của việt_nam"
+
+
+@pytest.mark.skipif(not HAS_NATIVE, reason="models/cun-seg.bin not populated (release pending)")
+def test_native_nfd_input_same_as_nfc():
+    import unicodedata
+    from cunseg.native import NativeRDR
+    nat = NativeRDR(PUBLIC / "models" / "cun-seg.bin")
+    text = "Học sinh đi học bằng xe đạp ở Hà Nội."
+    nfd = unicodedata.normalize("NFD", text)
+    assert nat.segment(nfd) == nat.segment(text) == "Học_sinh đi học bằng xe_đạp ở Hà_Nội ."
+    assert [sp.text for sp in nat.segment_offsets(nfd)] == [sp.text for sp in nat.segment_offsets(text)]
+
+
+def test_van_hoa_regression_default_native():
+    """Case người dùng báo: văn hóa (tiếng hiện đại) phải gộp như teacher.
+
+    Mặc định (auto) dùng native khi có cun-seg.bin; neural thuần tuỳ phiên bản
+    có thể tách — regression này chốt hành vi mặc định của bản phát hành.
+    """
+    if not HAS_NATIVE:
+        pytest.skip("models/cun-seg.bin not populated (release pending)")
+    from cunseg import Segmenter
+    seg = Segmenter(model_dir=PUBLIC / "models")  # auto
+    try:
+        assert seg.segment("cuốn sách này viết về văn hóa dân tộc việt nam") == \
+            "cuốn sách này viết về văn_hoá dân_tộc việt_nam"
+        assert seg.segment("cuốn sách này viết về văn hoá dân tộc việt nam") == \
+            "cuốn sách này viết về văn_hoá dân_tộc việt_nam"
+    finally:
+        seg.close()
+
+
+def test_neural_van_hoa_boundary_and_normalize_surface():
+    if not HAS_MODEL:
+        pytest.skip("models/cun-seg.onnx not populated (release pending)")
+    from cunseg import Segmenter
+    seg = Segmenter(model_dir=PUBLIC / "models", mode="neural")
+    try:
+        # neural v3: biên đúng (gộp), bề mặt giữ nguyên như input
+        assert seg.segment("cuốn sách này viết về văn hóa dân tộc việt nam") == \
+            "cuốn sách này viết về văn_hóa dân_tộc việt_nam"
+    finally:
+        seg.close()
+    seg2 = Segmenter(model_dir=PUBLIC / "models", mode="neural", normalize_surface=True)
+    try:
+        assert seg2.segment("cuốn sách này viết về văn hóa dân tộc việt nam") == \
+            "cuốn sách này viết về văn_hoá dân_tộc việt_nam"
+    finally:
+        seg2.close()
+
+
+def test_native_normalizer_variants_and_long_text():
+    if not HAS_NATIVE:
+        pytest.skip("models/cun-seg.bin not populated (release pending)")
+    from cunseg import Segmenter
+    seg = Segmenter(model_dir=PUBLIC / "models", mode="native")
+    try:
+        assert seg.segment("sức khỏe của người dân được cải thiện") == \
+            "sức_khoẻ của người_dân được cải_thiện"
+        assert seg.segment("hóa học là môn học khó") == "hoá_học là môn_học khó"
+        long_text = " ".join(["học sinh đi học bằng xe đạp đến trường vào buổi sáng"] * 20)
+        words = seg.segment_words(long_text)
+        flat = [s for w in words for s in w.split("_")]
+        assert flat == long_text.split()
+        assert seg.segment("") == ""
+        assert seg.segment("   ") == ""
+    finally:
+        seg.close()
+
+
+@pytest.mark.skipif(not HAS_NATIVE, reason="models/cun-seg.bin not populated (release pending)")
+def test_native_golden_conformance():
+    """Native phải tái tạo đúng nhãn teacher (VnCoreNLP/RDR) trên toàn bộ
+    golden — kể cả các ca lấy từ corpus CunLM thật (626k mẫu; bản prepare
+    bằng native và bằng teacher cho file .bin giống hệt từng byte)."""
+    from cunseg.native import NativeRDR
+    nat = NativeRDR(PUBLIC / "models" / "cun-seg.bin")
+    cases = json.loads((PUBLIC / "tests" / "golden.json").read_text(encoding="utf-8"))
+    assert cases, "golden.json rỗng"
+    for case in cases:
+        # schema mới: words_native tường minh; schema cũ: words chính là native
+        assert nat.segment_words(case["text"]) == case.get("words_native", case["words"]), case["text"]
+
+
+@pytest.mark.skipif(not HAS_NATIVE, reason="models/cun-seg.bin not populated (release pending)")
+def test_rust_core_golden_parity(tmp_path):
+    """Rust core (bin/ Linux x86-64 đi kèm) phải khớp nhãn teacher trên cùng
+    golden — một asset, hai engine, cùng kết quả."""
+    import subprocess
+    import sys as _sys
+    binary = PUBLIC / "native-core" / "bin" / "cun-seg-linux-x86_64"
+    if not _sys.platform.startswith("linux") or not binary.exists():
+        pytest.skip("Rust core binary đi kèm chỉ có bản Linux x86-64")
+    cases = json.loads((PUBLIC / "tests" / "golden.json").read_text(encoding="utf-8"))
+    inp, outp = tmp_path / "in.txt", tmp_path / "out.txt"
+    inp.write_text("\n".join(c["text"] for c in cases) + "\n", encoding="utf-8")
+    subprocess.run([str(binary), str(PUBLIC / "models" / "cun-seg.bin"),
+                    str(inp), str(outp)], check=True, timeout=180)
+    got = outp.read_text(encoding="utf-8").splitlines()
+    assert got == [" ".join(c.get("words_native", c["words"])) for c in cases]
+
+
+HAS_LITE = (PUBLIC / "models" / "cun-seg-lite.onnx").exists()
+HAS_VOCAB_LITE = (PUBLIC / "models" / "vocab-lite.json").exists()
+
+@pytest.mark.skipif(not (HAS_LITE and HAS_VOCAB_LITE), reason="lite profile chưa được đóng gói")
+def test_lite_profile_uses_own_vocab():
+    from cunseg import Segmenter
+    text = "học sinh này đến từ trường đại học ở hà nội, hôm nay zxqwv đi học"
+    seg = Segmenter(model_dir=PUBLIC / "models", mode="neural", profile="lite")
+    try:
+        words = seg.segment_words(text)
+        assert [s for w in words for s in w.split("_")] == split_syllables(text)
+        assert seg.model_info()["profile"] == "lite"
+    finally:
+        seg.close()
+    # model_path trỏ thẳng file lite cũng phải tự tìm vocab-lite.json
+    seg2 = Segmenter(model_path=PUBLIC / "models" / "cun-seg-lite.onnx", mode="neural")
+    try:
+        assert seg2.segment_words(text) == words
+    finally:
+        seg2.close()
+
+@pytest.mark.skipif(not (PUBLIC / "models" / "cun-seg-max.onnx").exists(), reason="max (fp32) chưa được đóng gói")
+def test_fp32_profile_matches_int8_boundaries():
+    from cunseg import Segmenter
+    text = "cô ấy đang nghiên cứu văn hóa dân tộc ở trường đại học"
+    a = Segmenter(model_dir=PUBLIC / "models", mode="neural", profile="balanced")
+    b = Segmenter(model_dir=PUBLIC / "models", mode="neural", profile="max")
+    try:
+        wa, wb = a.segment_words(text), b.segment_words(text)
+        # fp32 vs int8 có thể lệch tối đa ở ca biên hiếm; câu mẫu này phải khớp
+        assert wa == wb, (wa, wb)
+    finally:
+        a.close(); b.close()
+        del a, b
+
+def test_unknown_profile_is_error():
+    from cunseg import Segmenter
+    with pytest.raises(ValueError):
+        Segmenter(mode="neural", profile="gigantic")
+
+
+@pytest.mark.skipif(not (PUBLIC / "models" / "cun-seg.onnx").exists(), reason="model chưa đóng gói")
+def test_offsets_with_underscore_syllable():
+    from cunseg import Segmenter
+    text = "biến my_var là số nguyên"
+    with Segmenter(model_dir=PUBLIC / "models", mode="neural") as s:
+        spans = s.segment_offsets(text)
+        assert spans and all(text[x.start:x.end].replace(" ", "_") == x.text for x in spans)
+        assert any(x.text.endswith("my_var") or x.text == "my_var" for x in spans)
+
+
+def test_split_keeps_percent_and_abbrev_dot_attached():
+    from cunseg.features import split_syllables
+    assert split_syllables("tăng 12,5%, lên") == ["tăng", "12,5%", ",", "lên"]
+    assert split_syllables("TP. Hồ Chí Minh v.v. và 100%.") == ["TP.", "Hồ", "Chí", "Minh", "v.v.", "và", "100%", "."]
+    assert split_syllables("**quan trọng**: `x` #tag C#") == ["**", "quan", "trọng", "**:", "`", "x", "`", "#", "tag", "C#"]
+    assert decode_words(["TP.", "Hồ", "Chí"], [0, 1, 1]) == ["TP.", "Hồ_Chí"]  # sau dấu dính luôn là từ mới

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cunseg"
+version = "1.0.0"
+description = "CunSeg: portable Vietnamese word segmentation — ONNX model first, optional Python wrapper"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0 (wrapper code); model weights: see MODEL_LICENSE.md" }
+dependencies = ["numpy>=1.26", "onnxruntime>=1.17"]
+
+[project.scripts]
+cunseg = "cunseg.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cunseg = ["models/*.onnx", "models/*.json", "models/*.bin"]

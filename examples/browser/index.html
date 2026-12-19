@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CunSeg in the browser (onnxruntime-web)</title>
+<!--
+  Example integration — NOT verified in a browser in release QA yet.
+  Serve the repository root statically, e.g.:
+      python3 -m http.server 8000
+  then open http://localhost:8000/examples/browser/
+  Featurization is imported from ../node/featurize.mjs (single source of
+  truth for the JS contract); only the ONNX session differs here.
+-->
+<h1>CunSeg — browser demo</h1>
+<p><label>Text: <input id="t" size="70" value="hà nội là thủ đô của việt nam"></label>
+<button id="go">Segment</button></p>
+<pre id="out"></pre>
+<script type="module">
+import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.0/dist/ort.web.min.mjs";
+import { chunkSyllables, decodeWords, encodeBatch, splitSyllables } from "../node/featurize.mjs";
+
+const base = new URL("../../models/", import.meta.url);
+const vocab = await (await fetch(new URL("vocab.json", base))).json();
+const bytes = await (await fetch(new URL("cun-seg.onnx", base))).arrayBuffer();
+const session = await ort.InferenceSession.create(bytes, {
+  executionProviders: ["wasm"],
+  // Serve ort-wasm-simd-threaded.wasm same-origin to enable threads:
+  // wasmPaths: new URL("../../node_modules/onnxruntime-web/dist/", import.meta.url).href,
+});
+
+async function segment(text) {
+  const sylls = splitSyllables(text);
+  if (!sylls.length) return [];
+  const labels = [];
+  for (const chunk of chunkSyllables(sylls)) {          // batch=1 per chunk (contract)
+    const { syll, chars, cmask, feat, mask, T, maxChars, featDim } = encodeBatch([chunk], vocab);
+    const out = await session.run({
+      syll_ids: new ort.Tensor("int64", syll, [1, T]),
+      char_ids: new ort.Tensor("int64", chars, [1, T, maxChars]),
+      char_mask: new ort.Tensor("float32", cmask, [1, T, maxChars]),
+      feats: new ort.Tensor("float32", feat, [1, T, featDim]),
+      mask: new ort.Tensor("float32", mask, [1, T, 1]),
+    });
+    const logits = out.logits.data;
+    for (let t = 0; t < chunk.length; t++) labels.push(logits[t * 2 + 1] > logits[t * 2] ? 1 : 0);
+  }
+  return decodeWords(sylls, labels);
+}
+
+document.getElementById("go").onclick = async () => {
+  const words = await segment(document.getElementById("t").value);
+  document.getElementById("out").textContent = words.join(" ");
+};
+</script>

@@ -1,0 +1,4828 @@
+[
+ {
+  "text": "hà nội là thủ đô của việt nam",
+  "syllables": [
+   "hà",
+   "nội",
+   "là",
+   "thủ",
+   "đô",
+   "của",
+   "việt",
+   "nam"
+  ],
+  "words": [
+   "hà_nội",
+   "là",
+   "thủ_đô",
+   "của",
+   "việt_nam"
+  ],
+  "words_native": [
+   "hà_nội",
+   "là",
+   "thủ_đô",
+   "của",
+   "việt_nam"
+  ],
+  "spans": [
+   {
+    "text": "hà_nội",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "text": "là",
+    "start": 7,
+    "end": 9
+   },
+   {
+    "text": "thủ_đô",
+    "start": 10,
+    "end": 16
+   },
+   {
+    "text": "của",
+    "start": 17,
+    "end": 20
+   },
+   {
+    "text": "việt_nam",
+    "start": 21,
+    "end": 29
+   }
+  ]
+ },
+ {
+  "text": "học sinh đi học bằng xe đạp",
+  "syllables": [
+   "học",
+   "sinh",
+   "đi",
+   "học",
+   "bằng",
+   "xe",
+   "đạp"
+  ],
+  "words": [
+   "học_sinh",
+   "đi",
+   "học",
+   "bằng",
+   "xe_đạp"
+  ],
+  "words_native": [
+   "học_sinh",
+   "đi",
+   "học",
+   "bằng",
+   "xe_đạp"
+  ],
+  "spans": [
+   {
+    "text": "học_sinh",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "text": "đi",
+    "start": 9,
+    "end": 11
+   },
+   {
+    "text": "học",
+    "start": 12,
+    "end": 15
+   },
+   {
+    "text": "bằng",
+    "start": 16,
+    "end": 20
+   },
+   {
+    "text": "xe_đạp",
+    "start": 21,
+    "end": 27
+   }
+  ]
+ },
+ {
+  "text": "sáng nay tôi ăn bánh mì ở cửa hàng gần nhà",
+  "syllables": [
+   "sáng",
+   "nay",
+   "tôi",
+   "ăn",
+   "bánh",
+   "mì",
+   "ở",
+   "cửa",
+   "hàng",
+   "gần",
+   "nhà"
+  ],
+  "words": [
+   "sáng",
+   "nay",
+   "tôi",
+   "ăn",
+   "bánh_mì",
+   "ở",
+   "cửa_hàng",
+   "gần",
+   "nhà"
+  ],
+  "words_native": [
+   "sáng",
+   "nay",
+   "tôi",
+   "ăn",
+   "bánh_mì",
+   "ở",
+   "cửa_hàng",
+   "gần",
+   "nhà"
+  ],
+  "spans": [
+   {
+    "text": "sáng",
+    "start": 0,
+    "end": 4
+   },
+   {
+    "text": "nay",
+    "start": 5,
+    "end": 8
+   },
+   {
+    "text": "tôi",
+    "start": 9,
+    "end": 12
+   },
+   {
+    "text": "ăn",
+    "start": 13,
+    "end": 15
+   },
+   {
+    "text": "bánh_mì",
+    "start": 16,
+    "end": 23
+   },
+   {
+    "text": "ở",
+    "start": 24,
+    "end": 25
+   },
+   {
+    "text": "cửa_hàng",
+    "start": 26,
+    "end": 34
+   },
+   {
+    "text": "gần",
+    "start": 35,
+    "end": 38
+   },
+   {
+    "text": "nhà",
+    "start": 39,
+    "end": 42
+   }
+  ]
+ },
+ {
+  "text": "bạn có khỏe không hôm nay",
+  "syllables": [
+   "bạn",
+   "có",
+   "khỏe",
+   "không",
+   "hôm",
+   "nay"
+  ],
+  "words": [
+   "bạn",
+   "có",
+   "khỏe",
+   "không",
+   "hôm_nay"
+  ],
+  "words_native": [
+   "bạn",
+   "có",
+   "khoẻ",
+   "không",
+   "hôm_nay"
+  ],
+  "spans": [
+   {
+    "text": "bạn",
+    "start": 0,
+    "end": 3
+   },
+   {
+    "text": "có",
+    "start": 4,
+    "end": 6
+   },
+   {
+    "text": "khỏe",
+    "start": 7,
+    "end": 11
+   },
+   {
+    "text": "không",
+    "start": 12,
+    "end": 17
+   },
+   {
+    "text": "hôm_nay",
+    "start": 18,
+    "end": 25
+   }
+  ]
+ },
+ {
+  "text": "tổng thống mỹ phát biểu trước quốc hội",
+  "syllables": [
+   "tổng",
+   "thống",
+   "mỹ",
+   "phát",
+   "biểu",
+   "trước",
+   "quốc",
+   "hội"
+  ],
+  "words": [
+   "tổng_thống",
+   "mỹ",
+   "phát_biểu",
+   "trước",
+   "quốc_hội"
+  ],
+  "words_native": [
+   "tổng_thống",
+   "mỹ",
+   "phát_biểu",
+   "trước",
+   "quốc_hội"
+  ],
+  "spans": [
+   {
+    "text": "tổng_thống",
+    "start": 0,
+    "end": 10
+   },
+   {
+    "text": "mỹ",
+    "start": 11,
+    "end": 13
+   },
+   {
+    "text": "phát_biểu",
+    "start": 14,
+    "end": 23
+   },
+   {
+    "text": "trước",
+    "start": 24,
+    "end": 29
+   },
+   {
+    "text": "quốc_hội",
+    "start": 30,
+    "end": 38
+   }
+  ]
+ },
+ {
+  "text": "trẻ em được tiêm phòng đầy đủ",
+  "syllables": [
+   "trẻ",
+   "em",
+   "được",
+   "tiêm",
+   "phòng",
+   "đầy",
+   "đủ"
+  ],
+  "words": [
+   "trẻ_em",
+   "được",
+   "tiêm",
+   "phòng",
+   "đầy_đủ"
+  ],
+  "words_native": [
+   "trẻ_em",
+   "được",
+   "tiêm",
+   "phòng",
+   "đầy_đủ"
+  ],
+  "spans": [
+   {
+    "text": "trẻ_em",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "text": "được",
+    "start": 7,
+    "end": 11
+   },
+   {
+    "text": "tiêm",
+    "start": 12,
+    "end": 16
+   },
+   {
+    "text": "phòng",
+    "start": 17,
+    "end": 22
+   },
+   {
+    "text": "đầy_đủ",
+    "start": 23,
+    "end": 29
+   }
+  ]
+ },
+ {
+  "text": "người nông dân cấy lúa vào mùa xuân",
+  "syllables": [
+   "người",
+   "nông",
+   "dân",
+   "cấy",
+   "lúa",
+   "vào",
+   "mùa",
+   "xuân"
+  ],
+  "words": [
+   "người",
+   "nông_dân",
+   "cấy",
+   "lúa",
+   "vào",
+   "mùa",
+   "xuân"
+  ],
+  "words_native": [
+   "người",
+   "nông_dân",
+   "cấy",
+   "lúa",
+   "vào",
+   "mùa",
+   "xuân"
+  ],
+  "spans": [
+   {
+    "text": "người",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "text": "nông_dân",
+    "start": 6,
+    "end": 14
+   },
+   {
+    "text": "cấy",
+    "start": 15,
+    "end": 18
+   },
+   {
+    "text": "lúa",
+    "start": 19,
+    "end": 22
+   },
+   {
+    "text": "vào",
+    "start": 23,
+    "end": 26
+   },
+   {
+    "text": "mùa",
+    "start": 27,
+    "end": 30
+   },
+   {
+    "text": "xuân",
+    "start": 31,
+    "end": 35
+   }
+  ]
+ },
+ {
+  "text": "chiếc xe máy mới của anh trai tôi rất đẹp",
+  "syllables": [
+   "chiếc",
+   "xe",
+   "máy",
+   "mới",
+   "của",
+   "anh",
+   "trai",
+   "tôi",
+   "rất",
+   "đẹp"
+  ],
+  "words": [
+   "chiếc",
+   "xe_máy",
+   "mới",
+   "của",
+   "anh_trai",
+   "tôi",
+   "rất",
+   "đẹp"
+  ],
+  "words_native": [
+   "chiếc",
+   "xe_máy",
+   "mới",
+   "của",
+   "anh_trai",
+   "tôi",
+   "rất",
+   "đẹp"
+  ],
+  "spans": [
+   {
+    "text": "chiếc",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "text": "xe_máy",
+    "start": 6,
+    "end": 12
+   },
+   {
+    "text": "mới",
+    "start": 13,
+    "end": 16
+   },
+   {
+    "text": "của",
+    "start": 17,
+    "end": 20
+   },
+   {
+    "text": "anh_trai",
+    "start": 21,
+    "end": 29
+   },
+   {
+    "text": "tôi",
+    "start": 30,
+    "end": 33
+   },
+   {
+    "text": "rất",
+    "start": 34,
+    "end": 37
+   },
+   {
+    "text": "đẹp",
+    "start": 38,
+    "end": 41
+   }
+  ]
+ },
+ {
+  "text": "hôm qua trời mưa to nên đường phố ngập nước",
+  "syllables": [
+   "hôm",
+   "qua",
+   "trời",
+   "mưa",
+   "to",
+   "nên",
+   "đường",
+   "phố",
+   "ngập",
+   "nước"
+  ],
+  "words": [
+   "hôm_qua",
+   "trời",
+   "mưa",
+   "to",
+   "nên",
+   "đường_phố",
+   "ngập",
+   "nước"
+  ],
+  "words_native": [
+   "hôm_qua",
+   "trời",
+   "mưa",
+   "to",
+   "nên",
+   "đường_phố",
+   "ngập",
+   "nước"
+  ],
+  "spans": [
+   {
+    "text": "hôm_qua",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "text": "trời",
+    "start": 8,
+    "end": 12
+   },
+   {
+    "text": "mưa",
+    "start": 13,
+    "end": 16
+   },
+   {
+    "text": "to",
+    "start": 17,
+    "end": 19
+   },
+   {
+    "text": "nên",
+    "start": 20,
+    "end": 23
+   },
+   {
+    "text": "đường_phố",
+    "start": 24,
+    "end": 33
+   },
+   {
+    "text": "ngập",
+    "start": 34,
+    "end": 38
+   },
+   {
+    "text": "nước",
+    "start": 39,
+    "end": 43
+   }
+  ]
+ },
+ {
+  "text": "cô giáo giảng bài rất hay và dễ hiểu",
+  "syllables": [
+   "cô",
+   "giáo",
+   "giảng",
+   "bài",
+   "rất",
+   "hay",
+   "và",
+   "dễ",
+   "hiểu"
+  ],
+  "words": [
+   "cô_giáo",
+   "giảng",
+   "bài",
+   "rất",
+   "hay",
+   "và",
+   "dễ",
+   "hiểu"
+  ],
+  "words_native": [
+   "cô_giáo",
+   "giảng",
+   "bài",
+   "rất",
+   "hay",
+   "và",
+   "dễ",
+   "hiểu"
+  ],
+  "spans": [
+   {
+    "text": "cô_giáo",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "text": "giảng",
+    "start": 8,
+    "end": 13
+   },
+   {
+    "text": "bài",
+    "start": 14,
+    "end": 17
+   },
+   {
+    "text": "rất",
+    "start": 18,
+    "end": 21
+   },
+   {
+    "text": "hay",
+    "start": 22,
+    "end": 25
+   },
+   {
+    "text": "và",
+    "start": 26,
+    "end": 28
+   },
+   {
+    "text": "dễ",
+    "start": 29,
+    "end": 31
+   },
+   {
+    "text": "hiểu",
+    "start": 32,
+    "end": 36
+   }
+  ]
+ },
+ {
+  "text": "để học tốt tiếng việt bạn cần đọc nhiều sách",
+  "syllables": [
+   "để",
+   "học",
+   "tốt",
+   "tiếng",
+   "việt",
+   "bạn",
+   "cần",
+   "đọc",
+   "nhiều",
+   "sách"
+  ],
+  "words": [
+   "để",
+   "học",
+   "tốt",
+   "tiếng",
+   "việt",
+   "bạn",
+   "cần",
+   "đọc",
+   "nhiều",
+   "sách"
+  ],
+  "words_native": [
+   "để",
+   "học",
+   "tốt",
+   "tiếng",
+   "việt",
+   "bạn",
+   "cần",
+   "đọc",
+   "nhiều",
+   "sách"
+  ],
+  "spans": [
+   {
+    "text": "để",
+    "start": 0,
+    "end": 2
+   },
+   {
+    "text": "học",
+    "start": 3,
+    "end": 6
+   },
+   {
+    "text": "tốt",
+    "start": 7,
+    "end": 10
+   },
+   {
+    "text": "tiếng",
+    "start": 11,
+    "end": 16
+   },
+   {
+    "text": "việt",
+    "start": 17,
+    "end": 21
+   },
+   {
+    "text": "bạn",
+    "start": 22,
+    "end": 25
+   },
+   {
+    "text": "cần",
+    "start": 26,
+    "end": 29
+   },
+   {
+    "text": "đọc",
+    "start": 30,
+    "end": 33
+   },
+   {
+    "text": "nhiều",
+    "start": 34,
+    "end": 39
+   },
+   {
+    "text": "sách",
+    "start": 40,
+    "end": 44
+   }
+  ]
+ },
+ {
+  "text": "khoa học công nghệ đang thay đổi thế giới",
+  "syllables": [
+   "khoa",
+   "học",
+   "công",
+   "nghệ",
+   "đang",
+   "thay",
+   "đổi",
+   "thế",
+   "giới"
+  ],
+  "words": [
+   "khoa_học",
+   "công_nghệ",
+   "đang",
+   "thay_đổi",
+   "thế_giới"
+  ],
+  "words_native": [
+   "khoa_học",
+   "công_nghệ",
+   "đang",
+   "thay_đổi",
+   "thế_giới"
+  ],
+  "spans": [
+   {
+    "text": "khoa_học",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "text": "công_nghệ",
+    "start": 9,
+    "end": 18
+   },
+   {
+    "text": "đang",
+    "start": 19,
+    "end": 23
+   },
+   {
+    "text": "thay_đổi",
+    "start": 24,
+    "end": 32
+   },
+   {
+    "text": "thế_giới",
+    "start": 33,
+    "end": 41
+   }
+  ]
+ },
+ {
+  "text": "bảo hiểm y tế hộ gia đình đóng theo mức tham chiếu",
+  "syllables": [
+   "bảo",
+   "hiểm",
+   "y",
+   "tế",
+   "hộ",
+   "gia",
+   "đình",
+   "đóng",
+   "theo",
+   "mức",
+   "tham",
+   "chiếu"
+  ],
+  "words": [
+   "bảo_hiểm_y_tế",
+   "hộ",
+   "gia_đình",
+   "đóng",
+   "theo",
+   "mức",
+   "tham_chiếu"
+  ],
+  "words_native": [
+   "bảo_hiểm_y_tế",
+   "hộ",
+   "gia_đình",
+   "đóng",
+   "theo",
+   "mức",
+   "tham_chiếu"
+  ],
+  "spans": [
+   {
+    "text": "bảo_hiểm_y_tế",
+    "start": 0,
+    "end": 13
+   },
+   {
+    "text": "hộ",
+    "start": 14,
+    "end": 16
+   },
+   {
+    "text": "gia_đình",
+    "start": 17,
+    "end": 25
+   },
+   {
+    "text": "đóng",
+    "start": 26,
+    "end": 30
+   },
+   {
+    "text": "theo",
+    "start": 31,
+    "end": 35
+   },
+   {
+    "text": "mức",
+    "start": 36,
+    "end": 39
+   },
+   {
+    "text": "tham_chiếu",
+    "start": 40,
+    "end": 50
+   }
+  ]
+ },
+ {
+  "text": "người thứ nhất đóng sáu phần trăm mức tham chiếu",
+  "syllables": [
+   "người",
+   "thứ",
+   "nhất",
+   "đóng",
+   "sáu",
+   "phần",
+   "trăm",
+   "mức",
+   "tham",
+   "chiếu"
+  ],
+  "words": [
+   "người",
+   "thứ",
+   "nhất",
+   "đóng",
+   "sáu",
+   "phần_trăm",
+   "mức",
+   "tham_chiếu"
+  ],
+  "words_native": [
+   "người",
+   "thứ",
+   "nhất",
+   "đóng",
+   "sáu",
+   "phần_trăm",
+   "mức",
+   "tham_chiếu"
+  ],
+  "spans": [
+   {
+    "text": "người",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "text": "thứ",
+    "start": 6,
+    "end": 9
+   },
+   {
+    "text": "nhất",
+    "start": 10,
+    "end": 14
+   },
+   {
+    "text": "đóng",
+    "start": 15,
+    "end": 19
+   },
+   {
+    "text": "sáu",
+    "start": 20,
+    "end": 23
+   },
+   {
+    "text": "phần_trăm",
+    "start": 24,
+    "end": 33
+   },
+   {
+    "text": "mức",
+    "start": 34,
+    "end": 37
+   },
+   {
+    "text": "tham_chiếu",
+    "start": 38,
+    "end": 48
+   }
+  ]
+ },
+ {
+  "text": "xin chào bạn tôi là trợ lý tiếng việt",
+  "syllables": [
+   "xin",
+   "chào",
+   "bạn",
+   "tôi",
+   "là",
+   "trợ",
+   "lý",
+   "tiếng",
+   "việt"
+  ],
+  "words": [
+   "xin",
+   "chào",
+   "bạn",
+   "tôi",
+   "là",
+   "trợ_lý",
+   "tiếng",
+   "việt"
+  ],
+  "words_native": [
+   "xin",
+   "chào",
+   "bạn",
+   "tôi",
+   "là",
+   "trợ_lý",
+   "tiếng",
+   "việt"
+  ],
+  "spans": [
+   {
+    "text": "xin",
+    "start": 0,
+    "end": 3
+   },
+   {
+    "text": "chào",
+    "start": 4,
+    "end": 8
+   },
+   {
+    "text": "bạn",
+    "start": 9,
+    "end": 12
+   },
+   {
+    "text": "tôi",
+    "start": 13,
+    "end": 16
+   },
+   {
+    "text": "là",
+    "start": 17,
+    "end": 19
+   },
+   {
+    "text": "trợ_lý",
+    "start": 20,
+    "end": 26
+   },
+   {
+    "text": "tiếng",
+    "start": 27,
+    "end": 32
+   },
+   {
+    "text": "việt",
+    "start": 33,
+    "end": 37
+   }
+  ]
+ },
+ {
+  "text": "bạn muốn hỏi gì về lịch sử việt nam không",
+  "syllables": [
+   "bạn",
+   "muốn",
+   "hỏi",
+   "gì",
+   "về",
+   "lịch",
+   "sử",
+   "việt",
+   "nam",
+   "không"
+  ],
+  "words": [
+   "bạn",
+   "muốn",
+   "hỏi",
+   "gì",
+   "về",
+   "lịch_sử",
+   "việt_nam",
+   "không"
+  ],
+  "words_native": [
+   "bạn",
+   "muốn",
+   "hỏi",
+   "gì",
+   "về",
+   "lịch_sử",
+   "việt_nam",
+   "không"
+  ],
+  "spans": [
+   {
+    "text": "bạn",
+    "start": 0,
+    "end": 3
+   },
+   {
+    "text": "muốn",
+    "start": 4,
+    "end": 8
+   },
+   {
+    "text": "hỏi",
+    "start": 9,
+    "end": 12
+   },
+   {
+    "text": "gì",
+    "start": 13,
+    "end": 15
+   },
+   {
+    "text": "về",
+    "start": 16,
+    "end": 18
+   },
+   {
+    "text": "lịch_sử",
+    "start": 19,
+    "end": 26
+   },
+   {
+    "text": "việt_nam",
+    "start": 27,
+    "end": 35
+   },
+   {
+    "text": "không",
+    "start": 36,
+    "end": 41
+   }
+  ]
+ },
+ {
+  "text": "chúng ta cần bảo vệ môi trường sống cho tương lai",
+  "syllables": [
+   "chúng",
+   "ta",
+   "cần",
+   "bảo",
+   "vệ",
+   "môi",
+   "trường",
+   "sống",
+   "cho",
+   "tương",
+   "lai"
+  ],
+  "words": [
+   "chúng_ta",
+   "cần",
+   "bảo_vệ",
+   "môi_trường",
+   "sống",
+   "cho",
+   "tương_lai"
+  ],
+  "words_native": [
+   "chúng_ta",
+   "cần",
+   "bảo_vệ",
+   "môi_trường",
+   "sống",
+   "cho",
+   "tương_lai"
+  ],
+  "spans": [
+   {
+    "text": "chúng_ta",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "text": "cần",
+    "start": 9,
+    "end": 12
+   },
+   {
+    "text": "bảo_vệ",
+    "start": 13,
+    "end": 19
+   },
+   {
+    "text": "môi_trường",
+    "start": 20,
+    "end": 30
+   },
+   {
+    "text": "sống",
+    "start": 31,
+    "end": 35
+   },
+   {
+    "text": "cho",
+    "start": 36,
+    "end": 39
+   },
+   {
+    "text": "tương_lai",
+    "start": 40,
+    "end": 49
+   }
+  ]
+ },
+ {
+  "text": "thành phố hồ chí minh là trung tâm kinh tế lớn nhất cả nước",
+  "syllables": [
+   "thành",
+   "phố",
+   "hồ",
+   "chí",
+   "minh",
+   "là",
+   "trung",
+   "tâm",
+   "kinh",
+   "tế",
+   "lớn",
+   "nhất",
+   "cả",
+   "nước"
+  ],
+  "words": [
+   "thành_phố",
+   "hồ_chí_minh",
+   "là",
+   "trung_tâm",
+   "kinh_tế",
+   "lớn",
+   "nhất",
+   "cả",
+   "nước"
+  ],
+  "words_native": [
+   "thành_phố",
+   "hồ_chí_minh",
+   "là",
+   "trung_tâm",
+   "kinh_tế",
+   "lớn",
+   "nhất",
+   "cả",
+   "nước"
+  ],
+  "spans": [
+   {
+    "text": "thành_phố",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "text": "hồ_chí_minh",
+    "start": 10,
+    "end": 21
+   },
+   {
+    "text": "là",
+    "start": 22,
+    "end": 24
+   },
+   {
+    "text": "trung_tâm",
+    "start": 25,
+    "end": 34
+   },
+   {
+    "text": "kinh_tế",
+    "start": 35,
+    "end": 42
+   },
+   {
+    "text": "lớn",
+    "start": 43,
+    "end": 46
+   },
+   {
+    "text": "nhất",
+    "start": 47,
+    "end": 51
+   },
+   {
+    "text": "cả",
+    "start": 52,
+    "end": 54
+   },
+   {
+    "text": "nước",
+    "start": 55,
+    "end": 59
+   }
+  ]
+ },
+ {
+  "text": "sông cửu long chảy qua nhiều tỉnh miền tây",
+  "syllables": [
+   "sông",
+   "cửu",
+   "long",
+   "chảy",
+   "qua",
+   "nhiều",
+   "tỉnh",
+   "miền",
+   "tây"
+  ],
+  "words": [
+   "sông_cửu_long",
+   "chảy",
+   "qua",
+   "nhiều",
+   "tỉnh",
+   "miền",
+   "tây"
+  ],
+  "words_native": [
+   "sông_cửu_long",
+   "chảy",
+   "qua",
+   "nhiều",
+   "tỉnh",
+   "miền",
+   "tây"
+  ],
+  "spans": [
+   {
+    "text": "sông_cửu_long",
+    "start": 0,
+    "end": 13
+   },
+   {
+    "text": "chảy",
+    "start": 14,
+    "end": 18
+   },
+   {
+    "text": "qua",
+    "start": 19,
+    "end": 22
+   },
+   {
+    "text": "nhiều",
+    "start": 23,
+    "end": 28
+   },
+   {
+    "text": "tỉnh",
+    "start": 29,
+    "end": 33
+   },
+   {
+    "text": "miền",
+    "start": 34,
+    "end": 38
+   },
+   {
+    "text": "tây",
+    "start": 39,
+    "end": 42
+   }
+  ]
+ },
+ {
+  "text": "cuốn sách này viết về văn hóa dân tộc việt nam",
+  "syllables": [
+   "cuốn",
+   "sách",
+   "này",
+   "viết",
+   "về",
+   "văn",
+   "hóa",
+   "dân",
+   "tộc",
+   "việt",
+   "nam"
+  ],
+  "words": [
+   "cuốn",
+   "sách",
+   "này",
+   "viết",
+   "về",
+   "văn_hóa",
+   "dân_tộc",
+   "việt_nam"
+  ],
+  "words_native": [
+   "cuốn",
+   "sách",
+   "này",
+   "viết",
+   "về",
+   "văn_hoá",
+   "dân_tộc",
+   "việt_nam"
+  ],
+  "spans": [
+   {
+    "text": "cuốn",
+    "start": 0,
+    "end": 4
+   },
+   {
+    "text": "sách",
+    "start": 5,
+    "end": 9
+   },
+   {
+    "text": "này",
+    "start": 10,
+    "end": 13
+   },
+   {
+    "text": "viết",
+    "start": 14,
+    "end": 18
+   },
+   {
+    "text": "về",
+    "start": 19,
+    "end": 21
+   },
+   {
+    "text": "văn_hóa",
+    "start": 22,
+    "end": 29
+   },
+   {
+    "text": "dân_tộc",
+    "start": 30,
+    "end": 37
+   },
+   {
+    "text": "việt_nam",
+    "start": 38,
+    "end": 46
+   }
+  ]
+ },
+ {
+  "text": "hệ thống giao thông công cộng cần được cải thiện",
+  "syllables": [
+   "hệ",
+   "thống",
+   "giao",
+   "thông",
+   "công",
+   "cộng",
+   "cần",
+   "được",
+   "cải",
+   "thiện"
+  ],
+  "words": [
+   "hệ_thống",
+   "giao_thông",
+   "công_cộng",
+   "cần",
+   "được",
+   "cải_thiện"
+  ],
+  "words_native": [
+   "hệ_thống",
+   "giao_thông",
+   "công_cộng",
+   "cần",
+   "được",
+   "cải_thiện"
+  ],
+  "spans": [
+   {
+    "text": "hệ_thống",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "text": "giao_thông",
+    "start": 9,
+    "end": 19
+   },
+   {
+    "text": "công_cộng",
+    "start": 20,
+    "end": 29
+   },
+   {
+    "text": "cần",
+    "start": 30,
+    "end": 33
+   },
+   {
+    "text": "được",
+    "start": 34,
+    "end": 38
+   },
+   {
+    "text": "cải_thiện",
+    "start": 39,
+    "end": 48
+   }
+  ]
+ },
+ {
+  "text": "thanh niên thời nay rất năng động và sáng tạo",
+  "syllables": [
+   "thanh",
+   "niên",
+   "thời",
+   "nay",
+   "rất",
+   "năng",
+   "động",
+   "và",
+   "sáng",
+   "tạo"
+  ],
+  "words": [
+   "thanh_niên",
+   "thời",
+   "nay",
+   "rất",
+   "năng_động",
+   "và",
+   "sáng_tạo"
+  ],
+  "words_native": [
+   "thanh_niên",
+   "thời",
+   "nay",
+   "rất",
+   "năng_động",
+   "và",
+   "sáng_tạo"
+  ],
+  "spans": [
+   {
+    "text": "thanh_niên",
+    "start": 0,
+    "end": 10
+   },
+   {
+    "text": "thời",
+    "start": 11,
+    "end": 15
+   },
+   {
+    "text": "nay",
+    "start": 16,
+    "end": 19
+   },
+   {
+    "text": "rất",
+    "start": 20,
+    "end": 23
+   },
+   {
+    "text": "năng_động",
+    "start": 24,
+    "end": 33
+   },
+   {
+    "text": "và",
+    "start": 34,
+    "end": 36
+   },
+   {
+    "text": "sáng_tạo",
+    "start": 37,
+    "end": 45
+   }
+  ]
+ },
+ {
+  "text": "văn bằng chứng chỉ được cấp sau khi học xong",
+  "syllables": [
+   "văn",
+   "bằng",
+   "chứng",
+   "chỉ",
+   "được",
+   "cấp",
+   "sau",
+   "khi",
+   "học",
+   "xong"
+  ],
+  "words": [
+   "văn_bằng_chứng_chỉ",
+   "được",
+   "cấp",
+   "sau",
+   "khi",
+   "học",
+   "xong"
+  ],
+  "words_native": [
+   "văn_bằng",
+   "chứng_chỉ",
+   "được",
+   "cấp",
+   "sau",
+   "khi",
+   "học",
+   "xong"
+  ],
+  "spans": [
+   {
+    "text": "văn_bằng_chứng_chỉ",
+    "start": 0,
+    "end": 18
+   },
+   {
+    "text": "được",
+    "start": 19,
+    "end": 23
+   },
+   {
+    "text": "cấp",
+    "start": 24,
+    "end": 27
+   },
+   {
+    "text": "sau",
+    "start": 28,
+    "end": 31
+   },
+   {
+    "text": "khi",
+    "start": 32,
+    "end": 35
+   },
+   {
+    "text": "học",
+    "start": 36,
+    "end": 39
+   },
+   {
+    "text": "xong",
+    "start": 40,
+    "end": 44
+   }
+  ]
+ },
+ {
+  "text": "cán bộ công chức phải kê khai tài sản định kỳ",
+  "syllables": [
+   "cán",
+   "bộ",
+   "công",
+   "chức",
+   "phải",
+   "kê",
+   "khai",
+   "tài",
+   "sản",
+   "định",
+   "kỳ"
+  ],
+  "words": [
+   "cán_bộ",
+   "công_chức",
+   "phải",
+   "kê_khai",
+   "tài_sản",
+   "định_kỳ"
+  ],
+  "words_native": [
+   "cán_bộ",
+   "công_chức",
+   "phải",
+   "kê_khai",
+   "tài_sản",
+   "định_kỳ"
+  ],
+  "spans": [
+   {
+    "text": "cán_bộ",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "text": "công_chức",
+    "start": 7,
+    "end": 16
+   },
+   {
+    "text": "phải",
+    "start": 17,
+    "end": 21
+   },
+   {
+    "text": "kê_khai",
+    "start": 22,
+    "end": 29
+   },
+   {
+    "text": "tài_sản",
+    "start": 30,
+    "end": 37
+   },
+   {
+    "text": "định_kỳ",
+    "start": 38,
+    "end": 45
+   }
+  ]
+ },
+ {
+  "text": "trung tâm y tế dự phòng tổ chức tiêm chủng mở rộng",
+  "syllables": [
+   "trung",
+   "tâm",
+   "y",
+   "tế",
+   "dự",
+   "phòng",
+   "tổ",
+   "chức",
+   "tiêm",
+   "chủng",
+   "mở",
+   "rộng"
+  ],
+  "words": [
+   "trung_tâm",
+   "y_tế",
+   "dự_phòng",
+   "tổ_chức",
+   "tiêm_chủng",
+   "mở_rộng"
+  ],
+  "words_native": [
+   "trung_tâm",
+   "y_tế",
+   "dự_phòng",
+   "tổ_chức",
+   "tiêm_chủng",
+   "mở_rộng"
+  ],
+  "spans": [
+   {
+    "text": "trung_tâm",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "text": "y_tế",
+    "start": 10,
+    "end": 14
+   },
+   {
+    "text": "dự_phòng",
+    "start": 15,
+    "end": 23
+   },
+   {
+    "text": "tổ_chức",
+    "start": 24,
+    "end": 31
+   },
+   {
+    "text": "tiêm_chủng",
+    "start": 32,
+    "end": 42
+   },
+   {
+    "text": "mở_rộng",
+    "start": 43,
+    "end": 50
+   }
+  ]
+ },
+ {
+  "text": "sản phẩm ô cốp được giới thiệu tại hội chợ",
+  "syllables": [
+   "sản",
+   "phẩm",
+   "ô",
+   "cốp",
+   "được",
+   "giới",
+   "thiệu",
+   "tại",
+   "hội",
+   "chợ"
+  ],
+  "words": [
+   "sản_phẩm",
+   "ô",
+   "cốp",
+   "được",
+   "giới_thiệu",
+   "tại",
+   "hội_chợ"
+  ],
+  "words_native": [
+   "sản_phẩm",
+   "ô",
+   "cốp",
+   "được",
+   "giới_thiệu",
+   "tại",
+   "hội_chợ"
+  ],
+  "spans": [
+   {
+    "text": "sản_phẩm",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "text": "ô",
+    "start": 9,
+    "end": 10
+   },
+   {
+    "text": "cốp",
+    "start": 11,
+    "end": 14
+   },
+   {
+    "text": "được",
+    "start": 15,
+    "end": 19
+   },
+   {
+    "text": "giới_thiệu",
+    "start": 20,
+    "end": 30
+   },
+   {
+    "text": "tại",
+    "start": 31,
+    "end": 34
+   },
+   {
+    "text": "hội_chợ",
+    "start": 35,
+    "end": 42
+   }
+  ]
+ },
+ {
+  "text": "địa điểm du lịch nổi tiếng thu hút nhiều khách nước ngoài",
+  "syllables": [
+   "địa",
+   "điểm",
+   "du",
+   "lịch",
+   "nổi",
+   "tiếng",
+   "thu",
+   "hút",
+   "nhiều",
+   "khách",
+   "nước",
+   "ngoài"
+  ],
+  "words": [
+   "địa_điểm",
+   "du_lịch",
+   "nổi_tiếng",
+   "thu_hút",
+   "nhiều",
+   "khách",
+   "nước_ngoài"
+  ],
+  "words_native": [
+   "địa_điểm",
+   "du_lịch",
+   "nổi_tiếng",
+   "thu_hút",
+   "nhiều",
+   "khách",
+   "nước_ngoài"
+  ],
+  "spans": [
+   {
+    "text": "địa_điểm",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "text": "du_lịch",
+    "start": 9,
+    "end": 16
+   },
+   {
+    "text": "nổi_tiếng",
+    "start": 17,
+    "end": 26
+   },
+   {
+    "text": "thu_hút",
+    "start": 27,
+    "end": 34
+   },
+   {
+    "text": "nhiều",
+    "start": 35,
+    "end": 40
+   },
+   {
+    "text": "khách",
+    "start": 41,
+    "end": 46
+   },
+   {
+    "text": "nước_ngoài",
+    "start": 47,
+    "end": 57
+   }
+  ]
+ },
+ {
+  "text": "quá trình đô thị hóa diễn ra nhanh ở các thành phố lớn",
+  "syllables": [
+   "quá",
+   "trình",
+   "đô",
+   "thị",
+   "hóa",
+   "diễn",
+   "ra",
+   "nhanh",
+   "ở",
+   "các",
+   "thành",
+   "phố",
+   "lớn"
+  ],
+  "words": [
+   "quá_trình",
+   "đô_thị_hóa",
+   "diễn",
+   "ra",
+   "nhanh",
+   "ở",
+   "các",
+   "thành_phố",
+   "lớn"
+  ],
+  "words_native": [
+   "quá_trình",
+   "đô_thị_hoá",
+   "diễn",
+   "ra",
+   "nhanh",
+   "ở",
+   "các",
+   "thành_phố",
+   "lớn"
+  ],
+  "spans": [
+   {
+    "text": "quá_trình",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "text": "đô_thị_hóa",
+    "start": 10,
+    "end": 20
+   },
+   {
+    "text": "diễn",
+    "start": 21,
+    "end": 25
+   },
+   {
+    "text": "ra",
+    "start": 26,
+    "end": 28
+   },
+   {
+    "text": "nhanh",
+    "start": 29,
+    "end": 34
+   },
+   {
+    "text": "ở",
+    "start": 35,
+    "end": 36
+   },
+   {
+    "text": "các",
+    "start": 37,
+    "end": 40
+   },
+   {
+    "text": "thành_phố",
+    "start": 41,
+    "end": 50
+   },
+   {
+    "text": "lớn",
+    "start": 51,
+    "end": 54
+   }
+  ]
+ },
+ {
+  "text": "năng lực cạnh tranh của doanh nghiệp trong nước còn yếu",
+  "syllables": [
+   "năng",
+   "lực",
+   "cạnh",
+   "tranh",
+   "của",
+   "doanh",
+   "nghiệp",
+   "trong",
+   "nước",
+   "còn",
+   "yếu"
+  ],
+  "words": [
+   "năng_lực",
+   "cạnh_tranh",
+   "của",
+   "doanh_nghiệp",
+   "trong",
+   "nước",
+   "còn",
+   "yếu"
+  ],
+  "words_native": [
+   "năng_lực",
+   "cạnh_tranh",
+   "của",
+   "doanh_nghiệp",
+   "trong",
+   "nước",
+   "còn",
+   "yếu"
+  ],
+  "spans": [
+   {
+    "text": "năng_lực",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "text": "cạnh_tranh",
+    "start": 9,
+    "end": 19
+   },
+   {
+    "text": "của",
+    "start": 20,
+    "end": 23
+   },
+   {
+    "text": "doanh_nghiệp",
+    "start": 24,
+    "end": 36
+   },
+   {
+    "text": "trong",
+    "start": 37,
+    "end": 42
+   },
+   {
+    "text": "nước",
+    "start": 43,
+    "end": 47
+   },
+   {
+    "text": "còn",
+    "start": 48,
+    "end": 51
+   },
+   {
+    "text": "yếu",
+    "start": 52,
+    "end": 55
+   }
+  ]
+ },
+ {
+  "text": "mức sống của người dân được nâng cao rõ rệt",
+  "syllables": [
+   "mức",
+   "sống",
+   "của",
+   "người",
+   "dân",
+   "được",
+   "nâng",
+   "cao",
+   "rõ",
+   "rệt"
+  ],
+  "words": [
+   "mức_sống",
+   "của",
+   "người_dân",
+   "được",
+   "nâng",
+   "cao",
+   "rõ_rệt"
+  ],
+  "words_native": [
+   "mức_sống",
+   "của",
+   "người_dân",
+   "được",
+   "nâng",
+   "cao",
+   "rõ_rệt"
+  ],
+  "spans": [
+   {
+    "text": "mức_sống",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "text": "của",
+    "start": 9,
+    "end": 12
+   },
+   {
+    "text": "người_dân",
+    "start": 13,
+    "end": 22
+   },
+   {
+    "text": "được",
+    "start": 23,
+    "end": 27
+   },
+   {
+    "text": "nâng",
+    "start": 28,
+    "end": 32
+   },
+   {
+    "text": "cao",
+    "start": 33,
+    "end": 36
+   },
+   {
+    "text": "rõ_rệt",
+    "start": 37,
+    "end": 43
+   }
+  ]
+ },
+ {
+  "text": "các cơ quan nhà nước làm việc theo luật định",
+  "syllables": [
+   "các",
+   "cơ",
+   "quan",
+   "nhà",
+   "nước",
+   "làm",
+   "việc",
+   "theo",
+   "luật",
+   "định"
+  ],
+  "words": [
+   "các",
+   "cơ_quan",
+   "nhà_nước",
+   "làm_việc",
+   "theo",
+   "luật_định"
+  ],
+  "words_native": [
+   "các",
+   "cơ_quan",
+   "nhà_nước",
+   "làm_việc",
+   "theo",
+   "luật_định"
+  ],
+  "spans": [
+   {
+    "text": "các",
+    "start": 0,
+    "end": 3
+   },
+   {
+    "text": "cơ_quan",
+    "start": 4,
+    "end": 11
+   },
+   {
+    "text": "nhà_nước",
+    "start": 12,
+    "end": 20
+   },
+   {
+    "text": "làm_việc",
+    "start": 21,
+    "end": 29
+   },
+   {
+    "text": "theo",
+    "start": 30,
+    "end": 34
+   },
+   {
+    "text": "luật_định",
+    "start": 35,
+    "end": 44
+   }
+  ]
+ },
+ {
+  "text": "thư viện quốc gia lưu giữ nhiều tài liệu quý hiếm",
+  "syllables": [
+   "thư",
+   "viện",
+   "quốc",
+   "gia",
+   "lưu",
+   "giữ",
+   "nhiều",
+   "tài",
+   "liệu",
+   "quý",
+   "hiếm"
+  ],
+  "words": [
+   "thư_viện",
+   "quốc_gia",
+   "lưu_giữ",
+   "nhiều",
+   "tài_liệu",
+   "quý_hiếm"
+  ],
+  "words_native": [
+   "thư_viện",
+   "quốc_gia",
+   "lưu_giữ",
+   "nhiều",
+   "tài_liệu",
+   "quý_hiếm"
+  ],
+  "spans": [
+   {
+    "text": "thư_viện",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "text": "quốc_gia",
+    "start": 9,
+    "end": 17
+   },
+   {
+    "text": "lưu_giữ",
+    "start": 18,
+    "end": 25
+   },
+   {
+    "text": "nhiều",
+    "start": 26,
+    "end": 31
+   },
+   {
+    "text": "tài_liệu",
+    "start": 32,
+    "end": 40
+   },
+   {
+    "text": "quý_hiếm",
+    "start": 41,
+    "end": 49
+   }
+  ]
+ },
+ {
+  "text": "trường đại học tổ chức kỳ thi cuối học kỳ",
+  "syllables": [
+   "trường",
+   "đại",
+   "học",
+   "tổ",
+   "chức",
+   "kỳ",
+   "thi",
+   "cuối",
+   "học",
+   "kỳ"
+  ],
+  "words": [
+   "trường",
+   "đại_học",
+   "tổ_chức",
+   "kỳ",
+   "thi",
+   "cuối",
+   "học_kỳ"
+  ],
+  "words_native": [
+   "trường",
+   "đại_học",
+   "tổ_chức",
+   "kỳ",
+   "thi",
+   "cuối",
+   "học_kỳ"
+  ],
+  "spans": [
+   {
+    "text": "trường",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "text": "đại_học",
+    "start": 7,
+    "end": 14
+   },
+   {
+    "text": "tổ_chức",
+    "start": 15,
+    "end": 22
+   },
+   {
+    "text": "kỳ",
+    "start": 23,
+    "end": 25
+   },
+   {
+    "text": "thi",
+    "start": 26,
+    "end": 29
+   },
+   {
+    "text": "cuối",
+    "start": 30,
+    "end": 34
+   },
+   {
+    "text": "học_kỳ",
+    "start": 35,
+    "end": 41
+   }
+  ]
+ },
+ {
+  "text": "học sinh sinh viên được giảm giá vé tàu xe",
+  "syllables": [
+   "học",
+   "sinh",
+   "sinh",
+   "viên",
+   "được",
+   "giảm",
+   "giá",
+   "vé",
+   "tàu",
+   "xe"
+  ],
+  "words": [
+   "học_sinh",
+   "sinh_viên",
+   "được",
+   "giảm_giá",
+   "vé",
+   "tàu_xe"
+  ],
+  "words_native": [
+   "học_sinh",
+   "sinh_viên",
+   "được",
+   "giảm_giá",
+   "vé",
+   "tàu_xe"
+  ],
+  "spans": [
+   {
+    "text": "học_sinh",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "text": "sinh_viên",
+    "start": 9,
+    "end": 18
+   },
+   {
+    "text": "được",
+    "start": 19,
+    "end": 23
+   },
+   {
+    "text": "giảm_giá",
+    "start": 24,
+    "end": 32
+   },
+   {
+    "text": "vé",
+    "start": 33,
+    "end": 35
+   },
+   {
+    "text": "tàu_xe",
+    "start": 36,
+    "end": 42
+   }
+  ]
+ },
+ {
+  "text": "bộ máy hành chính cần cải cách thủ tục",
+  "syllables": [
+   "bộ",
+   "máy",
+   "hành",
+   "chính",
+   "cần",
+   "cải",
+   "cách",
+   "thủ",
+   "tục"
+  ],
+  "words": [
+   "bộ_máy",
+   "hành_chính",
+   "cần",
+   "cải_cách",
+   "thủ_tục"
+  ],
+  "words_native": [
+   "bộ_máy",
+   "hành_chính",
+   "cần",
+   "cải_cách",
+   "thủ_tục"
+  ],
+  "spans": [
+   {
+    "text": "bộ_máy",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "text": "hành_chính",
+    "start": 7,
+    "end": 17
+   },
+   {
+    "text": "cần",
+    "start": 18,
+    "end": 21
+   },
+   {
+    "text": "cải_cách",
+    "start": 22,
+    "end": 30
+   },
+   {
+    "text": "thủ_tục",
+    "start": 31,
+    "end": 38
+   }
+  ]
+ },
+ {
+  "text": "dịch vụ công trực tuyến giúp người dân tiết kiệm thời gian",
+  "syllables": [
+   "dịch",
+   "vụ",
+   "công",
+   "trực",
+   "tuyến",
+   "giúp",
+   "người",
+   "dân",
+   "tiết",
+   "kiệm",
+   "thời",
+   "gian"
+  ],
+  "words": [
+   "dịch_vụ",
+   "công",
+   "trực_tuyến",
+   "giúp",
+   "người_dân",
+   "tiết_kiệm",
+   "thời_gian"
+  ],
+  "words_native": [
+   "dịch_vụ",
+   "công",
+   "trực_tuyến",
+   "giúp",
+   "người_dân",
+   "tiết_kiệm",
+   "thời_gian"
+  ],
+  "spans": [
+   {
+    "text": "dịch_vụ",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "text": "công",
+    "start": 8,
+    "end": 12
+   },
+   {
+    "text": "trực_tuyến",
+    "start": 13,
+    "end": 23
+   },
+   {
+    "text": "giúp",
+    "start": 24,
+    "end": 28
+   },
+   {
+    "text": "người_dân",
+    "start": 29,
+    "end": 38
+   },
+   {
+    "text": "tiết_kiệm",
+    "start": 39,
+    "end": 48
+   },
+   {
+    "text": "thời_gian",
+    "start": 49,
+    "end": 58
+   }
+  ]
+ },
+ {
+  "text": "lực lượng vũ trang nhân dân bảo vệ tổ quốc",
+  "syllables": [
+   "lực",
+   "lượng",
+   "vũ",
+   "trang",
+   "nhân",
+   "dân",
+   "bảo",
+   "vệ",
+   "tổ",
+   "quốc"
+  ],
+  "words": [
+   "lực_lượng_vũ_trang",
+   "nhân_dân",
+   "bảo_vệ",
+   "tổ_quốc"
+  ],
+  "words_native": [
+   "lực_lượng_vũ_trang",
+   "nhân_dân",
+   "bảo_vệ",
+   "tổ_quốc"
+  ],
+  "spans": [
+   {
+    "text": "lực_lượng_vũ_trang",
+    "start": 0,
+    "end": 18
+   },
+   {
+    "text": "nhân_dân",
+    "start": 19,
+    "end": 27
+   },
+   {
+    "text": "bảo_vệ",
+    "start": 28,
+    "end": 34
+   },
+   {
+    "text": "tổ_quốc",
+    "start": 35,
+    "end": 42
+   }
+  ]
+ },
+ {
+  "text": "tổ quốc việt nam độc lập tự do hạnh phúc",
+  "syllables": [
+   "tổ",
+   "quốc",
+   "việt",
+   "nam",
+   "độc",
+   "lập",
+   "tự",
+   "do",
+   "hạnh",
+   "phúc"
+  ],
+  "words": [
+   "tổ_quốc",
+   "việt_nam",
+   "độc_lập",
+   "tự_do",
+   "hạnh_phúc"
+  ],
+  "words_native": [
+   "tổ_quốc",
+   "việt_nam",
+   "độc_lập",
+   "tự_do",
+   "hạnh_phúc"
+  ],
+  "spans": [
+   {
+    "text": "tổ_quốc",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "text": "việt_nam",
+    "start": 8,
+    "end": 16
+   },
+   {
+    "text": "độc_lập",
+    "start": 17,
+    "end": 24
+   },
+   {
+    "text": "tự_do",
+    "start": 25,
+    "end": 30
+   },
+   {
+    "text": "hạnh_phúc",
+    "start": 31,
+    "end": 40
+   }
+  ]
+ },
+ {
+  "text": "ngày quốc khánh mùng hai tháng chín hàng năm",
+  "syllables": [
+   "ngày",
+   "quốc",
+   "khánh",
+   "mùng",
+   "hai",
+   "tháng",
+   "chín",
+   "hàng",
+   "năm"
+  ],
+  "words": [
+   "ngày",
+   "quốc_khánh",
+   "mùng",
+   "hai",
+   "tháng",
+   "chín",
+   "hàng",
+   "năm"
+  ],
+  "words_native": [
+   "ngày",
+   "quốc_khánh",
+   "mùng",
+   "hai",
+   "tháng",
+   "chín",
+   "hàng",
+   "năm"
+  ],
+  "spans": [
+   {
+    "text": "ngày",
+    "start": 0,
+    "end": 4
+   },
+   {
+    "text": "quốc_khánh",
+    "start": 5,
+    "end": 15
+   },
+   {
+    "text": "mùng",
+    "start": 16,
+    "end": 20
+   },
+   {
+    "text": "hai",
+    "start": 21,
+    "end": 24
+   },
+   {
+    "text": "tháng",
+    "start": 25,
+    "end": 30
+   },
+   {
+    "text": "chín",
+    "start": 31,
+    "end": 35
+   },
+   {
+    "text": "hàng",
+    "start": 36,
+    "end": 40
+   },
+   {
+    "text": "năm",
+    "start": 41,
+    "end": 44
+   }
+  ]
+ },
+ {
+  "text": "lễ hội đua thuyền diễn ra trên sông thơ mộng",
+  "syllables": [
+   "lễ",
+   "hội",
+   "đua",
+   "thuyền",
+   "diễn",
+   "ra",
+   "trên",
+   "sông",
+   "thơ",
+   "mộng"
+  ],
+  "words": [
+   "lễ_hội",
+   "đua",
+   "thuyền",
+   "diễn",
+   "ra",
+   "trên",
+   "sông",
+   "thơ_mộng"
+  ],
+  "words_native": [
+   "lễ_hội",
+   "đua",
+   "thuyền",
+   "diễn",
+   "ra",
+   "trên",
+   "sông",
+   "thơ_mộng"
+  ],
+  "spans": [
+   {
+    "text": "lễ_hội",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "text": "đua",
+    "start": 7,
+    "end": 10
+   },
+   {
+    "text": "thuyền",
+    "start": 11,
+    "end": 17
+   },
+   {
+    "text": "diễn",
+    "start": 18,
+    "end": 22
+   },
+   {
+    "text": "ra",
+    "start": 23,
+    "end": 25
+   },
+   {
+    "text": "trên",
+    "start": 26,
+    "end": 30
+   },
+   {
+    "text": "sông",
+    "start": 31,
+    "end": 35
+   },
+   {
+    "text": "thơ_mộng",
+    "start": 36,
+    "end": 44
+   }
+  ]
+ },
+ {
+  "text": "món ăn truyền thống ngày tết có bánh chưng xanh",
+  "syllables": [
+   "món",
+   "ăn",
+   "truyền",
+   "thống",
+   "ngày",
+   "tết",
+   "có",
+   "bánh",
+   "chưng",
+   "xanh"
+  ],
+  "words": [
+   "món",
+   "ăn",
+   "truyền_thống",
+   "ngày",
+   "tết",
+   "có",
+   "bánh_chưng",
+   "xanh"
+  ],
+  "words_native": [
+   "món",
+   "ăn",
+   "truyền_thống",
+   "ngày",
+   "tết",
+   "có",
+   "bánh_chưng",
+   "xanh"
+  ],
+  "spans": [
+   {
+    "text": "món",
+    "start": 0,
+    "end": 3
+   },
+   {
+    "text": "ăn",
+    "start": 4,
+    "end": 6
+   },
+   {
+    "text": "truyền_thống",
+    "start": 7,
+    "end": 19
+   },
+   {
+    "text": "ngày",
+    "start": 20,
+    "end": 24
+   },
+   {
+    "text": "tết",
+    "start": 25,
+    "end": 28
+   },
+   {
+    "text": "có",
+    "start": 29,
+    "end": 31
+   },
+   {
+    "text": "bánh_chưng",
+    "start": 32,
+    "end": 42
+   },
+   {
+    "text": "xanh",
+    "start": 43,
+    "end": 47
+   }
+  ]
+ },
+ {
+  "text": "âm nhạc dân tộc mang đậm bản sắc vùng miền",
+  "syllables": [
+   "âm",
+   "nhạc",
+   "dân",
+   "tộc",
+   "mang",
+   "đậm",
+   "bản",
+   "sắc",
+   "vùng",
+   "miền"
+  ],
+  "words": [
+   "âm_nhạc",
+   "dân_tộc",
+   "mang",
+   "đậm",
+   "bản_sắc",
+   "vùng",
+   "miền"
+  ],
+  "words_native": [
+   "âm_nhạc",
+   "dân_tộc",
+   "mang",
+   "đậm",
+   "bản_sắc",
+   "vùng",
+   "miền"
+  ],
+  "spans": [
+   {
+    "text": "âm_nhạc",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "text": "dân_tộc",
+    "start": 8,
+    "end": 15
+   },
+   {
+    "text": "mang",
+    "start": 16,
+    "end": 20
+   },
+   {
+    "text": "đậm",
+    "start": 21,
+    "end": 24
+   },
+   {
+    "text": "bản_sắc",
+    "start": 25,
+    "end": 32
+   },
+   {
+    "text": "vùng",
+    "start": 33,
+    "end": 37
+   },
+   {
+    "text": "miền",
+    "start": 38,
+    "end": 42
+   }
+  ]
+ },
+ {
+  "text": "đi chợ mua rau thịt và trái cây tươi ngon",
+  "syllables": [
+   "đi",
+   "chợ",
+   "mua",
+   "rau",
+   "thịt",
+   "và",
+   "trái",
+   "cây",
+   "tươi",
+   "ngon"
+  ],
+  "words": [
+   "đi",
+   "chợ",
+   "mua",
+   "rau",
+   "thịt",
+   "và",
+   "trái_cây",
+   "tươi",
+   "ngon"
+  ],
+  "words_native": [
+   "đi",
+   "chợ",
+   "mua",
+   "rau",
+   "thịt",
+   "và",
+   "trái_cây",
+   "tươi",
+   "ngon"
+  ],
+  "spans": [
+   {
+    "text": "đi",
+    "start": 0,
+    "end": 2
+   },
+   {
+    "text": "chợ",
+    "start": 3,
+    "end": 6
+   },
+   {
+    "text": "mua",
+    "start": 7,
+    "end": 10
+   },
+   {
+    "text": "rau",
+    "start": 11,
+    "end": 14
+   },
+   {
+    "text": "thịt",
+    "start": 15,
+    "end": 19
+   },
+   {
+    "text": "và",
+    "start": 20,
+    "end": 22
+   },
+   {
+    "text": "trái_cây",
+    "start": 23,
+    "end": 31
+   },
+   {
+    "text": "tươi",
+    "start": 32,
+    "end": 36
+   },
+   {
+    "text": "ngon",
+    "start": 37,
+    "end": 41
+   }
+  ]
+ },
+ {
+  "text": "thời tiết hôm nay nóng bức và oi ả",
+  "syllables": [
+   "thời",
+   "tiết",
+   "hôm",
+   "nay",
+   "nóng",
+   "bức",
+   "và",
+   "oi",
+   "ả"
+  ],
+  "words": [
+   "thời_tiết",
+   "hôm_nay",
+   "nóng_bức",
+   "và",
+   "oi_ả"
+  ],
+  "words_native": [
+   "thời_tiết",
+   "hôm_nay",
+   "nóng_bức",
+   "và",
+   "oi_ả"
+  ],
+  "spans": [
+   {
+    "text": "thời_tiết",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "text": "hôm_nay",
+    "start": 10,
+    "end": 17
+   },
+   {
+    "text": "nóng_bức",
+    "start": 18,
+    "end": 26
+   },
+   {
+    "text": "và",
+    "start": 27,
+    "end": 29
+   },
+   {
+    "text": "oi_ả",
+    "start": 30,
+    "end": 34
+   }
+  ]
+ },
+ {
+  "text": "cây xanh hai bên đường phố tỏa bóng mát",
+  "syllables": [
+   "cây",
+   "xanh",
+   "hai",
+   "bên",
+   "đường",
+   "phố",
+   "tỏa",
+   "bóng",
+   "mát"
+  ],
+  "words": [
+   "cây_xanh",
+   "hai",
+   "bên",
+   "đường_phố",
+   "tỏa",
+   "bóng_mát"
+  ],
+  "words_native": [
+   "cây_xanh",
+   "hai",
+   "bên",
+   "đường_phố",
+   "toả",
+   "bóng_mát"
+  ],
+  "spans": [
+   {
+    "text": "cây_xanh",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "text": "hai",
+    "start": 9,
+    "end": 12
+   },
+   {
+    "text": "bên",
+    "start": 13,
+    "end": 16
+   },
+   {
+    "text": "đường_phố",
+    "start": 17,
+    "end": 26
+   },
+   {
+    "text": "tỏa",
+    "start": 27,
+    "end": 30
+   },
+   {
+    "text": "bóng_mát",
+    "start": 31,
+    "end": 39
+   }
+  ]
+ },
+ {
+  "text": "con đường mòn dẫn lên đỉnh núi cao",
+  "syllables": [
+   "con",
+   "đường",
+   "mòn",
+   "dẫn",
+   "lên",
+   "đỉnh",
+   "núi",
+   "cao"
+  ],
+  "words": [
+   "con",
+   "đường_mòn",
+   "dẫn",
+   "lên",
+   "đỉnh",
+   "núi",
+   "cao"
+  ],
+  "words_native": [
+   "con",
+   "đường_mòn",
+   "dẫn",
+   "lên",
+   "đỉnh",
+   "núi",
+   "cao"
+  ],
+  "spans": [
+   {
+    "text": "con",
+    "start": 0,
+    "end": 3
+   },
+   {
+    "text": "đường_mòn",
+    "start": 4,
+    "end": 13
+   },
+   {
+    "text": "dẫn",
+    "start": 14,
+    "end": 17
+   },
+   {
+    "text": "lên",
+    "start": 18,
+    "end": 21
+   },
+   {
+    "text": "đỉnh",
+    "start": 22,
+    "end": 26
+   },
+   {
+    "text": "núi",
+    "start": 27,
+    "end": 30
+   },
+   {
+    "text": "cao",
+    "start": 31,
+    "end": 34
+   }
+  ]
+ },
+ {
+  "text": "ngôi nhà tranh nhỏ nằm bên bờ sông yên bình",
+  "syllables": [
+   "ngôi",
+   "nhà",
+   "tranh",
+   "nhỏ",
+   "nằm",
+   "bên",
+   "bờ",
+   "sông",
+   "yên",
+   "bình"
+  ],
+  "words": [
+   "ngôi",
+   "nhà",
+   "tranh",
+   "nhỏ",
+   "nằm",
+   "bên",
+   "bờ",
+   "sông",
+   "yên_bình"
+  ],
+  "words_native": [
+   "ngôi",
+   "nhà",
+   "tranh",
+   "nhỏ",
+   "nằm",
+   "bên",
+   "bờ",
+   "sông",
+   "yên_bình"
+  ],
+  "spans": [
+   {
+    "text": "ngôi",
+    "start": 0,
+    "end": 4
+   },
+   {
+    "text": "nhà",
+    "start": 5,
+    "end": 8
+   },
+   {
+    "text": "tranh",
+    "start": 9,
+    "end": 14
+   },
+   {
+    "text": "nhỏ",
+    "start": 15,
+    "end": 18
+   },
+   {
+    "text": "nằm",
+    "start": 19,
+    "end": 22
+   },
+   {
+    "text": "bên",
+    "start": 23,
+    "end": 26
+   },
+   {
+    "text": "bờ",
+    "start": 27,
+    "end": 29
+   },
+   {
+    "text": "sông",
+    "start": 30,
+    "end": 34
+   },
+   {
+    "text": "yên_bình",
+    "start": 35,
+    "end": 43
+   }
+  ]
+ },
+ {
+  "text": "chuyến tàu đêm rời ga lúc nửa đêm",
+  "syllables": [
+   "chuyến",
+   "tàu",
+   "đêm",
+   "rời",
+   "ga",
+   "lúc",
+   "nửa",
+   "đêm"
+  ],
+  "words": [
+   "chuyến",
+   "tàu",
+   "đêm",
+   "rời",
+   "ga",
+   "lúc",
+   "nửa_đêm"
+  ],
+  "words_native": [
+   "chuyến",
+   "tàu",
+   "đêm",
+   "rời",
+   "ga",
+   "lúc",
+   "nửa_đêm"
+  ],
+  "spans": [
+   {
+    "text": "chuyến",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "text": "tàu",
+    "start": 7,
+    "end": 10
+   },
+   {
+    "text": "đêm",
+    "start": 11,
+    "end": 14
+   },
+   {
+    "text": "rời",
+    "start": 15,
+    "end": 18
+   },
+   {
+    "text": "ga",
+    "start": 19,
+    "end": 21
+   },
+   {
+    "text": "lúc",
+    "start": 22,
+    "end": 25
+   },
+   {
+    "text": "nửa_đêm",
+    "start": 26,
+    "end": 33
+   }
+  ]
+ },
+ {
+  "text": "hành khách xuống tàu và đi ra cổng chính",
+  "syllables": [
+   "hành",
+   "khách",
+   "xuống",
+   "tàu",
+   "và",
+   "đi",
+   "ra",
+   "cổng",
+   "chính"
+  ],
+  "words": [
+   "hành_khách",
+   "xuống",
+   "tàu",
+   "và",
+   "đi",
+   "ra",
+   "cổng",
+   "chính"
+  ],
+  "words_native": [
+   "hành_khách",
+   "xuống",
+   "tàu",
+   "và",
+   "đi",
+   "ra",
+   "cổng",
+   "chính"
+  ],
+  "spans": [
+   {
+    "text": "hành_khách",
+    "start": 0,
+    "end": 10
+   },
+   {
+    "text": "xuống",
+    "start": 11,
+    "end": 16
+   },
+   {
+    "text": "tàu",
+    "start": 17,
+    "end": 20
+   },
+   {
+    "text": "và",
+    "start": 21,
+    "end": 23
+   },
+   {
+    "text": "đi",
+    "start": 24,
+    "end": 26
+   },
+   {
+    "text": "ra",
+    "start": 27,
+    "end": 29
+   },
+   {
+    "text": "cổng",
+    "start": 30,
+    "end": 34
+   },
+   {
+    "text": "chính",
+    "start": 35,
+    "end": 40
+   }
+  ]
+ },
+ {
+  "text": "họ hàng xa gần đến thăm nhà mới của ông bà",
+  "syllables": [
+   "họ",
+   "hàng",
+   "xa",
+   "gần",
+   "đến",
+   "thăm",
+   "nhà",
+   "mới",
+   "của",
+   "ông",
+   "bà"
+  ],
+  "words": [
+   "họ_hàng",
+   "xa_gần",
+   "đến",
+   "thăm",
+   "nhà",
+   "mới",
+   "của",
+   "ông_bà"
+  ],
+  "words_native": [
+   "họ_hàng",
+   "xa_gần",
+   "đến",
+   "thăm",
+   "nhà",
+   "mới",
+   "của",
+   "ông_bà"
+  ],
+  "spans": [
+   {
+    "text": "họ_hàng",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "text": "xa_gần",
+    "start": 8,
+    "end": 14
+   },
+   {
+    "text": "đến",
+    "start": 15,
+    "end": 18
+   },
+   {
+    "text": "thăm",
+    "start": 19,
+    "end": 23
+   },
+   {
+    "text": "nhà",
+    "start": 24,
+    "end": 27
+   },
+   {
+    "text": "mới",
+    "start": 28,
+    "end": 31
+   },
+   {
+    "text": "của",
+    "start": 32,
+    "end": 35
+   },
+   {
+    "text": "ông_bà",
+    "start": 36,
+    "end": 42
+   }
+  ]
+ },
+ {
+  "text": "tổ tiên của người việt có công dựng nước",
+  "syllables": [
+   "tổ",
+   "tiên",
+   "của",
+   "người",
+   "việt",
+   "có",
+   "công",
+   "dựng",
+   "nước"
+  ],
+  "words": [
+   "tổ_tiên",
+   "của",
+   "người",
+   "việt",
+   "có",
+   "công",
+   "dựng",
+   "nước"
+  ],
+  "words_native": [
+   "tổ_tiên",
+   "của",
+   "người",
+   "việt",
+   "có",
+   "công",
+   "dựng",
+   "nước"
+  ],
+  "spans": [
+   {
+    "text": "tổ_tiên",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "text": "của",
+    "start": 8,
+    "end": 11
+   },
+   {
+    "text": "người",
+    "start": 12,
+    "end": 17
+   },
+   {
+    "text": "việt",
+    "start": 18,
+    "end": 22
+   },
+   {
+    "text": "có",
+    "start": 23,
+    "end": 25
+   },
+   {
+    "text": "công",
+    "start": 26,
+    "end": 30
+   },
+   {
+    "text": "dựng",
+    "start": 31,
+    "end": 35
+   },
+   {
+    "text": "nước",
+    "start": 36,
+    "end": 40
+   }
+  ]
+ },
+ {
+  "text": "anh hùng liệt sĩ hy sinh vì độc lập dân tộc",
+  "syllables": [
+   "anh",
+   "hùng",
+   "liệt",
+   "sĩ",
+   "hy",
+   "sinh",
+   "vì",
+   "độc",
+   "lập",
+   "dân",
+   "tộc"
+  ],
+  "words": [
+   "anh_hùng",
+   "liệt_sĩ",
+   "hy_sinh",
+   "vì",
+   "độc_lập",
+   "dân_tộc"
+  ],
+  "words_native": [
+   "anh",
+   "hùng",
+   "liệt_sĩ",
+   "hy_sinh",
+   "vì",
+   "độc_lập",
+   "dân_tộc"
+  ],
+  "spans": [
+   {
+    "text": "anh_hùng",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "text": "liệt_sĩ",
+    "start": 9,
+    "end": 16
+   },
+   {
+    "text": "hy_sinh",
+    "start": 17,
+    "end": 24
+   },
+   {
+    "text": "vì",
+    "start": 25,
+    "end": 27
+   },
+   {
+    "text": "độc_lập",
+    "start": 28,
+    "end": 35
+   },
+   {
+    "text": "dân_tộc",
+    "start": 36,
+    "end": 43
+   }
+  ]
+ },
+ {
+  "text": "bác sĩ khám bệnh cho người nghèo ở vùng sâu",
+  "syllables": [
+   "bác",
+   "sĩ",
+   "khám",
+   "bệnh",
+   "cho",
+   "người",
+   "nghèo",
+   "ở",
+   "vùng",
+   "sâu"
+  ],
+  "words": [
+   "bác_sĩ",
+   "khám",
+   "bệnh",
+   "cho",
+   "người",
+   "nghèo",
+   "ở",
+   "vùng_sâu"
+  ],
+  "words_native": [
+   "bác_sĩ",
+   "khám",
+   "bệnh",
+   "cho",
+   "người",
+   "nghèo",
+   "ở",
+   "vùng_sâu"
+  ],
+  "spans": [
+   {
+    "text": "bác_sĩ",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "text": "khám",
+    "start": 7,
+    "end": 11
+   },
+   {
+    "text": "bệnh",
+    "start": 12,
+    "end": 16
+   },
+   {
+    "text": "cho",
+    "start": 17,
+    "end": 20
+   },
+   {
+    "text": "người",
+    "start": 21,
+    "end": 26
+   },
+   {
+    "text": "nghèo",
+    "start": 27,
+    "end": 32
+   },
+   {
+    "text": "ở",
+    "start": 33,
+    "end": 34
+   },
+   {
+    "text": "vùng_sâu",
+    "start": 35,
+    "end": 43
+   }
+  ]
+ },
+ {
+  "text": "kỹ sư xây dựng cầu đường cho quê hương",
+  "syllables": [
+   "kỹ",
+   "sư",
+   "xây",
+   "dựng",
+   "cầu",
+   "đường",
+   "cho",
+   "quê",
+   "hương"
+  ],
+  "words": [
+   "kỹ_sư",
+   "xây_dựng",
+   "cầu_đường",
+   "cho",
+   "quê_hương"
+  ],
+  "words_native": [
+   "kỹ_sư",
+   "xây_dựng",
+   "cầu_đường",
+   "cho",
+   "quê_hương"
+  ],
+  "spans": [
+   {
+    "text": "kỹ_sư",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "text": "xây_dựng",
+    "start": 6,
+    "end": 14
+   },
+   {
+    "text": "cầu_đường",
+    "start": 15,
+    "end": 24
+   },
+   {
+    "text": "cho",
+    "start": 25,
+    "end": 28
+   },
+   {
+    "text": "quê_hương",
+    "start": 29,
+    "end": 38
+   }
+  ]
+ },
+ {
+  "text": "nhà văn viết truyện ngắn về đời sống nông thôn",
+  "syllables": [
+   "nhà",
+   "văn",
+   "viết",
+   "truyện",
+   "ngắn",
+   "về",
+   "đời",
+   "sống",
+   "nông",
+   "thôn"
+  ],
+  "words": [
+   "nhà_văn",
+   "viết",
+   "truyện_ngắn",
+   "về",
+   "đời_sống",
+   "nông_thôn"
+  ],
+  "words_native": [
+   "nhà_văn",
+   "viết",
+   "truyện_ngắn",
+   "về",
+   "đời_sống",
+   "nông_thôn"
+  ],
+  "spans": [
+   {
+    "text": "nhà_văn",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "text": "viết",
+    "start": 8,
+    "end": 12
+   },
+   {
+    "text": "truyện_ngắn",
+    "start": 13,
+    "end": 24
+   },
+   {
+    "text": "về",
+    "start": 25,
+    "end": 27
+   },
+   {
+    "text": "đời_sống",
+    "start": 28,
+    "end": 36
+   },
+   {
+    "text": "nông_thôn",
+    "start": 37,
+    "end": 46
+   }
+  ]
+ },
+ {
+  "text": "họa sĩ vẽ tranh phong cảnh đồng quê mùa gặt",
+  "syllables": [
+   "họa",
+   "sĩ",
+   "vẽ",
+   "tranh",
+   "phong",
+   "cảnh",
+   "đồng",
+   "quê",
+   "mùa",
+   "gặt"
+  ],
+  "words": [
+   "họa_sĩ",
+   "vẽ",
+   "tranh_phong",
+   "cảnh",
+   "đồng_quê_mùa",
+   "gặt"
+  ],
+  "words_native": [
+   "hoạ_sĩ",
+   "vẽ",
+   "tranh_phong",
+   "cảnh",
+   "đồng_quê",
+   "mùa",
+   "gặt"
+  ],
+  "spans": [
+   {
+    "text": "họa_sĩ",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "text": "vẽ",
+    "start": 7,
+    "end": 9
+   },
+   {
+    "text": "tranh_phong",
+    "start": 10,
+    "end": 21
+   },
+   {
+    "text": "cảnh",
+    "start": 22,
+    "end": 26
+   },
+   {
+    "text": "đồng_quê_mùa",
+    "start": 27,
+    "end": 39
+   },
+   {
+    "text": "gặt",
+    "start": 40,
+    "end": 43
+   }
+  ]
+ },
+ {
+  "text": "ca sĩ hát bài ca cổ truyền thống quê nhà",
+  "syllables": [
+   "ca",
+   "sĩ",
+   "hát",
+   "bài",
+   "ca",
+   "cổ",
+   "truyền",
+   "thống",
+   "quê",
+   "nhà"
+  ],
+  "words": [
+   "ca_sĩ",
+   "hát",
+   "bài",
+   "ca",
+   "cổ_truyền_thống",
+   "quê",
+   "nhà"
+  ],
+  "words_native": [
+   "ca_sĩ",
+   "hát",
+   "bài",
+   "ca",
+   "cổ_truyền_thống",
+   "quê",
+   "nhà"
+  ],
+  "spans": [
+   {
+    "text": "ca_sĩ",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "text": "hát",
+    "start": 6,
+    "end": 9
+   },
+   {
+    "text": "bài",
+    "start": 10,
+    "end": 13
+   },
+   {
+    "text": "ca",
+    "start": 14,
+    "end": 16
+   },
+   {
+    "text": "cổ_truyền_thống",
+    "start": 17,
+    "end": 32
+   },
+   {
+    "text": "quê",
+    "start": 33,
+    "end": 36
+   },
+   {
+    "text": "nhà",
+    "start": 37,
+    "end": 40
+   }
+  ]
+ },
+ {
+  "text": "diễn viên đóng vai anh hùng trong vở kịch lịch sử",
+  "syllables": [
+   "diễn",
+   "viên",
+   "đóng",
+   "vai",
+   "anh",
+   "hùng",
+   "trong",
+   "vở",
+   "kịch",
+   "lịch",
+   "sử"
+  ],
+  "words": [
+   "diễn_viên",
+   "đóng",
+   "vai",
+   "anh_hùng",
+   "trong",
+   "vở",
+   "kịch",
+   "lịch_sử"
+  ],
+  "words_native": [
+   "diễn_viên",
+   "đóng",
+   "vai",
+   "anh_hùng",
+   "trong",
+   "vở",
+   "kịch",
+   "lịch_sử"
+  ],
+  "spans": [
+   {
+    "text": "diễn_viên",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "text": "đóng",
+    "start": 10,
+    "end": 14
+   },
+   {
+    "text": "vai",
+    "start": 15,
+    "end": 18
+   },
+   {
+    "text": "anh_hùng",
+    "start": 19,
+    "end": 27
+   },
+   {
+    "text": "trong",
+    "start": 28,
+    "end": 33
+   },
+   {
+    "text": "vở",
+    "start": 34,
+    "end": 36
+   },
+   {
+    "text": "kịch",
+    "start": 37,
+    "end": 41
+   },
+   {
+    "text": "lịch_sử",
+    "start": 42,
+    "end": 49
+   }
+  ]
+ },
+ {
+  "text": "nhà báo phỏng vấn chuyên gia kinh tế hàng đầu",
+  "syllables": [
+   "nhà",
+   "báo",
+   "phỏng",
+   "vấn",
+   "chuyên",
+   "gia",
+   "kinh",
+   "tế",
+   "hàng",
+   "đầu"
+  ],
+  "words": [
+   "nhà_báo",
+   "phỏng_vấn",
+   "chuyên_gia",
+   "kinh_tế",
+   "hàng_đầu"
+  ],
+  "words_native": [
+   "nhà_báo",
+   "phỏng_vấn",
+   "chuyên_gia",
+   "kinh_tế",
+   "hàng_đầu"
+  ],
+  "spans": [
+   {
+    "text": "nhà_báo",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "text": "phỏng_vấn",
+    "start": 8,
+    "end": 17
+   },
+   {
+    "text": "chuyên_gia",
+    "start": 18,
+    "end": 28
+   },
+   {
+    "text": "kinh_tế",
+    "start": 29,
+    "end": 36
+   },
+   {
+    "text": "hàng_đầu",
+    "start": 37,
+    "end": 45
+   }
+  ]
+ },
+ {
+  "text": "sinh viên tốt nghiệp ra trường tìm việc làm",
+  "syllables": [
+   "sinh",
+   "viên",
+   "tốt",
+   "nghiệp",
+   "ra",
+   "trường",
+   "tìm",
+   "việc",
+   "làm"
+  ],
+  "words": [
+   "sinh_viên",
+   "tốt_nghiệp",
+   "ra",
+   "trường",
+   "tìm",
+   "việc_làm"
+  ],
+  "words_native": [
+   "sinh_viên",
+   "tốt_nghiệp",
+   "ra",
+   "trường",
+   "tìm",
+   "việc_làm"
+  ],
+  "spans": [
+   {
+    "text": "sinh_viên",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "text": "tốt_nghiệp",
+    "start": 10,
+    "end": 20
+   },
+   {
+    "text": "ra",
+    "start": 21,
+    "end": 23
+   },
+   {
+    "text": "trường",
+    "start": 24,
+    "end": 30
+   },
+   {
+    "text": "tìm",
+    "start": 31,
+    "end": 34
+   },
+   {
+    "text": "việc_làm",
+    "start": 35,
+    "end": 43
+   }
+  ]
+ },
+ {
+  "text": "chủ tịch xã họp dân bàn việc làm đường",
+  "syllables": [
+   "chủ",
+   "tịch",
+   "xã",
+   "họp",
+   "dân",
+   "bàn",
+   "việc",
+   "làm",
+   "đường"
+  ],
+  "words": [
+   "chủ_tịch",
+   "xã",
+   "họp",
+   "dân_bàn",
+   "việc_làm",
+   "đường"
+  ],
+  "words_native": [
+   "chủ_tịch",
+   "xã",
+   "họp",
+   "dân",
+   "bàn",
+   "việc_làm",
+   "đường"
+  ],
+  "spans": [
+   {
+    "text": "chủ_tịch",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "text": "xã",
+    "start": 9,
+    "end": 11
+   },
+   {
+    "text": "họp",
+    "start": 12,
+    "end": 15
+   },
+   {
+    "text": "dân_bàn",
+    "start": 16,
+    "end": 23
+   },
+   {
+    "text": "việc_làm",
+    "start": 24,
+    "end": 32
+   },
+   {
+    "text": "đường",
+    "start": 33,
+    "end": 38
+   }
+  ]
+ },
+ {
+  "text": "thôn bản vùng cao được hỗ trợ cây con giống",
+  "syllables": [
+   "thôn",
+   "bản",
+   "vùng",
+   "cao",
+   "được",
+   "hỗ",
+   "trợ",
+   "cây",
+   "con",
+   "giống"
+  ],
+  "words": [
+   "thôn_bản",
+   "vùng_cao",
+   "được",
+   "hỗ_trợ",
+   "cây",
+   "con_giống"
+  ],
+  "words_native": [
+   "thôn_bản",
+   "vùng_cao",
+   "được",
+   "hỗ_trợ",
+   "cây",
+   "con_giống"
+  ],
+  "spans": [
+   {
+    "text": "thôn_bản",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "text": "vùng_cao",
+    "start": 9,
+    "end": 17
+   },
+   {
+    "text": "được",
+    "start": 18,
+    "end": 22
+   },
+   {
+    "text": "hỗ_trợ",
+    "start": 23,
+    "end": 29
+   },
+   {
+    "text": "cây",
+    "start": 30,
+    "end": 33
+   },
+   {
+    "text": "con_giống",
+    "start": 34,
+    "end": 43
+   }
+  ]
+ },
+ {
+  "text": "hợp tác xã nông nghiệp giúp bà con tiêu thụ nông sản",
+  "syllables": [
+   "hợp",
+   "tác",
+   "xã",
+   "nông",
+   "nghiệp",
+   "giúp",
+   "bà",
+   "con",
+   "tiêu",
+   "thụ",
+   "nông",
+   "sản"
+  ],
+  "words": [
+   "hợp_tác_xã",
+   "nông_nghiệp",
+   "giúp",
+   "bà_con",
+   "tiêu_thụ",
+   "nông_sản"
+  ],
+  "words_native": [
+   "hợp_tác_xã",
+   "nông_nghiệp",
+   "giúp",
+   "bà_con",
+   "tiêu_thụ",
+   "nông_sản"
+  ],
+  "spans": [
+   {
+    "text": "hợp_tác_xã",
+    "start": 0,
+    "end": 10
+   },
+   {
+    "text": "nông_nghiệp",
+    "start": 11,
+    "end": 22
+   },
+   {
+    "text": "giúp",
+    "start": 23,
+    "end": 27
+   },
+   {
+    "text": "bà_con",
+    "start": 28,
+    "end": 34
+   },
+   {
+    "text": "tiêu_thụ",
+    "start": 35,
+    "end": 43
+   },
+   {
+    "text": "nông_sản",
+    "start": 44,
+    "end": 52
+   }
+  ]
+ },
+ {
+  "text": "Tôi đang nghiên cứu trí tuệ nhân tạo ở Hà Nội.",
+  "syllables": [
+   "Tôi",
+   "đang",
+   "nghiên",
+   "cứu",
+   "trí",
+   "tuệ",
+   "nhân",
+   "tạo",
+   "ở",
+   "Hà",
+   "Nội",
+   "."
+  ],
+  "words": [
+   "Tôi",
+   "đang",
+   "nghiên_cứu",
+   "trí_tuệ_nhân_tạo",
+   "ở",
+   "Hà_Nội",
+   "."
+  ],
+  "words_native": [
+   "Tôi",
+   "đang",
+   "nghiên_cứu",
+   "trí_tuệ_nhân_tạo",
+   "ở",
+   "Hà_Nội",
+   "."
+  ],
+  "spans": [
+   {
+    "text": "Tôi",
+    "start": 0,
+    "end": 3
+   },
+   {
+    "text": "đang",
+    "start": 4,
+    "end": 8
+   },
+   {
+    "text": "nghiên_cứu",
+    "start": 9,
+    "end": 19
+   },
+   {
+    "text": "trí_tuệ_nhân_tạo",
+    "start": 20,
+    "end": 36
+   },
+   {
+    "text": "ở",
+    "start": 37,
+    "end": 38
+   },
+   {
+    "text": "Hà_Nội",
+    "start": 39,
+    "end": 45
+   },
+   {
+    "text": ".",
+    "start": 45,
+    "end": 46
+   }
+  ]
+ },
+ {
+  "text": "Hôm nay trời đẹp, học sinh đi học bằng xe đạp.",
+  "syllables": [
+   "Hôm",
+   "nay",
+   "trời",
+   "đẹp",
+   ",",
+   "học",
+   "sinh",
+   "đi",
+   "học",
+   "bằng",
+   "xe",
+   "đạp",
+   "."
+  ],
+  "words": [
+   "Hôm_nay",
+   "trời",
+   "đẹp",
+   ",",
+   "học_sinh",
+   "đi",
+   "học",
+   "bằng",
+   "xe_đạp",
+   "."
+  ],
+  "words_native": [
+   "Hôm_nay",
+   "trời",
+   "đẹp",
+   ",",
+   "học_sinh",
+   "đi",
+   "học",
+   "bằng",
+   "xe_đạp",
+   "."
+  ],
+  "spans": [
+   {
+    "text": "Hôm_nay",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "text": "trời",
+    "start": 8,
+    "end": 12
+   },
+   {
+    "text": "đẹp",
+    "start": 13,
+    "end": 16
+   },
+   {
+    "text": ",",
+    "start": 16,
+    "end": 17
+   },
+   {
+    "text": "học_sinh",
+    "start": 18,
+    "end": 26
+   },
+   {
+    "text": "đi",
+    "start": 27,
+    "end": 29
+   },
+   {
+    "text": "học",
+    "start": 30,
+    "end": 33
+   },
+   {
+    "text": "bằng",
+    "start": 34,
+    "end": 38
+   },
+   {
+    "text": "xe_đạp",
+    "start": 39,
+    "end": 45
+   },
+   {
+    "text": ".",
+    "start": 45,
+    "end": 46
+   }
+  ]
+ },
+ {
+  "text": "Bảo hiểm y tế hộ gia đình đóng theo mức tham chiếu năm hai nghìn không trăm hai mươi sáu.",
+  "syllables": [
+   "Bảo",
+   "hiểm",
+   "y",
+   "tế",
+   "hộ",
+   "gia",
+   "đình",
+   "đóng",
+   "theo",
+   "mức",
+   "tham",
+   "chiếu",
+   "năm",
+   "hai",
+   "nghìn",
+   "không",
+   "trăm",
+   "hai",
+   "mươi",
+   "sáu",
+   "."
+  ],
+  "words": [
+   "Bảo_hiểm_y_tế",
+   "hộ",
+   "gia_đình",
+   "đóng",
+   "theo",
+   "mức",
+   "tham_chiếu",
+   "năm",
+   "hai",
+   "nghìn",
+   "không",
+   "trăm",
+   "hai_mươi",
+   "sáu",
+   "."
+  ],
+  "words_native": [
+   "Bảo_hiểm_y_tế",
+   "hộ",
+   "gia_đình",
+   "đóng",
+   "theo",
+   "mức",
+   "tham_chiếu",
+   "năm",
+   "hai",
+   "nghìn",
+   "không",
+   "trăm",
+   "hai_mươi",
+   "sáu",
+   "."
+  ],
+  "spans": [
+   {
+    "text": "Bảo_hiểm_y_tế",
+    "start": 0,
+    "end": 13
+   },
+   {
+    "text": "hộ",
+    "start": 14,
+    "end": 16
+   },
+   {
+    "text": "gia_đình",
+    "start": 17,
+    "end": 25
+   },
+   {
+    "text": "đóng",
+    "start": 26,
+    "end": 30
+   },
+   {
+    "text": "theo",
+    "start": 31,
+    "end": 35
+   },
+   {
+    "text": "mức",
+    "start": 36,
+    "end": 39
+   },
+   {
+    "text": "tham_chiếu",
+    "start": 40,
+    "end": 50
+   },
+   {
+    "text": "năm",
+    "start": 51,
+    "end": 54
+   },
+   {
+    "text": "hai",
+    "start": 55,
+    "end": 58
+   },
+   {
+    "text": "nghìn",
+    "start": 59,
+    "end": 64
+   },
+   {
+    "text": "không",
+    "start": 65,
+    "end": 70
+   },
+   {
+    "text": "trăm",
+    "start": 71,
+    "end": 75
+   },
+   {
+    "text": "hai_mươi",
+    "start": 76,
+    "end": 84
+   },
+   {
+    "text": "sáu",
+    "start": 85,
+    "end": 88
+   },
+   {
+    "text": ".",
+    "start": 88,
+    "end": 89
+   }
+  ]
+ },
+ {
+  "text": "“Hóa học,” cô giáo nói, “rất thú vị!” (đó là nhận xét của học-sinh lớp 10B trường THPT).",
+  "syllables": [
+   "“",
+   "Hóa",
+   "học",
+   ",”",
+   "cô",
+   "giáo",
+   "nói",
+   ",",
+   "“",
+   "rất",
+   "thú",
+   "vị",
+   "!”",
+   "(",
+   "đó",
+   "là",
+   "nhận",
+   "xét",
+   "của",
+   "học-sinh",
+   "lớp",
+   "10B",
+   "trường",
+   "THPT",
+   ")."
+  ],
+  "words": [
+   "“",
+   "Hóa_học",
+   ",”",
+   "cô_giáo",
+   "nói",
+   ",",
+   "“",
+   "rất",
+   "thú_vị",
+   "!”",
+   "(",
+   "đó",
+   "là",
+   "nhận_xét",
+   "của",
+   "học-sinh",
+   "lớp",
+   "10B",
+   "trường",
+   "THPT",
+   ")."
+  ],
+  "words_native": [
+   "“",
+   "Hoá_học",
+   ",",
+   "”",
+   "cô_giáo",
+   "nói",
+   ",",
+   "“",
+   "rất",
+   "thú_vị",
+   "!",
+   "”",
+   "(",
+   "đó",
+   "là",
+   "nhận_xét",
+   "của",
+   "học-sinh",
+   "lớp",
+   "10B",
+   "trường",
+   "THPT",
+   ")",
+   "."
+  ],
+  "spans": [
+   {
+    "text": "“",
+    "start": 0,
+    "end": 1
+   },
+   {
+    "text": "Hóa_học",
+    "start": 1,
+    "end": 8
+   },
+   {
+    "text": ",”",
+    "start": 8,
+    "end": 10
+   },
+   {
+    "text": "cô_giáo",
+    "start": 11,
+    "end": 18
+   },
+   {
+    "text": "nói",
+    "start": 19,
+    "end": 22
+   },
+   {
+    "text": ",",
+    "start": 22,
+    "end": 23
+   },
+   {
+    "text": "“",
+    "start": 24,
+    "end": 25
+   },
+   {
+    "text": "rất",
+    "start": 25,
+    "end": 28
+   },
+   {
+    "text": "thú_vị",
+    "start": 29,
+    "end": 35
+   },
+   {
+    "text": "!”",
+    "start": 35,
+    "end": 37
+   },
+   {
+    "text": "(",
+    "start": 38,
+    "end": 39
+   },
+   {
+    "text": "đó",
+    "start": 39,
+    "end": 41
+   },
+   {
+    "text": "là",
+    "start": 42,
+    "end": 44
+   },
+   {
+    "text": "nhận_xét",
+    "start": 45,
+    "end": 53
+   },
+   {
+    "text": "của",
+    "start": 54,
+    "end": 57
+   },
+   {
+    "text": "học-sinh",
+    "start": 58,
+    "end": 66
+   },
+   {
+    "text": "lớp",
+    "start": 67,
+    "end": 70
+   },
+   {
+    "text": "10B",
+    "start": 71,
+    "end": 74
+   },
+   {
+    "text": "trường",
+    "start": 75,
+    "end": 81
+   },
+   {
+    "text": "THPT",
+    "start": 82,
+    "end": 86
+   },
+   {
+    "text": ").",
+    "start": 86,
+    "end": 88
+   }
+  ]
+ }
+]
