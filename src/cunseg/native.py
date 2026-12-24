@@ -23,6 +23,7 @@ from pathlib import Path
 
 _WS = " \t\n\x0b\f\r"
 _TRIM_CHARS = "".join(chr(i) for i in range(0x21))
+_SPACE_RE = re.compile(r"[^\S\n]")
 
 
 @dataclass(frozen=True)
@@ -34,6 +35,27 @@ class NativeWordSpan:
 
 def _jtrim(s: str) -> str:
     return s.strip(_TRIM_CHARS)
+
+
+def _clean(text: str) -> str:
+    """NFC, rồi mỗi khoảng trắng Unicode (trừ xuống dòng) -> một ' ': NBSP từ web/Word nếu
+    để nguyên sẽ dính vào trong token. Đổi 1-1 nên offset giữ nguyên."""
+    return _SPACE_RE.sub(" ", unicodedata.normalize("NFC", text))
+
+
+def _java_order(words: list[str]) -> dict[str, None]:
+    """Thứ tự duyệt HashSet của bản Java. Tokenizer lấy mục khớp đầu tiên, mà set của Python
+    đổi thứ tự theo từng tiến trình: "7.000km2" lúc ra "km2", lúc ra "k m2"."""
+    size = 16
+    while len(words) > size * 0.75:
+        size *= 2
+
+    def slot(w: str) -> int:
+        h = 0
+        for c in w:
+            h = (31 * h + ord(c)) & 0xFFFFFFFF
+        return (h ^ h >> 16) & (size - 1)
+    return dict.fromkeys(sorted(words, key=slot))
 
 
 def _is_letter(ch: str) -> bool:
@@ -139,8 +161,8 @@ class NativeRDR:
         except (OSError, ValueError) as e:
             raise OSError(f"Failed to load CunSeg native asset from {p}: {e}") from e
         self.normalizer: list[tuple[str, str]] = [tuple(x) for x in asset["normalizer"]]
-        self.abbrev = set(asset["abbrev"])
-        self.exception = set(asset["exception"])
+        self.abbrev = _java_order(asset["abbrev"])
+        self.exception = _java_order(asset["exception"])
         self.vn_dict = set(asset["dict"])
         self.locations = set(asset["locations"])
         self.country_l = set(asset["country_l"])
@@ -456,7 +478,7 @@ class NativeRDR:
         # Dựng từ chuỗi đã segment của từng câu (giữ nguyên dấu "_" đầu câu
         # khi token đầu bị gắn nhãn I, đúng như segmentTokenizedString của Java).
         # NFC trước: text NFD (macOS, PDF) làm hỏng tra từ điển (F1 = 0 khi đo).
-        text = unicodedata.normalize("NFC", text)
+        text = _clean(text)
         words: list[str] = []
         for line in text.split("\n"):
             if not line.strip():
@@ -474,8 +496,10 @@ class NativeRDR:
         # Căn các form đã chuẩn hoá về text gốc theo thứ tự; token đầu câu bị
         # gắn nhãn I giữ nguyên dấu "_" đầu như bản Java (word text có thể bắt
         # đầu bằng "_", span vẫn trỏ đúng vị trí ký tự trong text gốc).
-        text = unicodedata.normalize("NFC", text)  # offsets trỏ vào text đã NFC (như neural)
-        inverse = [(v, k) for k, v in self.normalizer]
+        text = _clean(text)  # offsets trỏ vào text đã NFC (như neural)
+        surface = text  # bản chuẩn hoá như form (cặp k, v cùng độ dài nên vị trí không đổi)
+        for k, v in self.normalizer:
+            surface = surface.replace(k, v)
         grouped: list[tuple[str, list[str]]] = []
         for line in text.split("\n"):
             if not line.strip():
@@ -498,13 +522,11 @@ class NativeRDR:
         for prefix, forms in grouped:
             start = end = None
             for form in forms:
-                found = text.find(form, cursor)
-                if found < 0:
-                    for nv, nk in inverse:
-                        if nv in form:
-                            found = text.find(form.replace(nv, nk), cursor)
-                            if found >= 0:
-                                break
+                found = surface.find(form, cursor)
+                # tokenizer có thể cắt giữa một cặp ("hóa@x.vn" -> "hó", "a@x.vn"): form khớp text gốc trước
+                raw = text.find(form, cursor, found + len(form) - 1 if found >= 0 else len(text))
+                if raw >= 0:
+                    found = raw
                 if found < 0:
                     found = cursor
                 if start is None:

@@ -10,10 +10,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from cunseg.features import (
     Vocab,
     encode_batch,
+    line_starts,
     split_syllables,
     split_syllables_with_offsets,
 )
-from cunseg.infer import decode_words
+from cunseg.infer import _chunks, decode_spans, decode_words
 
 PUBLIC = Path(__file__).resolve().parent.parent
 HAS_MODEL = (PUBLIC / "models" / "cun-seg.onnx").exists()
@@ -192,6 +193,7 @@ def test_rust_core_golden_parity(tmp_path):
         pytest.skip("Rust core binary đi kèm chỉ có bản Linux x86-64")
     cases = json.loads((PUBLIC / "tests" / "golden.json").read_text(encoding="utf-8"))
     inp, outp = tmp_path / "in.txt", tmp_path / "out.txt"
+    cases = [c for c in cases if "\n" not in c["text"]]  # một dòng vào = một dòng ra
     inp.write_text("\n".join(c["text"] for c in cases) + "\n", encoding="utf-8")
     subprocess.run([str(binary), str(PUBLIC / "models" / "cun-seg.bin"),
                     str(inp), str(outp)], check=True, timeout=180)
@@ -214,7 +216,7 @@ def test_lite_profile_uses_own_vocab():
     finally:
         seg.close()
     # model_path trỏ thẳng file lite cũng phải tự tìm vocab-lite.json
-    seg2 = Segmenter(model_path=PUBLIC / "models" / "cun-seg-lite.onnx", mode="neural")
+    seg2 = Segmenter(model_path=PUBLIC / "models" / "cun-seg-lite.onnx", model_dir=PUBLIC / "models", mode="neural")
     try:
         assert seg2.segment_words(text) == words
     finally:
@@ -256,3 +258,75 @@ def test_split_keeps_percent_and_abbrev_dot_attached():
     assert split_syllables("TP. Hồ Chí Minh v.v. và 100%.") == ["TP.", "Hồ", "Chí", "Minh", "v.v.", "và", "100%", "."]
     assert split_syllables("**quan trọng**: `x` #tag C#") == ["**", "quan", "trọng", "**:", "`", "x", "`", "#", "tag", "C#"]
     assert decode_words(["TP.", "Hồ", "Chí"], [0, 1, 1]) == ["TP.", "Hồ_Chí"]  # sau dấu dính luôn là từ mới
+
+
+def test_decode_markdown_and_closing_brackets_follow_labels():
+    assert decode_words(["`", "make", "`"], [0, 1, 1]) == ["`_make_`"]
+    assert decode_words(["**", "quan", "trọng", "**"], [0, 1, 1, 0]) == ["**_quan_trọng", "**"]
+    assert decode_words(["lớp", ")", "a"], [0, 1, 1]) == ["lớp_)", "a"]  # sau ')' vẫn ép B
+    assert decode_words(["a", ").", "b"], [0, 1, 1]) == ["a", ").", "b"]
+
+
+def test_output_step_splits_marks_with_spans():
+    text = "(học sinh… nói: 'chờ' ...), my_var? ❤️ – ×2 ____ a....!"
+    triples = split_syllables_with_offsets(text)
+    spans = decode_spans(triples, [0, 0, 1] + [0] * (len(triples) - 3))
+    assert [w for w, _, _ in spans] == [
+        "(", "học_sinh", "…", "nói", ":", "'", "chờ", "'", "...", ")", ",", "my_var", "?", "❤️", "–",
+        "×2", "_", "_", "_", "_", "a", "....", "!"]
+    assert all(text[a:b].replace(" ", "_") == w for w, a, b in spans)
+    # từ ghép từ hai âm tiết toàn dấu: '_' nối không thành từ
+    assert [w for w, _, _ in decode_spans([("`", 0, 1), (")", 1, 2)], [0, 1])] == ["`", ")"]
+
+
+def test_newline_is_hard_boundary_unless_lowercase_follows():
+    text = "Hà Nội\n\nHôm nay đẹp\r\ntrời\n2020"
+    triples = split_syllables_with_offsets(text)
+    assert line_starts(text, triples) == {2, 6}
+    assert line_starts("Hà Nội là", split_syllables_with_offsets("Hà Nội là")) == set()
+    assert _chunks([s for s, _, _ in triples], breaks={2, 6}) == \
+        [["Hà", "Nội"], ["Hôm", "nay", "đẹp", "trời"], ["2020"]]
+
+
+@pytest.mark.skipif(not HAS_MODEL, reason="models/cun-seg.onnx not populated (release pending)")
+def test_neural_lines_batch_threads_and_normalized_offsets():
+    from cunseg import Segmenter
+    lines = ["Trường THCS Hùng Vương", "Trường Tiểu học Kim Đồng"]
+    texts = ["", "Học sinh đi học…", "\n".join(lines), "xe đạp mới\nsách giáo khoa", " \n ", "Hòa bình (thủy lợi)."] * 3
+    with Segmenter(model_dir=PUBLIC / "models", mode="neural") as s:
+        assert s._sess.get_session_options().intra_op_num_threads == 1
+        assert s.segment(texts[2]) == " ".join(s.segment(x) for x in lines)
+        assert s.segment_batch(texts) == s.segment_batch(iter(texts)) == [s.segment(t) for t in texts]
+    with Segmenter(model_dir=PUBLIC / "models", mode="neural", normalize_surface=True) as s:
+        spans = s.segment_offsets("hòa bình khỏe mạnh")
+        assert [x.text for x in spans] == s.segment_words("hòa bình khỏe mạnh") == ["hoà_bình", "khoẻ_mạnh"]
+        assert [(x.start, x.end) for x in spans] == [(0, 8), (9, 18)]
+
+
+@pytest.mark.skipif(not HAS_NATIVE, reason="models/cun-seg.bin not populated (release pending)")
+def test_native_offsets_mixed_tone_placement_and_unicode_spaces():
+    from cunseg.infer import _teacher_normalized
+    from cunseg.native import NativeRDR
+    nat = NativeRDR(PUBLIC / "models" / "cun-seg.bin")
+    text = "Nền văn hóa Việt rất đẹp. Bảo tàng văn hoá mở cửa,\nngười khoẻ và người khỏe."
+    spans = nat.segment_offsets(text)
+    assert [_teacher_normalized(text[s.start:s.end].replace(" ", "_")) for s in spans] == [s.text for s in spans]
+    assert [text[s.start:s.end] for s in spans if s.text == "văn_hoá"] == ["văn hóa", "văn hoá"]
+    # tokenizer cắt giữa cặp 'óa'; 'xóm' phía sau không được kéo span đi
+    text = "Bị xóa@user, ở xóm."
+    assert [text[s.start:s.end] for s in nat.segment_offsets(text)] == ["Bị", "xó", "a@user", ",", "ở", "xóm", "."]
+    # khoảng trắng Unicode = ' ', offset không đổi
+    plain = "Hà Nội là thủ đô"
+    for sp in "\u00a0\u3000\u2028\u202f":
+        assert nat.segment_words(plain.replace(" ", sp)) == ["Hà_Nội", "là", "thủ_đô"]
+        assert nat.segment_offsets(plain.replace(" ", sp)) == nat.segment_offsets(plain)
+
+
+@pytest.mark.skipif(not HAS_NATIVE, reason="models/cun-seg.bin not populated (release pending)")
+def test_native_tokenizer_order_is_the_java_one():
+    from cunseg.native import NativeRDR
+    nat = NativeRDR(PUBLIC / "models" / "cun-seg.bin")
+    # đầu ra của Tokenizer bản Java; duyệt bằng set thì kết quả đổi theo PYTHONHASHSEED
+    for text, tokens in {"7.000km2": "7.000 km2", "300km/s": "300k m/s", "PGS.TS.BS": "P GS.TS . BS",
+                         "T.O.P.U.S.A": "T.O.P. U.S.A"}.items():
+        assert nat.tokenize(text) == tokens.split(" ")

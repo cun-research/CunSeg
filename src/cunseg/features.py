@@ -49,7 +49,7 @@ def ends_glued(syl: str) -> bool:
 
 
 def is_punct_only(syl: str) -> bool:
-    return bool(syl) and all(not c.isalnum() for c in syl)
+    return bool(syl) and not any(map(str.isalnum, syl))
 
 def split_syllables(text: str) -> list[str]:
     """Whitespace syllables with edge punctuation runs detached (each run = 1 syllable)."""
@@ -73,6 +73,15 @@ def split_syllables_with_offsets(text: str) -> list[tuple[str, int, int]]:
             if e > s:
                 out.append((text[s:e], s, e))
     return out
+
+def line_starts(text: str, triples: list[tuple[str, int, int]]) -> set[int]:
+    """Chỉ số âm tiết mở dòng mới (ranh giới cứng). Dòng bắt đầu bằng chữ thường
+    là câu bị ngắt dòng giữa chừng: dấu xuống dòng đó chỉ là khoảng trắng."""
+    text = nfc(text)
+    if "\n" not in text:
+        return set()
+    return {i for i in range(1, len(triples))
+            if "\n" in text[triples[i - 1][2]:triples[i][1]] and not triples[i][0][0].islower()}
 
 def syllable_feats(syl: str) -> list[float]:
     """[has_digit, has_inner_punct, is_title, is_upper, mixed_alnum, hyphenated].

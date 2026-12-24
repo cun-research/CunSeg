@@ -15,7 +15,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="cunseg", description="Vietnamese word segmentation (CunSeg ONNX)")
     ap.add_argument("--model-path", default=None, help="đường dẫn cun-seg.onnx (hoặc thư mục model)")
     ap.add_argument("--model-dir", default=None, help="thư mục chứa cun-seg.onnx + vocab.json")
-    ap.add_argument("--threads", type=int, default=0)
+    ap.add_argument("--threads", type=int, default=1, help="0 = mặc định của ONNX Runtime")
     ap.add_argument("--json", action="store_true", help="JSON list các từ mỗi dòng")
     ap.add_argument("--offsets", action="store_true", help="JSON [{text,start,end}] mỗi dòng")
     ap.add_argument("--version", action="version", version=f"cunseg {__version__}")

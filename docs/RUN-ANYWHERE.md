@@ -6,7 +6,7 @@ One artifact set, two engines:
 - **Native** (`cun-seg.bin`): a port of the RDRsegmenter rules, giving the same output as the teacher. It is the default for the Python wrapper
   (`mode="auto"`) and the `cunseg` CLI. A Rust binary lives in `native-core/` (GitHub release zip).
 
-ONNX steps, the same everywhere: featurize ([`ONNX_CONTRACT.md`](ONNX_CONTRACT.md)) → run → argmax → forced-B decode → words joined with `_`.
+ONNX steps, the same everywhere: featurize ([`ONNX_CONTRACT.md`](ONNX_CONTRACT.md)) → run → argmax → forced-B decode → words joined with `_` → output step.
 
 ## 1. Platform × runtime matrix
 
@@ -141,9 +141,13 @@ serve `ort-wasm-simd-threaded.wasm` from the same origin (`wasmPaths`) with COOP
   a listed abbreviation stay attached (`12,5%`, `TP.`). Punctuation is kept, unlike CunCAPU.
 - **OOV id:** `1 + len(vocab.syll) + u64_le(blake2b(utf8(lower), digest_size=8)) % hash_buckets`. The modulo is unsigned, and `hash_buckets` comes from the **paired** vocab.
 - **Chunks:** at most 512 syllables. Once a chunk has at least 16 syllables, prefer breaking after a `.`/`?`/`!` syllable.
+  A line break (`\n`) always starts a new chunk and forces B, unless the next line starts with a lowercase letter (new in v1.1.0).
 - **Decode:** argmax, then force B on the first syllable, on punctuation-only syllables, and on the syllable right after
-  one or after an attached `%`/`.` syllable.
+  one or after an attached `%`/`.` syllable. Exception: the syllables `)`, `]`, `}`, `` ` `` and `**` are not forced to B for being punctuation, and
+  `` ` `` and `**` do not force B on the next syllable; there the argmax decides.
   Words are maximal B→I… runs joined with `_`, keeping the original surface.
+- **Output step (new in v1.1.0):** punctuation-only words are split into single marks (`),` → `)` `,`; `...` stays whole) and trailing `…` and `'`
+  are taken off words. Exact pattern in `ONNX_CONTRACT.md`, code in `outputWords` of `featurize.mjs`.
 - **Empty or whitespace-only input:** return empty output and don't call the model.
 
 Each harness feeds `examples/fixture.json` (exact model inputs written by the Python reference, `python examples/make_fixture.py`) to the shipped model and must reproduce every argmax and every BLAKE2b OOV id (exit 0). They verify the session, tensor and output code below; text featurization itself is not ported to these languages (port it from `ONNX_CONTRACT.md` and check it against `tests/golden.json`).
@@ -217,25 +221,26 @@ CPU, 1 thread, full Python `segment()` call, p50 per short sentence (README has 
 | `cun-seg-lite.onnx` | ~0.49 | 0.9991 |
 | `cun-seg-nano.onnx` | ~0.42 | 0.9981 |
 
-- **Threads:** use 1 intra-op thread per session (`Segmenter(threads=1)`, `SetIntraOpNumThreads(1)`, `with_intra_threads(1)`,
+- **Threads:** use 1 intra-op thread per session (`Segmenter(threads=1)`, the default since v1.1.0; 0 = ONNX Runtime default; `SetIntraOpNumThreads(1)`, `with_intra_threads(1)`,
   `setIntraOpNumThreads(1)`). For more throughput, add processes or workers, one session each. Sessions are not guaranteed
   thread-safe in every binding.
 - **Profile:** balanced is the default. `lite` is about half the size with almost the same F1. `nano` is the smallest and fastest, for edge devices.
   `max` (FP32) is for reference. Use `mode="native"` when you need the teacher's exact (VnCoreNLP-compatible) tokens.
 - **Static INT8 = batch-safe:** fixed QDQ activation scales mean batched and batch=1 runs give identical labels.
-  Pad with `syll_ids=0` and `mask=0`. On CPU, batching is not faster here, so the reference runs one chunk per call.
+  Pad with `syll_ids=0` and `mask=0`. Since v1.1.0 the reference sorts chunks by length and runs up to 8 per call (about 15% faster).
 - **Warm-up:** create the session once at startup and run one dummy call (e.g. `"xin chào"`) before serving. Reuse it; never create a session per request.
 - **Browser:** WASM stays single-threaded without COOP/COEP. Prefer lite or nano for page weight.
 
 ## 9. Parity checklist (`tests/golden.json`)
 
-Each case is `{text, syllables, words, words_native, spans}`, generated from the shipped artifacts at release time.
+Each case is `{text, syllables, labels, words, words_native, spans}`, generated from the shipped artifacts at release time.
 - [ ] `syllables`: your splitter matches (JS: `node examples/node/check_featurize.mjs`, exit 0).
+- [ ] Decoder: `labels` (raw argmax) plus line starts and the output step give `words`, no model needed (same Node check).
 - [ ] Neural port on the **balanced** profile: `words` and `spans` match.
 - [ ] Native port (`cun-seg.bin`): `words_native` matches.
 - [ ] Lite/nano ports: compare against the Python wrapper on the same `profile` (golden `words` come from balanced).
 - [ ] Vocab pairing: lite uses `vocab-lite.json` (1024 buckets), nano uses `vocab-nano.json` (512).
-- [ ] `feats` width comes from the session (6); the forced-B rules and the 512 / `.?!`≥16 chunk rule are implemented.
+- [ ] `feats` width comes from the session (6); the forced-B rules, the 512 / `.?!`≥16 chunk rule and the line-break rule are implemented.
 - [ ] NFD input (e.g. typed on macOS) segments the same as NFC.
 
 Reference suite: `pip install pytest && pytest tests -q`.

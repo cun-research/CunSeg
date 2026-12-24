@@ -17,10 +17,13 @@ const TRAIL = new Set([...'.,;:?!)]}%\u201d\u2019\u203a\u300d\u300f\u300b\u3011\
 // '%' right after a digit and '.' right after one of these abbreviations stay in the core ("12,5%", "TP.").
 const ABBREV_DOT = new Set("BT Co Corp Dr Inc Ltd MISS MR MRS MS Miss Mr Mrs Ms Ng Prof St TBT TP TT Th Tp v.v".split(" "));
 export const FEAT_DIM = 6;
+// Python str.isdigit(): decimal digits plus superscript, subscript and circled ones ("km²").
+const DIGIT = /[\p{Nd}\u00b2-\u00b3\u00b9\u1369-\u1371\u19da\u2070\u2074-\u2079\u2080-\u2089\u2460-\u2468\u2474-\u247c\u2488-\u2490\u24ea\u24f5-\u24fd\u24ff\u2776-\u277e\u2780-\u2788\u278a-\u2792\u{10a40}-\u{10a43}\u{10e60}-\u{10e68}\u{11052}-\u{1105a}\u{1f100}-\u{1f10a}]/u;
 
 export function splitSyllables(text) {
   const out = [];
-  for (const tok0 of text.normalize("NFC").split(/\s+/).filter(Boolean)) {
+  // Python's \s: unlike JS it has U+001C-001F and U+0085 but not U+FEFF.
+  for (const tok0 of text.normalize("NFC").split(/(?:[^\S\ufeff]|[\x1c-\x1f\x85])+/).filter(Boolean)) {
     let tok = tok0;
     let lead = "";
     while (tok.length && LEAD.has(tok[0])) { lead += tok[0]; tok = tok.slice(1); }
@@ -36,30 +39,46 @@ export function splitSyllables(text) {
   return out;
 }
 
+// Indexes of the syllables that open a new line: a hard boundary (contract step 5, new in v1.1.0).
+// A line that starts with a lowercase letter only continues the previous one.
+export function lineStarts(text) {
+  const out = new Set();
+  let n = 0;
+  for (const line of text.split("\n")) {
+    const sylls = splitSyllables(line);
+    if (n && sylls.length && !/^\p{Lowercase}/u.test(sylls[0])) out.add(n);
+    n += sylls.length;
+  }
+  return out;
+}
+
 export const isPunctOnly = (s) => s.length > 0 && ![...s].some((c) => /[\p{L}\p{N}]/u.test(c));
 // "12,5%" / "TP.": the next syllable always starts a new word.
 export const endsGlued = (s) => s.length > 1 && "%.".includes(s[s.length - 1]) && !isPunctOnly(s);
 
 export function syllableFeats(s) {
   const low = s.toLowerCase();
-  const hasDigit = /\d/.test(s);
+  const hasDigit = DIGIT.test(s);
   const hasAlpha = /[\p{L}]/u.test(s);
+  const isUpper = /\p{Uppercase}/u.test(s) && !/[\p{Lowercase}\p{Lt}]/u.test(s);
   return [
     hasDigit ? 1 : 0,
     [...low].some((c) => !/[\p{L}\p{N}]/u.test(c)) ? 1 : 0,
-    s.length > 0 && s[0].toUpperCase() === s[0] && (s.slice(1) === low.slice(1) || s !== s.toUpperCase()) && s[0].toLowerCase() !== s[0] ? 1 : 0,
-    s.length > 1 && s === s.toUpperCase() && s !== low ? 1 : 0,
+    /^\p{Uppercase}/u.test(s) && (s.slice(1) === low.slice(1) || !isUpper) ? 1 : 0,
+    [...s].length > 1 && isUpper ? 1 : 0,
     hasDigit && hasAlpha ? 1 : 0,
     s.slice(1, -1).includes("-") ? 1 : 0,
   ];
 }
 
 // Chunking must match the Python wrapper (_chunks in src/cunseg/infer.py):
-// break after .?! once the chunk has >=16 syllables, hard limit 512.
-export function chunkSyllables(sylls, limit = 512) {
+// break after .?! once the chunk has >=16 syllables, hard limit 512, and
+// before every index in `breaks` (lineStarts).
+export function chunkSyllables(sylls, limit = 512, breaks = new Set()) {
   const out = [];
   let cur = [];
-  for (const s of sylls) {
+  for (const [i, s] of sylls.entries()) {
+    if (breaks.has(i) && cur.length) { out.push(cur); cur = []; }
     cur.push(s);
     if (cur.length >= limit || (cur.length >= 16 && (s === "." || s === "?" || s === "!"))) {
       out.push(cur); cur = [];
@@ -93,12 +112,34 @@ export function encodeBatch(seqs, vocab, featDim = FEAT_DIM) {
   return { syll, chars, cmask, feat, mask, T, maxChars, featDim };
 }
 
+// Markdown marks and closing brackets follow the model instead of the forced-B rule.
+const GLUE_PREV = new Set(["`", "**"]);
+const GLUE_CUR = new Set([")", "]", "}", "`", "**"]);
+
 export function decodeWords(syllables, labels) {
   const words = [];
   syllables.forEach((syl, i) => {
-    const prevPunct = i > 0 && (isPunctOnly(syllables[i - 1]) || endsGlued(syllables[i - 1]));
-    if (i === 0 || labels[i] === 0 || isPunctOnly(syl) || prevPunct) words.push(syl);
+    const prev = syllables[i - 1];
+    const prevPunct = i > 0 && !GLUE_PREV.has(prev) && (isPunctOnly(prev) || endsGlued(prev));
+    if (i === 0 || labels[i] === 0 || (isPunctOnly(syl) && !GLUE_CUR.has(syl)) || prevPunct) words.push(syl);
     else words[words.length - 1] += "_" + syl;
   });
   return words;
+}
+
+// Must match _MARK_RE in src/cunseg/infer.py: one mark per word, dot runs and emoji stay whole.
+const MARKS = String.raw`!-\/:-@\[-\u0060\{-~\u00a1\u00ab\u00b7\u00bb\u00bf\u2010-\u2027\u2030-\u203b\u3001-\u301f`;
+const MARK_RE = new RegExp(String.raw`\.{2,}|[${MARKS}]|[^${MARKS}]+`, "gu");
+
+// Final words: decodeWords + forced B at line starts + the output step (new in v1.1.0).
+export function outputWords(syllables, labels, breaks = new Set()) {
+  let i = 0;
+  return decodeWords(syllables, labels.map((l, k) => (breaks.has(k) ? 0 : l))).flatMap((w) => {
+    const first = i;
+    let size = syllables[i++].length;
+    while (size < w.length) size += 1 + syllables[i++].length;
+    if (isPunctOnly(w)) return syllables.slice(first, i).flatMap((s) => s.match(MARK_RE));
+    const body = w.replace(/[…']+$/, "");
+    return [body, ...w.slice(body.length)];
+  });
 }

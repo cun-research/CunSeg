@@ -16,16 +16,19 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from .features import Vocab, encode_batch, ends_glued, is_punct_only, split_syllables_with_offsets
+from .features import (Vocab, encode_batch, ends_glued, is_punct_only, line_starts,
+                       split_syllables_with_offsets)
 
 # Chunk ≤512 âm tiết, ưu tiên cắt sau . ? ! khi chunk đã ≥16 âm tiết
 # (docs/ONNX_CONTRACT.md bước 5; Node/Rust phải cắt y hệt để khớp nhãn).
 MAX_SYLL = 512
-# Chuẩn layout v1.0.0 (ghi đè): 3 mức nén, mỗi profile một file ONNX + vocab riêng.
+_PAD_RATIO = 1.2
+# Layout models/: mỗi profile một file ONNX + vocab riêng.
 #   balanced (DEFAULT, recommended, no suffix) : cun-seg.onnx      + vocab.json
 #   max    (FP32, highest fidelity)             : cun-seg-max.onnx  + vocab.json
 #   lite   (lighter)                           : cun-seg-lite.onnx + vocab-lite.json
@@ -78,11 +81,40 @@ def decode_words(syllables: list[str], labels: list[int]) -> list[str]:
             words[-1] = words[-1] + "_" + syl
     return words
 
-def _chunks(items: list, limit: int = MAX_SYLL) -> list[list]:
+# Dấu câu đứng riêng từng ký tự ở đầu ra; '..', '...' và cụm ký hiệu khác (emoji) giữ nguyên như native.
+_MARKS = r"!-/:-@\[-`{-~\u00a1\u00ab\u00b7\u00bb\u00bf\u2010-\u2027\u2030-\u203b\u3001-\u301f"
+_MARK_RE = re.compile(rf"\.{{2,}}|[{_MARKS}]|[^{_MARKS}]+")
+
+def decode_spans(triples: list[tuple[str, int, int]], labels: list[int]) -> list[tuple[str, int, int]]:
+    """decode_words + bước đầu ra (docs/ONNX_CONTRACT.md, Outputs): từ chỉ gồm dấu câu tách
+    từng dấu, '…' và "'" cuối từ tách riêng. -> (từ, start, end)."""
+    out: list[tuple[str, int, int]] = []
+    idx = 0
+    for w in decode_words([s for s, _, _ in triples], labels):
+        # đếm âm tiết theo độ dài, không split("_"): âm tiết có thể chứa "_" (my_var)
+        last, size = idx, len(triples[idx][0])
+        while size < len(w):
+            last += 1
+            size += 1 + len(triples[last][0])
+        if is_punct_only(w):
+            for syl, a, _ in triples[idx:last + 1]:
+                out += [(m.group(), a + m.start(), a + m.end()) for m in _MARK_RE.finditer(syl)]
+        else:
+            body = w.rstrip("…'")
+            cut = triples[last][2] - (len(w) - len(body))
+            out.append((body, triples[idx][1], cut))
+            out += [(c, cut + k, cut + k + 1) for k, c in enumerate(w[len(body):])]
+        idx = last + 1
+    return out
+
+def _chunks(sylls: list[str], limit: int = MAX_SYLL,
+            breaks: set[int] | frozenset[int] = frozenset()) -> list[list[str]]:
     out, cur = [], []
-    for it in items:
-        cur.append(it)
-        syll = it[0] if isinstance(it, tuple) else it
+    for i, syll in enumerate(sylls):
+        if i in breaks and cur:
+            out.append(cur)
+            cur = []
+        cur.append(syll)
         if len(cur) >= limit or (len(cur) >= 16 and syll in (".", "?", "!")):
             out.append(cur)
             cur = []
@@ -134,7 +166,7 @@ def _resolve(model_dir=None, model_path=None, profile: str | None = None) -> tup
     if model_path:
         candidates.append(Path(model_path))
     if model_dir:
-        candidates.insert(0, Path(model_dir))
+        candidates.append(Path(model_dir))
     if explicit:
         # An explicit path that does not resolve is an error, never a silent
         # fallback to a different model.
@@ -190,10 +222,13 @@ def _resolve_native(model_dir=None, model_path=None):
 
 
 class Segmenter:
-    """Vietnamese word segmenter backed by a portable ONNX model."""
+    """Vietnamese word segmenter backed by a portable ONNX model.
+
+    threads: intra-op threads of the ONNX session; 0 = ONNX Runtime default (all cores).
+    """
 
     def __init__(self, model_path: str | Path | None = None,
-                 model_dir: str | Path | None = None, threads: int = 0,
+                 model_dir: str | Path | None = None, threads: int = 1,
                  providers: list[str] | None = None, mode: str = "auto",
                  normalize_surface: bool = False, profile: str | None = None):
         profile = _PROFILE_ALIASES.get(profile or "", profile)
@@ -237,6 +272,9 @@ class Segmenter:
             str(self.onnx_path), so,
             providers=providers or ["CPUExecutionProvider"])
         self._in_names = [i.name for i in self._sess.get_inputs()]
+        # File phát hành là INT8 static/FP32: gom batch cho nhãn giống hệt chạy lẻ. File khác
+        # (vd dynamic-INT8 cũ) lấy thang đo theo cả batch nên bắt buộc batch=1.
+        self._batch = 8 if self.onnx_path.name in {f for f, _ in _PROFILE_FILES.values()} else 1
         # feat_dim suy từ shape đầu vào 'feats' để wrapper chạy được cả model
         # cũ 4-feat lẫn model mới 6-feat (decode không cần đổi).
         _fi = next((i for i in self._sess.get_inputs() if i.name == "feats"), None)
@@ -245,35 +283,50 @@ class Segmenter:
         self._closed = False
 
     # -- core ---------------------------------------------------------------
-    def _labels_for(self, syllable_triples: list[tuple[str, int, int]]) -> list[int]:
+    def _labels_for(self, chunks: list[list[str]]) -> list[list[int]]:
+        """Argmax B/I của từng chunk, gom các chunk dài gần nhau thành batch."""
         assert self.vocab is not None and self._sess is not None
         import numpy as np
-        chunks = _chunks(syllable_triples)
-        names = self._in_names
         keys = ["syll_ids", "char_ids", "char_mask", "feats", "mask"]
-        labels: list[int] = []
-        # Một chunk mỗi lượt: artifact INT8 hiện tại là static (an toàn với batch) nhưng
-        # batch không nhanh hơn trên CPU; file dynamic-INT8 cũ thì bắt buộc batch=1.
-        for chunk in chunks:
-            arrs = encode_batch([[s for s, _, _ in chunk]], self.vocab, feat_dim=self.feat_dim)
-            feed = {k: v for k, v in zip(keys, arrs, strict=True) if k in names}
-            logits = np.asarray(self._sess.run(None, feed)[0])
-            pred = logits.argmax(-1)
-            labels.extend(int(x) for x in pred[0, :len(chunk)])
+        labels: list[list[int]] = [[]] * len(chunks)
+        order = sorted(range(len(chunks)), key=lambda i: len(chunks[i]))
+        k = 0
+        while k < len(order):
+            # chỉ gom chunk dài gần bằng nhau: phần đệm tốn hơn phần lợi của batch
+            most = len(chunks[order[k]]) * _PAD_RATIO
+            part = [i for i in order[k:k + self._batch] if len(chunks[i]) <= most]
+            k += len(part)
+            arrs = encode_batch([chunks[i] for i in part], self.vocab, feat_dim=self.feat_dim)
+            feed = {n: v for n, v in zip(keys, arrs, strict=True) if n in self._in_names}
+            pred = np.asarray(self._sess.run(None, feed)[0]).argmax(-1).tolist()
+            for i, row in zip(part, pred, strict=True):
+                labels[i] = row[:len(chunks[i])]
         return labels
+
+    def _neural_spans(self, texts: list[str]) -> list[list[tuple[str, int, int]]]:
+        rows = []
+        for text in texts:
+            triples = split_syllables_with_offsets(text)
+            breaks = line_starts(text, triples)
+            chunks = _chunks([s for s, _, _ in triples], breaks=breaks) if triples else []
+            rows.append((triples, breaks, chunks))
+        preds = iter(self._labels_for([c for _, _, chunks in rows for c in chunks]))
+        out = []
+        for triples, breaks, chunks in rows:
+            labels = [x for _ in chunks for x in next(preds)]
+            for i in breaks:
+                labels[i] = 0
+            spans = decode_spans(triples, labels)
+            if self.normalize_surface:
+                spans = [(_teacher_normalized(w), a, b) for w, a, b in spans]
+            out.append(spans)
+        return out
 
     def segment_words(self, text: str) -> list[str]:
         """Text -> list of words (syllables joined with '_')."""
         if self._native is not None:
             return self._native.segment_words(text)
-        triples = split_syllables_with_offsets(text)
-        if not triples:
-            return []
-        labels = self._labels_for(triples)
-        words = decode_words([s for s, _, _ in triples], labels)
-        if self.normalize_surface:
-            words = [_teacher_normalized(w) for w in words]
-        return words
+        return [w for w, _, _ in self._neural_spans([text])[0]]
 
     def segment(self, text: str) -> str:
         """Text -> segmented string ('học_sinh đi học')."""
@@ -284,25 +337,14 @@ class Segmenter:
         if self._native is not None:
             return [WordSpan(text=w.text, start=w.start, end=w.end)
                     for w in self._native.segment_offsets(text)]
-        triples = split_syllables_with_offsets(text)
-        if not triples:
-            return []
-        labels = self._labels_for(triples)
-        words = decode_words([s for s, _, _ in triples], labels)
-        spans: list[WordSpan] = []
-        idx = 0
-        for w in words:
-            # đếm âm tiết theo độ dài, không split("_"): âm tiết có thể chứa "_" (my_var)
-            last, size = idx, len(triples[idx][0])
-            while size < len(w):
-                last += 1
-                size += 1 + len(triples[last][0])
-            spans.append(WordSpan(text=w, start=triples[idx][1], end=triples[last][2]))
-            idx = last + 1
-        return spans
+        return [WordSpan(*x) for x in self._neural_spans([text])[0]]
 
     def segment_batch(self, texts: list[str]) -> list[str]:
-        return [self.segment(t) for t in texts]
+        if self._native is not None:
+            return self._native.segment_batch(texts)
+        texts = list(texts)
+        return [" ".join(w for w, _, _ in spans) for k in range(0, len(texts), 256)
+                for spans in self._neural_spans(texts[k:k + 256])]
 
     # -- introspection / lifecycle -------------------------------------------
     def model_info(self) -> dict:

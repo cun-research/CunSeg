@@ -4,12 +4,12 @@ One model set, three channels, identical bytes:
 
 | Channel | What you get | Get it |
 |---|---|---|
-| GitHub Release `v1.0.0` | `cun-seg-v1.0.0.zip`: full repo (Python wrapper, Node example, native Rust core, docs, models) | <https://github.com/cun-research/CunSeg/releases> |
+| GitHub Release `v1.1.0` | `cun-seg-v1.1.0.zip`: full repo (Python wrapper, Node example, native Rust core, docs, models) | <https://github.com/cun-research/CunSeg/releases> |
 | Hugging Face `cun-research/CunSeg` | model files only (+ licenses, card, checksums) | <https://huggingface.co/cun-research/CunSeg> |
 | PyPI-style (`pip install .` from the GitHub tree/zip) | Python package with models bundled at build time | `pip install .` in the extracted zip |
 
 Always verify downloads against `SHA256SUMS` / `manifest.json` in the channel
-you used. All channels carry the *same* `v1.0.0` artifacts; pin by checksum
+you used. All channels carry the *same* `v1.1.0` artifacts; pin by checksum
 if you need bit-stable reproducibility.
 
 ## The artifact set (every channel, same layout)
@@ -63,7 +63,8 @@ m.close()
 Implement `docs/ONNX_CONTRACT.md`:
 NFC → whitespace syllables with leading/trailing punctuation runs detached →
 per-syllable features → tensors → argmax → forced-B decoding
-(first syllable, punctuation-only, after-punctuation). Reference
+(first syllable, punctuation-only, after-punctuation, new line) → output
+step that splits punctuation marks (new in v1.1.0). Reference
 implementations: `src/cunseg/features.py` (Python),
 `examples/node/featurize.mjs` (JS, dependency-free + parity check).
 Rules that matter in practice:
@@ -123,7 +124,7 @@ Two options:
 2. **Neural ONNX via the `ort` crate.** Featurize per the contract
    (blake2b with 8-byte digest — the `blake2b` crate supports digest sizes;
    do not truncate blake2b512), then run inputs `syll_ids/char_ids/char_mask/
-   feats/mask` → `logits`, argmax + forced-B decode, one chunk per call.
+   feats/mask` → `logits`, argmax + forced-B decode + output step.
    Not compiled/tested in this repo today; treat as a documented path.
 
 ## C / C++

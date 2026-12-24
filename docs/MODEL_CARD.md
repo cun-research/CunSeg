@@ -1,5 +1,6 @@
 # CunSeg model card
 
+- **Version**: v1.1.0
 - **Task**: Vietnamese word segmentation.
 - **Language**: Vietnamese (NFC Unicode plus the RDRsegmenter tone-placement
   normalizer, applied by the native engine and available as an option in
@@ -15,13 +16,15 @@
   - **Neural enhanced engine** — syllable embedding + char multi-kernel CNN
     (k=2,3,4) + dilated TCN (7 blocks, dilations 1–64; receptive field
     ±127 syllables), B/I tagging, ONNX opset 17, 6-dim syllable features.
-    Profiles: balanced INT8 (`cun-seg.onnx`, recommended) + balanced FP32
-    (`cun-seg-fp32.onnx`), compact INT8 (`cun-seg-compact.onnx`, smaller
-    architecture). Vocabularies are profile-specific (`vocab.json` vs
-    `vocab-compact.json`); `manifest.json` declares sizes, params and
+    Profiles: balanced INT8 (`cun-seg.onnx`, recommended), max = the same
+    model in FP32 (`cun-seg-max.onnx`), lite INT8 (`cun-seg-lite.onnx`) and
+    nano INT8 (`cun-seg-nano.onnx`), which are smaller architectures.
+    Vocabularies are profile-specific (`vocab.json`, `vocab-lite.json`,
+    `vocab-nano.json`); `manifest.json` declares sizes, params and
     SHA-256 for every file, and this build's frozen-suite scores are in
     `manifest.json` / `metrics.json` (HF) — gold63 (63 hand-annotated
-    sentences) is held out and never used for training.
+    sentences) is held out and never used for training. The scores of this
+    version next to the previous version: `docs/COMPARISON.md`.
 - **Teachers/sources**: native engine is a port of RDRsegmenter (Apache-2.0,
   Nguyen et al., LREC 2018); neural engine was trained on labels from that
   same Apache-2.0 implementation, with case/variant augmentation

@@ -8,7 +8,7 @@ import ort from "onnxruntime-node";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { chunkSyllables, decodeWords, encodeBatch, splitSyllables } from "./featurize.mjs";
+import { chunkSyllables, encodeBatch, lineStarts, outputWords, splitSyllables } from "./featurize.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const modelDir = join(here, "..", "..", "models");
@@ -41,8 +41,9 @@ const featDim = await probeFeatDim();
 async function segment(text) {
   const sylls = splitSyllables(text);
   if (!sylls.length) return [];
+  const breaks = lineStarts(text);
   const labels = [];
-  for (const chunk of chunkSyllables(sylls)) {
+  for (const chunk of chunkSyllables(sylls, 512, breaks)) {
     const { syll, chars, cmask, feat, mask, T, maxChars } = encodeBatch([chunk], vocab, featDim);
     const out = await session.run({
       syll_ids: new ort.Tensor("int64", syll, [1, T]),
@@ -54,7 +55,7 @@ async function segment(text) {
     const logits = out.logits.data; // Float32Array [1, T, 2]
     for (let t = 0; t < chunk.length; t++) labels.push(logits[t * 2 + 1] > logits[t * 2] ? 1 : 0);
   }
-  return decodeWords(sylls, labels);
+  return outputWords(sylls, labels, breaks);
 }
 
 const samples = [

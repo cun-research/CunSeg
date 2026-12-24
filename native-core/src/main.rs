@@ -131,7 +131,7 @@ fn translate_pattern(pat: &str) -> String {
                 'w' => out.push_str(if in_class { "A-Za-z0-9_" } else { "[A-Za-z0-9_]" }),
                 's' => out.push_str(if in_class { " \t\n\u{b}\u{c}\r" } else { "[ \t\n\u{b}\u{c}\r]" }),
                 other => {
-                    if other.is_ascii_punctuation() {
+                    if other.is_ascii() {
                         out.push('\\');
                     }
                     out.push(other);
@@ -156,13 +156,13 @@ fn jtrim(s: &str) -> &str {
 }
 
 fn is_letter(c: char) -> bool {
-    c.is_alphabetic()
+    c.is_alphabetic() && !c.is_numeric() // Java isLetter: not the letter-numbers such as 'Ⅷ'
 }
 fn is_digit(c: char) -> bool {
     c.is_numeric() && c.to_digit(10).is_some() || ('\u{0660}'..='\u{0669}').contains(&c)
 }
 fn is_upper(c: char) -> bool {
-    c.is_uppercase()
+    c.is_uppercase() && is_letter(c)
 }
 fn is_lower(c: char) -> bool {
     c.is_lowercase()
@@ -171,10 +171,24 @@ fn all_letter(s: &str) -> bool {
     s.chars().all(is_letter)
 }
 
+/// Iteration order of the reference's Java HashSet: the tokenizer takes the first match, and the
+/// order of a Rust HashSet changes from run to run ("7.000km2" -> "km2" or "k m2").
+fn java_order(mut words: Vec<String>) -> Vec<String> {
+    let mut size = 16;
+    while words.len() * 4 > size * 3 {
+        size *= 2;
+    }
+    words.sort_by_key(|w| {
+        let h = w.chars().fold(0u32, |h, c| h.wrapping_mul(31).wrapping_add(c as u32));
+        (h ^ (h >> 16)) as usize & (size - 1)
+    });
+    words
+}
+
 struct Engine {
     normalizer: Vec<(String, String)>,
-    abbrev: HashSet<String>,
-    exception: HashSet<String>,
+    abbrev: Vec<String>,
+    exception: Vec<String>,
     dict: HashSet<String>,
     locations: HashSet<String>,
     country_l: HashSet<String>,
@@ -184,6 +198,7 @@ struct Engine {
     middle_names: HashSet<String>,
     family_names: HashSet<String>,
     patterns: Vec<Regex>,
+    full_patterns: Vec<Regex>,
     url_idx: usize,
     month_idx: usize,
     short_name: Regex,
@@ -204,10 +219,16 @@ impl Engine {
             .iter()
             .map(|p| Regex::new(&translate_pattern(p)).expect("pattern compile"))
             .collect();
+        // Java `matches()`: the whole token, whatever alternative `find()` would take first ("10:30").
+        let full_patterns: Vec<Regex> = asset
+            .patterns
+            .iter()
+            .map(|p| Regex::new(&format!("^(?:{})$", translate_pattern(p))).expect("pattern compile"))
+            .collect();
         Ok(Engine {
             normalizer: asset.normalizer,
-            abbrev: asset.abbrev.into_iter().collect(),
-            exception: asset.exception.into_iter().collect(),
+            abbrev: java_order(asset.abbrev),
+            exception: java_order(asset.exception),
             dict: asset.dict.into_iter().collect(),
             locations: asset.locations.into_iter().collect(),
             country_l: asset.country_l.into_iter().collect(),
@@ -221,6 +242,7 @@ impl Engine {
             short_name: Regex::new(&translate_pattern(&asset.short_name)).expect("short_name"),
             eos_re: Regex::new(&translate_pattern(&asset.eos_punctuation)).expect("eos"),
             patterns,
+            full_patterns,
             flat: match asset.rules_flat {
                 Some(f) => Flat {
                     conds: f.conds,
@@ -331,7 +353,7 @@ impl Engine {
             if hit {
                 continue;
             }
-            if self.patterns.iter().any(|p| p.is_match(&token) && p.find(&token).map(|m| m.start() == 0 && m.end() == token.len()).unwrap_or(false)) {
+            if self.full_patterns.iter().any(|p| p.is_match(&token)) {
                 tokens.push(token);
                 continue;
             }
@@ -485,7 +507,7 @@ impl Engine {
                     let first = token.chars().next().unwrap();
                     if self.first_sent.contains(lower_tok)
                         || is_lower(first)
-                        || (token.chars().count() > 1 && token.chars().all(is_upper))
+                        || token.chars().all(is_upper)
                         || self.country_s.contains(lower_tok)
                         || self.company.contains(lower_tok)
                     {
@@ -642,10 +664,34 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let reader = BufReader::new(input);
     let mut writer = BufWriter::new(output);
     for line in reader.lines() {
-        let line = line?;
+        // Same as Python `_clean`: every Unicode space becomes ' ' (U+001C..1F are spaces for Python only).
+        let line: String = line?
+            .chars()
+            .map(|c| if c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c) { ' ' } else { c })
+            .collect();
         let segmented = engine.segment_raw_string(&line);
         writeln!(writer, "{}", segmented)?;
     }
     writer.flush()?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Expected values are the output of the Java Tokenizer.
+    #[test]
+    fn tokens_match_the_java_reference() {
+        let Ok(engine) = Engine::load("../models/cun-seg.bin") else { return };
+        for (text, tokens) in [
+            ("10:30", "10:30"),
+            ("tuoitre.vn/abc-1.htm", "tuoitre.vn/abc-1.htm"),
+            ("7.000km2", "7.000 km2"),
+            ("300km/s", "300k m/s"),
+            ("PGS.TS.BS", "P GS.TS . BS"),
+        ] {
+            assert_eq!(engine.tokenize(text).join(" "), tokens);
+        }
+    }
 }

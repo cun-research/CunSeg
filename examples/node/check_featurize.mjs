@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { decodeWords, encodeBatch, splitSyllables, syllableFeats } from "./featurize.mjs";
+import { chunkSyllables, decodeWords, encodeBatch, lineStarts, outputWords, splitSyllables, syllableFeats } from "./featurize.mjs";
 import { hashBucket } from "./blake2b.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -25,11 +25,24 @@ for (const c of golden) {
   // decode sanity: all-B labels must reproduce syllables as separate words
   const words = decodeWords(got, got.map(() => 0));
   if (JSON.stringify(words) !== JSON.stringify(got)) { console.error("DECODE BAD", c.text); fail++; }
+  // model argmax -> final words: decoder exceptions, line starts, output step
+  const out = outputWords(got, c.labels, lineStarts(c.text));
+  if (JSON.stringify(out) !== JSON.stringify(c.words)) {
+    console.error("WORDS MISMATCH:", c.text, "\n  js:", out, "\n  py:", c.words); fail++;
+  }
+}
+const lines = "Hà Nội\nHôm nay\nđẹp trời";
+if (JSON.stringify(chunkSyllables(splitSyllables(lines), 512, lineStarts(lines)).map((c) => c.length)) !== "[2,4]") {
+  console.error("LINE CHUNKS BAD"); fail++;
 }
 // feats sanity: 6-dim, digit+alpha mixed flag
 if (JSON.stringify(syllableFeats("b52")) !== JSON.stringify([1, 0, 0, 0, 1, 0])) {
   console.error("FEATS BAD b52:", syllableFeats("b52")); fail++;
 }
+if (JSON.stringify(syllableFeats("km²")) !== JSON.stringify([1, 0, 0, 0, 1, 0])) {
+  console.error("FEATS BAD km²:", syllableFeats("km²")); fail++;
+}
+if (splitSyllables("a\x1cb\x85\ufeffc").length !== 3) { console.error("WHITESPACE BAD"); fail++; }
 if (JSON.stringify(syllableFeats("a-min")) !== JSON.stringify([0, 1, 0, 0, 0, 1])) {
   console.error("FEATS BAD a-min:", syllableFeats("a-min")); fail++;
 }

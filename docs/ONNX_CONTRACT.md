@@ -33,7 +33,7 @@ for their platform + cun-seg.onnx (~2.1MB static INT8; 0.7MB nano) + vocab.json.
 | syll_ids | int64 | [batch, seq] | 0=PAD; 1..N = vocab.json.syll ids; ≥N+1 = hash bucket (below) |
 | char_ids | int64 | [batch, seq, 16] | chars of NFC-lowercased syllable, vocab.json.chars ids, 0=pad/unknown, truncated at 16 chars |
 | char_mask | float32 | [batch, seq, 16] | 1 for real char positions |
-| feats | float32 | [batch, seq, 6] | [has_digit, has_non_alnum, is_titlecase, is_upper, mixed_alnum, hyphenated] on the raw syllable (read the dim from the session input shape) |
+| feats | float32 | [batch, seq, 6] | [has_digit, has_non_alnum, is_titlecase, is_upper, mixed_alnum, hyphenated] on the raw syllable (read the dim from the session input shape). A digit is any char with Unicode `Numeric_Type` Decimal or Digit, so `²` in `km²` counts |
 | mask | float32 | [batch, seq, 1] | 1 for real syllables, 0 padding |
 
 Dynamic axes: batch and seq. Fixed: char length 16.
@@ -41,7 +41,8 @@ Dynamic axes: batch and seq. Fixed: char length 16.
 ## Text → syllables (must match exactly)
 
 1. Unicode-normalize to **NFC**.
-2. Split on whitespace runs.
+2. Split on whitespace runs: Unicode `White_Space` plus U+001C–U+001F (Python
+   `\s`). U+FEFF is not whitespace, unlike in JavaScript.
 3. Per whitespace token: detach the leading run of chars in the LEAD set
    and the trailing run of chars in the TRAIL set, each as one syllable;
    the remainder is one syllable. The exact sets (copy these, do not
@@ -61,10 +62,15 @@ Dynamic axes: batch and seq. Fixed: char length 16.
    syllable once the chunk has ≥16 syllables. (Chunk boundaries can in
    principle change predictions at the seam; the rule above is the
    reference behavior — replicate it for parity.)
+   **Line breaks (new in v1.1.0):** when the whitespace before a syllable
+   contains a newline (`\n`), that syllable starts a new chunk and is always
+   B, so no word spans two lines. Exception: if its first character is
+   lowercase (Unicode `Lowercase` property) the newline is a soft wrap and
+   counts as a space. Reference: `line_starts` in features.py.
 6. Batching: the shipped INT8 files are **statically** quantized (QDQ,
    fixed activation scales), so batched and batch=1 runs give identical
-   labels. The reference wrapper runs one chunk per call — on CPU batching
-   is not faster.
+   labels. Since v1.1.0 the reference wrapper sorts the chunks by length and
+   runs up to 8 per call (about 15% faster on 1 CPU thread).
 
 Empty/whitespace-only input → empty output (do not call the model).
 
@@ -75,10 +81,37 @@ Empty/whitespace-only input → empty output (do not call the model).
 Decoding: argmax per syllable, then force B for: first syllable, any
 punctuation-only syllable (no alphanumeric chars), and any syllable
 immediately after a punctuation-only syllable or after a syllable that ends
-with a kept `%`/`.` from step 3 (`12,5%`, `TP.`). Words = maximal B→I… runs,
+with a kept `%`/`.` from step 3 (`12,5%`, `TP.`); also the first syllable of
+a new line (step 5, new in v1.1.0). Words = maximal B→I… runs,
 syllables joined with `_`, original surface preserved. Character offsets
 (start of first syllable … end of last syllable, into the NFC text) are
 derivable from step 3 spans.
+
+Exception to the punctuation rules (reference behavior since v1.0.0, first
+written down in v1.1.0). It compares whole syllables, so `).` or `**:` are
+not covered:
+
+- a syllable equal to `)`, `]`, `}`, `` ` `` or `**` is not forced to B for
+  being punctuation; its own argmax decides, unless another rule forces it
+  (first syllable, new line, or a punctuation-only syllable before it);
+- a syllable equal to `` ` `` or `**` does not force B on the next syllable.
+
+So `` `make` `` can decode to `` `_make `` + `` ` ``.
+Reference: `decode_words` in infer.py.
+
+**Output step (new in v1.1.0).** Applied to the decoded words, spans follow
+the pieces; syllables and model inputs do not change.
+
+1. A word without any alphanumeric char is split, syllable by syllable, into
+   the matches of `\.{2,}|[M]|[^M]+`, where M = ASCII punctuation, `¡ « · » ¿`,
+   U+2010–2027, U+2030–203B and U+3001–301F. Every mark is its own word
+   (`),` → `)` `,`), a run of two or more dots stays whole (`...`), and so
+   does a run of other symbols such as an emoji.
+2. From any other word, the trailing `…` and `'` chars are taken off, each as
+   its own word (`chờ…` → `chờ` `…`).
+
+Nothing else is split inside a word. Reference: `decode_spans` in infer.py,
+`outputWords` in examples/node/featurize.mjs.
 
 ## Artifact profiles (vocab pairing is contractual)
 
@@ -105,7 +138,9 @@ profile (with SHA-256). The Python wrapper enforces it via
 ## Golden vectors
 
 `tests/golden.json` (generated from the shipped artifacts at release time):
-cases with `text`, `syllables` (featurization), `words` (neural balanced
+cases with `text`, `syllables` (featurization), `labels` (new in v1.1.0: raw
+argmax per syllable of the balanced model, before any forced B; use it to test
+decoding without the model), `words` (neural balanced
 end-to-end output), `words_native` (native engine output) and `spans`
 (neural). A conforming neural implementation must match `words`/`spans`;
 a native implementation must match `words_native`.
@@ -123,17 +158,27 @@ pre-tokenizer regex list in reference order. Runtime behavior:
 1. Pre-tokenize with the reference tokenizer rules (abbreviations and
    exceptions kept whole; URL/month/date/time/money/phone/number/special
    patterns split around matches; sentence joining per the reference).
+   When several abbreviations or exceptions occur inside one token, the first
+   in the order of the reference's Java `HashSet` wins (fixed in v1.1.0; before,
+   the order changed from run to run, so `300km/s` could split two ways).
 2. Apply the tone-placement normalizer to the joined sentence
    (`òa→oà`, `óa→oá`, `ùy→uỳ`, ...; output surfaces are normalized).
 3. Initial longest-match segmentation against the dictionaries, then the
    RDR rule tree over 5-word/tag windows (`<W>`/`<T>` are the out-of-range
    sentinels), producing B/I tags per token.
-4. Words are maximal B→I… runs joined with `_`; `segment_offsets` maps
-   token forms back to the original text sequentially (normalized forms
-   are located via their inverse-normalized variants when needed).
+4. Words are maximal B→I… runs joined with `_`; `segment_offsets` finds
+   the token forms one after another in a copy of the NFC text that went
+   through the same normalizer pairs (new in v1.1.0). Every pair keeps the
+   length, so positions in the copy are positions in the NFC text. A form that
+   the tokenizer cut inside a pair (`hóa@x.vn` → `hó`, `a@x.vn`) is found in
+   the NFC text itself.
 
 Measured exact agreement with the Java reference: 8,946/8,946 held-out
 sentences, 44/44 challenge-category inputs, 3,000/3,000 CunLM token-ID
-lines. The neural ONNX engine above remains available with
+lines. One deliberate difference (new in v1.1.0): `segment_words`,
+`segment_offsets` and the Rust core first map every Unicode space except the
+newline (no-break space, U+3000, ...) to a plain space, one for one, while the
+Java reference keeps it inside the token. The neural ONNX engine above remains available with
 `mode="neural"`; its `normalize_surface=True` option applies the same
-tone-placement normalization to output syllables.
+tone-placement normalization to output syllables (also to the `text` of
+`segment_offsets` spans, new in v1.1.0).
