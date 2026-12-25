@@ -14,6 +14,7 @@ ONNX inputs: syll_ids int64 [B,T], char_ids int64 [B,T,C], char_mask float32
 from __future__ import annotations
 
 import hashlib
+import re
 import unicodedata
 from pathlib import Path
 
@@ -56,23 +57,120 @@ def split_syllables(text: str) -> list[str]:
     return [s for s, _a, _b in split_syllables_with_offsets(text)]
 
 
+# Token giữ nguyên khối: URL, email, tên miền, @handle (xét trước khi cắt dấu dính giữa âm tiết).
+_TAIL = r"(?:[^\s<>\"`|{}“”()\[\]]|\([^\s()]*\))*(?:[\w/#=&%+~-]|\([^\s()]*\))"
+_ATOM = re.compile(rf"(?:https?|ftp)://{_TAIL}|www\.{_TAIL}|[\w.+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+"
+                   rf"|(?<![\w.@-])[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[a-z]{{2,6}}\b(?:/(?:{_TAIL})?)?|(?<![\w@])@\w+(?:\.\w+)*")
+_L = r"[^\W\d_]"
+# Dấu dính giữa âm tiết mà luôn là ranh giới từ (docs/ONNX_CONTRACT.md bước 3).
+_CUT = re.compile(
+    r"\.{2,}|-{2,}|\.(?=[^\w\s])|[;!?…\"“”„«»()\[\]{}|<>=`]"
+    r"|(?<!\d)[,—–*]|[,—–*](?!\d)"
+    r"|(?<=\D):|^:(?=..)|(?<=\d):(?!\d)"
+    rf"|^[-+](?={_L})|(?<=\w)[-/]$"
+    r"|[\u2190-\u2bff\U0001f000-\U0001faff\ufe0f][\u2190-\u2bff\U0001f000-\U0001faff\ufe0f\u200d]*")
+_SLASH = re.compile(r"/")
+_DOT = re.compile(r"\.")
+
+
+_EXT = frozenset("doc docx xls xlsx ppt pptx pdf txt csv jpg jpeg png gif zip rar mp3 mp4 html exe apk psd ai com vn net org".split())
+
+
+def _runs(core: str, k: int) -> tuple[str, str]:
+    """Cụm chữ cái liền trước và liền sau core[k]."""
+    a = k
+    while a and core[a - 1].isalpha():
+        a -= 1
+    b = k + 1
+    while b < len(core) and core[b].isalpha():
+        b += 1
+    return core[a:k], core[k + 1:b]
+
+
+def _sentence_dot(le: str, ri: str, head: str) -> bool:
+    """Dấu chấm dính là hết câu/đánh số chứ không phải viết tắt, tên miền, tên file."""
+    if len(le) > 1 and not le.isupper() and not _VOWELS.isdisjoint(le.lower()):
+        if ri[:1].isupper():
+            return not ri.isupper() or (len(ri) == 1 and not ri.isascii())
+        return bool(ri) and not (le + ri).isascii() and ri not in _EXT
+    return (not head or head.isdigit()) and len(ri) > 1 and ri.istitle()
+
+
+def _cuts(core: str):
+    """Các đoạn dấu câu dính bên trong core cần tách thành âm tiết riêng, theo thứ tự."""
+    out = [m.span() for m in _CUT.finditer(core)]
+    if "/" in core[1:-1]:
+        digit = any(map(str.isdigit, core))
+        for m in _SLASH.finditer(core, 1, len(core) - 1):  # và/hoặc, đồng/tháng; giữ km/h, 15/2020/NĐ-CP, 24/7
+            le, ri = _runs(core, m.start())
+            if core[m.end() + len(ri):m.end() + len(ri) + 1] == "-":  # 115/2015/nđ-cp
+                continue
+            word = (len(le) > 1 and le.islower()) or (len(ri) > 1 and ri.islower())
+            if (len(le) > 1 and len(ri) > 1 and (word or not digit)) or \
+                    (word and (core[m.start() - 1] in "0123456789%" or core[m.end()].isdigit())):
+                out.append(m.span())
+    if "." in core[:-1]:
+        for m in _DOT.finditer(core, 0, len(core) - 1):  # đẹp.Mai, 1.Mở; giữ TP.HCM, Mr.Vũ, U.S.A, main.py
+            if _sentence_dot(*_runs(core, m.start()), core[:m.start()]):
+                out.append(m.span())
+    out.sort()
+    return out
+
+
+_VOWELS = frozenset(c for x in "aăâeêioôơuưy" for t in ("", "\u0300", "\u0301", "\u0303", "\u0309", "\u0323")
+                    for c in unicodedata.normalize("NFC", x + t))
+
+
+def _edge_split(text: str, a: int, b: int, out: list[tuple[str, int, int]]) -> None:
+    """Token không khoảng trắng text[a:b] (không chứa URL) -> âm tiết."""
+    tok = text[a:b]
+    i, j = token_edges(tok)
+    j = max(i, j)
+    if i:
+        out.append((tok[:i], a, a + i))
+    core = tok[i:j]
+    if core:
+        p = 0
+        if not core.isalnum() and any(map(str.isalnum, core)):
+            for s, e in _cuts(core):
+                if s > p:
+                    out.append((core[p:s], a + i + p, a + i + s))
+                if e > s:
+                    out.append((core[s:e], a + i + s, a + i + e))
+                p = e
+        if p < len(core):
+            out.append((core[p:], a + i + p, a + j))
+    if j < len(tok):
+        out.append((tok[j:], a + j, b))
+
+
 def split_syllables_with_offsets(text: str) -> list[tuple[str, int, int]]:
     """Like split_syllables but with char offsets into the NFC-normalized text.
 
     Returns (syllable, start, end) with end exclusive. Concatenating the spans
     reproduces every non-whitespace character of NFC(text) in order.
     """
-    import re as _re
     text = nfc(text)
     out: list[tuple[str, int, int]] = []
-    for m in _re.finditer(r"\S+", text):
-        a, b = m.start(), m.end()
-        i, j = token_edges(text[a:b])
-        i, j = a + i, a + max(i, j)
-        for s, e in ((a, i), (i, j), (j, b)):
-            if e > s:
-                out.append((text[s:e], s, e))
+    for m in _TOKEN.finditer(text):
+        tok, a, b = m.group(), m.start(), m.end()
+        if tok.isalnum():
+            out.append((tok, a, b))
+            continue
+        if len(tok) <= 2048 and ("." in tok or "@" in tok or "://" in tok):  # chặn regex chạy lâu với token bất thường
+            p = 0
+            for u in _ATOM.finditer(tok):
+                if u.start() > p:
+                    _edge_split(text, m.start() + p, m.start() + u.start(), out)
+                out.append((u.group(), m.start() + u.start(), m.start() + u.end()))
+                p = u.end()
+            a += p
+        if a < b:
+            _edge_split(text, a, b, out)
     return out
+
+
+_TOKEN = re.compile(r"\S+")
 
 def line_starts(text: str, triples: list[tuple[str, int, int]]) -> set[int]:
     """Chỉ số âm tiết mở dòng mới (ranh giới cứng). Dòng bắt đầu bằng chữ thường
@@ -102,6 +200,38 @@ def syllable_feats(syl: str) -> list[float]:
         1.0 if ("-" in syl[1:-1]) else 0.0,
     ]
 
+# Từ chức năng hiếm khi nằm trong tên riêng (không có: từ, vì, như, do, lại -> Nam Từ Liêm, Ba Vì, Quỳnh Như).
+_FUNCTION = frozenset("bị bởi cho có các cách cùng của hoặc hơn khi không là mà một những nhiều nhất này nên nếu "
+                      "phải ra rất sau sẽ theo thì trong trên tại và vào về với xem đang đã được đến để ở".split())
+
+
+def model_view(sylls: list[str]) -> list[str]:
+    """Âm tiết đưa vào model. Câu Viết Hoa Mọi Từ hoặc hoa thường lẫn lộn thì chữ hoa không còn báo tên riêng:
+    đưa bản chữ thường. Đầu ra và offset luôn dùng bề mặt gốc."""
+    title = mixed = lead = upper = n = 0
+    for i, s in enumerate(sylls):
+        if s.isalpha():
+            n += 1
+            if s[1:].islower() or len(s) == 1:
+                if s[0].isupper():
+                    title += 1
+                    lead += i > 0 and s.lower() in _FUNCTION
+            elif s.isupper():
+                upper += 1
+            elif s != s.lower():
+                mixed += 1
+    if mixed >= max(3, MIXED_SHARE * n) or upper >= max(4, UPPER_SHARE * n) or (lead and n >= 5 and title >= TITLE_SHARE * n):
+        return [s.lower() for s in sylls]
+    return sylls
+
+
+TITLE_SHARE = 0.6
+MIXED_SHARE = 0.2
+UPPER_SHARE = 0.8
+_ZERO_WIDTH = dict.fromkeys(map(ord, "\u00ad\u200b\u200c\u200d\u2060\ufeff"))
+_LONG = re.compile(r"([^\W\d_])\1{2,}")
+
+
 def hash_bucket(syl_lower: str, buckets: int) -> int:
     """Stable (process-independent) hash -> [0, buckets)."""
     d = hashlib.blake2b(syl_lower.encode("utf-8"), digest_size=8).digest()
@@ -124,9 +254,15 @@ class Vocab:
         """(syll_id, char_ids, feats) của một âm tiết, có cache (âm tiết lặp rất nhiều)."""
         hit = self._cache.get(syl)
         if hit is None:
-            low = nfc(syl).lower()
-            hit = (self.syll_id(syl), [self.chars.get(ch, 0) for ch in low[:self.max_chars]],
-                   syllable_feats(syl))
+            clean = syl if syl.isalnum() else syl.translate(_ZERO_WIDTH) or syl  # no characters at all would break the char CNN
+            low = nfc(clean).lower()
+            if low not in self.syll:  # quáaaa -> quá, chỉ khi dạng gọn là âm tiết đã biết
+                short = _LONG.sub(r"\1", low)
+                if short != low and short not in self.syll and unicodedata.normalize("NFD", short[-2:])[:1] == short[-1]:
+                    short = short[:-1]  # quáa -> quá
+                low = short if short in self.syll else low
+            hit = (self.syll_id(low), [self.chars.get(ch, 0) for ch in low[:self.max_chars]],
+                   syllable_feats(clean))
             if len(self._cache) >= 200_000:  # chặn bộ nhớ với input bất thường
                 self._cache.clear()
             self._cache[syl] = hit

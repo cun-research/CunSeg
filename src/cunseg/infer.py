@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from .features import (Vocab, encode_batch, ends_glued, is_punct_only, line_starts,
+from .features import (Vocab, encode_batch, ends_glued, is_punct_only, line_starts, model_view,
                        split_syllables_with_offsets)
 
 # Chunk ≤512 âm tiết, ưu tiên cắt sau . ? ! khi chunk đã ≥16 âm tiết
@@ -71,11 +71,8 @@ class WordSpan:
 def decode_words(syllables: list[str], labels: list[int]) -> list[str]:
     words: list[str] = []
     for i, (syl, lab) in enumerate(zip(syllables, labels, strict=False)):
-        _prev = syllables[i - 1] if i > 0 else ""
-        _glue_prev = _prev in ("`", "**")
-        _glue_cur = syl in (")", "]", "}", "`", "**")
-        prev_punct = i > 0 and not _glue_prev and (is_punct_only(_prev) or ends_glued(_prev))
-        if i == 0 or lab == 0 or (is_punct_only(syl) and not _glue_cur) or prev_punct:
+        prev = syllables[i - 1] if i else ""
+        if i == 0 or lab == 0 or is_punct_only(syl) or is_punct_only(prev) or ends_glued(prev) or "://" in prev or "://" in syl:
             words.append(syl)
         else:
             words[-1] = words[-1] + "_" + syl
@@ -296,7 +293,7 @@ class Segmenter:
             most = len(chunks[order[k]]) * _PAD_RATIO
             part = [i for i in order[k:k + self._batch] if len(chunks[i]) <= most]
             k += len(part)
-            arrs = encode_batch([chunks[i] for i in part], self.vocab, feat_dim=self.feat_dim)
+            arrs = encode_batch([model_view(chunks[i]) for i in part], self.vocab, feat_dim=self.feat_dim)
             feed = {n: v for n, v in zip(keys, arrs, strict=True) if n in self._in_names}
             pred = np.asarray(self._sess.run(None, feed)[0]).argmax(-1).tolist()
             for i, row in zip(part, pred, strict=True):

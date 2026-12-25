@@ -1,6 +1,10 @@
 # CunSeg model card
 
-- **Version**: v1.1.0
+- **Version**: v1.2.0
+- **Author**: Nguyễn Trung Nhẫn ([nhannt201](https://github.com/nhannt201)), Cún Research.
+- **License**: Apache-2.0 with Attribution Condition, code and weights.
+  Commercial use is allowed; public use must name CunSeg, its author and the
+  link (LICENSE, MODEL_LICENSE.md, CITATION.cff).
 - **Task**: Vietnamese word segmentation.
 - **Language**: Vietnamese (NFC Unicode plus the RDRsegmenter tone-placement
   normalizer, applied by the native engine and available as an option in
@@ -11,8 +15,8 @@
     dictionaries) shipped as `cun-seg.bin` (168 KB gzip JSON). Measured
     **exact** agreement with the Java reference: 8,946/8,946 held-out
     sentences, 44/44 challenge-category inputs, and 3,000/3,000 CunLM
-    token-ID lines. A Rust runtime for the same asset ships in
-    `native-core/` with golden parity.
+    token-ID lines. It did not change in v1.2.0. A Rust runtime for the
+    same asset ships in `native-core/` with golden parity.
   - **Neural enhanced engine** — syllable embedding + char multi-kernel CNN
     (k=2,3,4) + dilated TCN (7 blocks, dilations 1–64; receptive field
     ±127 syllables), B/I tagging, ONNX opset 17, 6-dim syllable features.

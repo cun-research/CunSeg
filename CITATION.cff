@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use CunSeg, also in a commercial product, please cite it as below."
+type: software
+title: "CunSeg: portable Vietnamese word segmentation"
+version: 1.2.0
+authors:
+  - family-names: "Nguyễn"
+    given-names: "Trung Nhẫn"
+    alias: nhannt201
+    affiliation: "Cún Research"
+    website: "https://github.com/nhannt201"
+repository-code: "https://github.com/cun-research/CunSeg"
+url: "https://huggingface.co/cun-research/CunSeg"
+license-url: "https://github.com/cun-research/CunSeg/blob/main/LICENSE"
+keywords: [vietnamese, word-segmentation, onnx]

@@ -6,7 +6,7 @@ One artifact set, two engines:
 - **Native** (`cun-seg.bin`): a port of the RDRsegmenter rules, giving the same output as the teacher. It is the default for the Python wrapper
   (`mode="auto"`) and the `cunseg` CLI. A Rust binary lives in `native-core/` (GitHub release zip).
 
-ONNX steps, the same everywhere: featurize ([`ONNX_CONTRACT.md`](ONNX_CONTRACT.md)) → run → argmax → forced-B decode → words joined with `_` → output step.
+ONNX steps, the same everywhere: split, chunk and featurize ([`ONNX_CONTRACT.md`](ONNX_CONTRACT.md)) → run → argmax → forced-B decode → words joined with `_` → output step.
 
 ## 1. Platform × runtime matrix
 
@@ -17,7 +17,7 @@ ONNX steps, the same everywhere: featurize ([`ONNX_CONTRACT.md`](ONNX_CONTRACT.m
 | Python `onnxruntime` + `cunseg` wrapper | 📄 | 📄 | ✅ / 📄 | — | — | — |
 | Node `onnxruntime-node` (`examples/node`) | 📄 | 📄 | ✅ / 📄 | — | — | — |
 | Browser `onnxruntime-web` (`examples/browser`) | — | — | — | — | — | 📄 example, not browser-verified |
-| Rust `ort` (neural) | ✅ | 📄 | 📄 | 📄 | 📄 | — |
+| Rust `ort` (neural) | ✅ | 📄 | ✅ / 📄 | 📄 | 📄 | — |
 | Rust native (`native-core/`, no ORT) | 📄 `cargo build` | 📄 `cargo build` | ✅ prebuilt / 📄 | — | — | — |
 | C# `Microsoft.ML.OnnxRuntime` | 📄 | 📄 | ✅ / 📄 | 📄 (.NET MAUI) | 📄 (.NET MAUI) | — |
 | Java `ai.onnxruntime` | 📄 | 📄 | ✅ / 📄 | 📄 (`onnxruntime-android`) | — | — |
@@ -104,7 +104,7 @@ cd examples/node && npm install                       # onnxruntime-node ^1.20 (
 node example.mjs                                      # balanced: cun-seg.onnx + vocab.json
 node example.mjs cun-seg-lite.onnx vocab-lite.json    # always pass the paired vocab
 node example.mjs cun-seg-nano.onnx vocab-nano.json
-node check_featurize.mjs                              # JS featurization vs tests/golden.json, exit 0 = parity
+node check_featurize.mjs                              # vs tests/golden.json and examples/fixture.json, exit 0 = parity
 ```
 ```powershell
 cd examples\node; npm install
@@ -128,33 +128,36 @@ serve `ort-wasm-simd-threaded.wasm` from the same origin (`wasmPaths`) with COOP
 
 | Input | dtype | shape | content |
 |---|---|---|---|
-| `syll_ids` | int64 | [B,T] | 0 = pad · vocab id of the NFC-lowercased syllable · OOV hash id |
+| `syll_ids` | int64 | [B,T] | 0 = pad · vocab id of the lowercased syllable · OOV hash id |
 | `char_ids` | int64 | [B,T,16] | `vocab.chars` ids of the lowercased syllable, ≤16 chars, 0 = pad/unknown |
 | `char_mask` | float32 | [B,T,16] | 1 for real char positions |
-| `feats` | float32 | [B,T,**6**] | has_digit, has_non_alnum, is_titlecase, is_upper, mixed_alnum, hyphenated (raw surface) |
+| `feats` | float32 | [B,T,**6**] | has_digit, has_non_alnum, is_titlecase, is_upper, mixed_alnum, hyphenated (syllable of the model view) |
 | `mask` | float32 | [B,T,1] | 1 = real syllable, 0 = pad |
 
 - **Output:** `logits` float32 [B,T,2]. Column 0 = B (begins a word), column 1 = I (continues it).
 - **`feats` width:** 6 for every shipped file; read it from the session's input shape if you embed another graph.
-- **Syllables:** NFC → split on whitespace → in each token, the leading LEAD-set run and the trailing TRAIL-set run
-  **each become their own syllable** (exact sets in `ONNX_CONTRACT.md`), except that a `%` after a digit and a `.` after
-  a listed abbreviation stay attached (`12,5%`, `TP.`). Punctuation is kept, unlike CunCAPU.
+- **Syllables:** NFC → split on whitespace → in each token, URLs, e-mails, domains, file names and @handles stay whole →
+  the leading LEAD-set run and the trailing TRAIL-set run **each become their own syllable**, except that a `%` after a digit
+  and a `.` after a listed abbreviation stay attached (`12,5%`, `TP.`) → marks between syllables are cut (`đi,về`, `đẹp.Mai`,
+  `và/hoặc`, `quá❤️`). A number stays with its unit (`20.000đ`). Exact sets and rules in `ONNX_CONTRACT.md`, step 3
+  (changed in v1.2.0). Punctuation is kept, unlike CunCAPU.
+- **Model view (new in v1.2.0):** a chunk in Title Every Word, rAnDoM or ALL CAPS spelling goes to the model in lowercase; the output keeps the surface.
+- **Lookup (changed in v1.2.0):** zero-width characters are dropped, and `quáaaa` is looked up as `quá` when only that is in the vocabulary.
 - **OOV id:** `1 + len(vocab.syll) + u64_le(blake2b(utf8(lower), digest_size=8)) % hash_buckets`. The modulo is unsigned, and `hash_buckets` comes from the **paired** vocab.
 - **Chunks:** at most 512 syllables. Once a chunk has at least 16 syllables, prefer breaking after a `.`/`?`/`!` syllable.
   A line break (`\n`) always starts a new chunk and forces B, unless the next line starts with a lowercase letter (new in v1.1.0).
-- **Decode:** argmax, then force B on the first syllable, on punctuation-only syllables, and on the syllable right after
-  one or after an attached `%`/`.` syllable. Exception: the syllables `)`, `]`, `}`, `` ` `` and `**` are not forced to B for being punctuation, and
-  `` ` `` and `**` do not force B on the next syllable; there the argmax decides.
+- **Decode:** argmax, then force B on the first syllable, on punctuation-only syllables, on the syllable right after
+  one or after an attached `%`/`.` syllable, and on both sides of a syllable with `://` (no exceptions since v1.2.0).
   Words are maximal B→I… runs joined with `_`, keeping the original surface.
 - **Output step (new in v1.1.0):** punctuation-only words are split into single marks (`),` → `)` `,`; `...` stays whole) and trailing `…` and `'`
   are taken off words. Exact pattern in `ONNX_CONTRACT.md`, code in `outputWords` of `featurize.mjs`.
 - **Empty or whitespace-only input:** return empty output and don't call the model.
 
-Each harness feeds `examples/fixture.json` (exact model inputs written by the Python reference, `python examples/make_fixture.py`) to the shipped model and must reproduce every argmax and every BLAKE2b OOV id (exit 0). They verify the session, tensor and output code below; text featurization itself is not ported to these languages (port it from `ONNX_CONTRACT.md` and check it against `tests/golden.json`).
+Each harness reads the texts in `examples/fixture.json` (written by the Python reference, `python examples/make_fixture.py`), runs its own port of the contract and the shipped model, and must reproduce every syllable, model input, argmax, word and BLAKE2b OOV id (exit 0). The ports are `examples/rust/src/featurize.rs`, `examples/csharp/Featurize.cs` and `examples/java/Featurize.java`. The snippets below show the session, tensor and output code.
 
-Rust (verified: `examples/rust`, `cargo run --release`, Windows 11 x64 / MSVC; on Linux the `download-binaries` build also needs `pkg-config` + `libssl-dev`):
+Rust (verified: `examples/rust`, `cargo run --release`; ONNX call on Windows 11 x64 / MSVC, port and call on Linux x64 with `features = ["load-dynamic"]` and `ORT_DYLIB_PATH`. On Linux the default `download-binaries` build also needs `pkg-config` + `libssl-dev`):
 ```rust
-// Cargo.toml: ort = "2.0.0-rc.10", blake2 = "0.10", unicode-normalization = "0.1"
+// Cargo.toml: ort = "=2.0.0-rc.10", blake2 = "0.10", unicode-normalization = "0.1", unicode-properties = "0.1"
 use ort::{session::Session, value::Tensor};
 use blake2::{Blake2bVar, digest::{Update, VariableOutput}};
 fn oov_id(lower: &str, n_vocab: u64, buckets: u64) -> i64 {

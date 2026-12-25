@@ -11,6 +11,7 @@ from cunseg.features import (
     Vocab,
     encode_batch,
     line_starts,
+    model_view,
     split_syllables,
     split_syllables_with_offsets,
 )
@@ -260,11 +261,58 @@ def test_split_keeps_percent_and_abbrev_dot_attached():
     assert decode_words(["TP.", "Hồ", "Chí"], [0, 1, 1]) == ["TP.", "Hồ_Chí"]  # sau dấu dính luôn là từ mới
 
 
-def test_decode_markdown_and_closing_brackets_follow_labels():
-    assert decode_words(["`", "make", "`"], [0, 1, 1]) == ["`_make_`"]
-    assert decode_words(["**", "quan", "trọng", "**"], [0, 1, 1, 0]) == ["**_quan_trọng", "**"]
-    assert decode_words(["lớp", ")", "a"], [0, 1, 1]) == ["lớp_)", "a"]  # sau ')' vẫn ép B
-    assert decode_words(["a", ").", "b"], [0, 1, 1]) == ["a", ").", "b"]
+def test_decode_marks_and_urls_are_never_joined():
+    assert decode_words(["`", "make", "`"], [0, 1, 1]) == ["`", "make", "`"]
+    assert decode_words(["**", "quan", "trọng", "**"], [0, 1, 1, 0]) == ["**", "quan_trọng", "**"]
+    assert decode_words(["lớp", ")", "a"], [0, 1, 1]) == ["lớp", ")", "a"]
+    assert decode_words(["xem", "https://a.vn", "nhé"], [0, 1, 1]) == ["xem", "https://a.vn", "nhé"]
+
+
+@pytest.mark.parametrize("text, want", [
+    # dấu dính giữa âm tiết
+    ("đi,về nhớ;quên a--b chờ…rồi (a)b 5: 1,5 12:30 1–2", "đi , về nhớ ; quên a -- b chờ … rồi ( a ) b 5 : 1,5 12:30 1–2"),
+    ("-chào -5 +84 cộng- **đậm**chữ", "- chào -5 +84 cộng - ** đậm * * chữ"),
+    # dấu chấm hết câu, đánh số; giữ viết tắt, số, tên file
+    ("đẹp.Mai 1.Mở ông.bà TP.HCM Mr.Vũ U.S.A 2.5 main.py bài.pdf", "đẹp . Mai 1 . Mở ông . bà TP.HCM Mr.Vũ U.S.A 2.5 main.py bài.pdf"),
+    # gạch chéo
+    ("và/hoặc TCP/IP 30%/năm km/h 24/7 A/B 15/2020/NĐ-CP 115/2015/nđ-cp", "và / hoặc TCP / IP 30% / năm km/h 24/7 A/B 15/2020/NĐ-CP 115/2015/nđ-cp"),
+    # số dính đơn vị là một âm tiết
+    ("50m2 5km/h 20.000đ 2tỷ 100km 1.200.000đ/tháng 50m2/người", "50m2 5km/h 20.000đ 2tỷ 100km 1.200.000đ/tháng 50m2 / người"),
+    # giữ nguyên khối
+    ("(https://a.vn/b_(c)?d=1). www.a.vn/x, a.b@c.com.vn; trần.văn@gmail.com, @ban.toi! github.com/a-b.", "( https://a.vn/b_(c)?d=1 ). www.a.vn/x , a.b@c.com.vn ; trần.văn@gmail.com , @ban.toi ! github.com/a-b ."),
+    # emoji
+    ("quá❤️❤️ ok👍🏻nha →đi", "quá ❤️❤️ ok 👍🏻 nha → đi"),
+])
+def test_split_glued_tokens(text, want):
+    assert split_syllables(text) == want.split(" ")
+    assert all(text[a:b] == s for s, a, b in split_syllables_with_offsets(text))
+
+
+def test_model_view_lowercases_text_without_case_signal():
+    title = "Hướng Dẫn Nấu Ăn Cho Người Mới".split()
+    for sylls in (title, "hÔm nAy tRời đẹp".split(), "HÔM NAY TRỜI ĐẸP".split()):
+        assert model_view(sylls) == [s.lower() for s in sylls]
+    for sylls in ("Ông Nguyễn Văn Nam và bà Lan".split(), "UBND TP HCM".split(), title[:4],
+                  "Tôi dịch 中文 日本語 한국어 cho Nam".split()):
+        assert model_view(sylls) == sylls
+
+
+def test_lookup_ignores_zero_width_and_elongation():
+    v = Vocab.from_dict({"syll": {"quá": 1, "chào": 2}, "chars": {"q": 1}, "hash_buckets": 64, "max_chars": 16})
+    assert v.encode_one("ch\u200bào\ufeff") == v.encode_one("chào")
+    assert [v.encode_one(s)[0] for s in ("quáaaa", "Quááá", "quá")] == [1, 1, 1]
+    assert v.encode_one("quáa")[0] > 2 and v.encode_one("zzzz")[0] > 2  # không có dạng gọn trong vocab: giữ nguyên
+
+
+@pytest.mark.skipif(not HAS_MODEL, reason="models/cun-seg.onnx not populated (release pending)")
+def test_fixture_matches_reference():
+    """examples/fixture.json cũ hơn models/ hoặc src/ thì chạy lại examples/make_fixture.py."""
+    from cunseg import Segmenter
+    sys.path.insert(0, str(PUBLIC / "examples"))
+    import make_fixture
+    fx = json.loads(make_fixture.FIXTURE.read_text(encoding="utf-8"))
+    with Segmenter(model_path=PUBLIC / make_fixture.MODEL, mode="neural") as seg:
+        assert make_fixture.fixture(seg, make_fixture.TEXTS) == fx
 
 
 def test_output_step_splits_marks_with_spans():
@@ -330,3 +378,10 @@ def test_native_tokenizer_order_is_the_java_one():
     for text, tokens in {"7.000km2": "7.000 km2", "300km/s": "300k m/s", "PGS.TS.BS": "P GS.TS . BS",
                          "T.O.P.U.S.A": "T.O.P. U.S.A"}.items():
         assert nat.tokenize(text) == tokens.split(" ")
+
+
+def test_token_of_zero_width_characters_does_not_change_its_neighbours():
+    from cunseg import Segmenter
+    with Segmenter(model_dir=PUBLIC / "models", mode="neural") as seg:
+        plain = seg.segment_words("hà nội là thủ đô của việt nam")
+        assert seg.segment_words("\ufeff hà nội là thủ đô của việt nam")[1:] == plain

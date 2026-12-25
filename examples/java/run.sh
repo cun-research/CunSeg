@@ -12,5 +12,5 @@ for j in com/microsoft/onnxruntime/onnxruntime/1.20.0/onnxruntime-1.20.0.jar \
   [ -f "lib/$(basename $j)" ] || curl -fsSL -o "lib/$(basename $j)" "$M/$j"
 done
 CP="lib/onnxruntime-1.20.0.jar:lib/bcprov-jdk18on-1.78.1.jar:lib/gson-2.11.0.jar"
-javac -cp "$CP" -d build Parity.java
-java -cp "build:$CP" Parity ../..
+javac -encoding UTF-8 -cp "$CP" -d build Featurize.java Parity.java
+java -cp "build:$CP" Parity ../.. "$@"

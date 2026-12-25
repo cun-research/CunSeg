@@ -4,12 +4,12 @@ One model set, three channels, identical bytes:
 
 | Channel | What you get | Get it |
 |---|---|---|
-| GitHub Release `v1.1.0` | `cun-seg-v1.1.0.zip`: full repo (Python wrapper, Node example, native Rust core, docs, models) | <https://github.com/cun-research/CunSeg/releases> |
+| GitHub Release `v1.2.0` | `cun-seg-v1.2.0.zip`: full repo (Python wrapper, Node example, native Rust core, docs, models) | <https://github.com/cun-research/CunSeg/releases> |
 | Hugging Face `cun-research/CunSeg` | model files only (+ licenses, card, checksums) | <https://huggingface.co/cun-research/CunSeg> |
 | PyPI-style (`pip install .` from the GitHub tree/zip) | Python package with models bundled at build time | `pip install .` in the extracted zip |
 
 Always verify downloads against `SHA256SUMS` / `manifest.json` in the channel
-you used. All channels carry the *same* `v1.1.0` artifacts; pin by checksum
+you used. All channels carry the *same* `v1.2.0` artifacts; pin by checksum
 if you need bit-stable reproducibility.
 
 ## The artifact set (every channel, same layout)
@@ -61,12 +61,13 @@ m.close()
 ### Option B — ONNX Runtime directly (any language)
 
 Implement `docs/ONNX_CONTRACT.md`:
-NFC → whitespace syllables with leading/trailing punctuation runs detached →
-per-syllable features → tensors → argmax → forced-B decoding
-(first syllable, punctuation-only, after-punctuation, new line) → output
-step that splits punctuation marks (new in v1.1.0). Reference
-implementations: `src/cunseg/features.py` (Python),
-`examples/node/featurize.mjs` (JS, dependency-free + parity check).
+NFC → whitespace tokens → syllables (URLs, e-mails and handles stay whole, punctuation
+at the edges and between syllables is split off) → chunks → model view → per-syllable
+features → tensors → argmax → forced-B decoding → output
+step that splits punctuation marks. Implementations to copy:
+`src/cunseg/features.py` (Python, the reference), `examples/node/featurize.mjs`,
+`examples/java/Featurize.java`, `examples/csharp/Featurize.cs`,
+`examples/rust/src/featurize.rs`. Each has a parity check against `examples/fixture.json`.
 Rules that matter in practice:
 
 - INT8 files are statically quantized (fixed scales): batching is safe.
@@ -122,24 +123,24 @@ Two options:
    Runtime needed; ideal for CLIs and services that want teacher-exact
    tokenization.
 2. **Neural ONNX via the `ort` crate.** Featurize per the contract
-   (blake2b with 8-byte digest — the `blake2b` crate supports digest sizes;
-   do not truncate blake2b512), then run inputs `syll_ids/char_ids/char_mask/
-   feats/mask` → `logits`, argmax + forced-B decode + output step.
-   Not compiled/tested in this repo today; treat as a documented path.
+   (blake2b with 8-byte digest; do not truncate blake2b512), then run inputs
+   `syll_ids/char_ids/char_mask/feats/mask` → `logits`, argmax + forced-B decode + output step.
+   `examples/rust/src/featurize.rs` has all of it except the session; `main.rs` next to it runs the model.
 
 ## C / C++
 
 Link ONNX Runtime C/C++ API, implement the contract featurization (NFC via
 ICU or equivalent; blake2b-8 via libb2 or a vendored implementation; the
-exact leading/trailing punctuation sets are in `docs/ONNX_CONTRACT.md`).
+exact character sets and rules are in `docs/ONNX_CONTRACT.md`;
+`examples/rust/src/featurize.rs` shows them without regular expressions).
 Contract traps are identical everywhere: 512-chunking,
 profile-vocab pairing.
 
 ## Java / JVM
 
 Use ONNX Runtime Java (`com.microsoft.onnxruntime:onnxruntime`) with the
-same contract featurization in Java (`Normalizer.NFC`, `MessageDigest`
-does **not** offer blake2b — use BouncyCastle `Blake2bDigest(64)` for the
+the contract featurization in `examples/java/Featurize.java` (`MessageDigest`
+does **not** offer blake2b, so it uses BouncyCastle `Blake2bDigest(64)` for the
 8-byte output). The native engine alternative: `cun-seg.bin` is also
 consumable... (the Python/Rust ports are the shipped native runtimes;
 a JVM port is not shipped — use ONNX Java for neural, or call the Rust

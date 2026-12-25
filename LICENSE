@@ -1,3 +1,42 @@
+CunSeg License: Apache License 2.0 with Attribution Condition
+
+Copyright 2026 Nguyễn Trung Nhẫn (GitHub: nhannt201), Cún Research
+
+The source code, the model weights and the vocabulary files of CunSeg ("the
+Work") are licensed to you under the Apache License, Version 2.0, whose full
+text follows below, together with this Attribution Condition. Where the two
+differ, the Attribution Condition applies.
+
+ATTRIBUTION CONDITION
+
+1. You may use, copy, change, distribute and sell the Work, also for
+   commercial purposes, free of charge.
+2. If you use the Work, or anything derived from it (for example a fork, a
+   port, or converted, fine-tuned or distilled models), in a product, a
+   service, a repository, a model, a dataset or a publication that you make
+   available to others, for money or not, you must declare this use. The
+   declaration must be in a place where your users or readers can reasonably
+   find it: the README, the documentation, an "about" or legal page, the
+   model card, or the list of references.
+3. The declaration names the Work, its author and its source, and says
+   whether you changed it. This line is enough:
+
+   This product uses CunSeg by Nguyễn Trung Nhẫn (Cún Research),
+   https://github.com/cun-research/CunSeg
+
+4. The declaration must not suggest that the author supports you or your
+   product. Use that stays inside your own organisation, such as a test,
+   needs no declaration.
+5. If you do not declare the use, your rights under this license end. They
+   come back when you add the declaration within 30 days after you learned
+   that it is missing.
+6. Third-party material keeps its own license, see NOTICE.md. This condition
+   does not limit rights that such a license gives you.
+
+Versions up to 1.1.0 were published under the license that came with them.
+This does not change.
+
+-----------------------------------------------------------------------------
 
                                  Apache License
                            Version 2.0, January 2004

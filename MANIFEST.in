@@ -1,4 +1,4 @@
-include README.md README.vi.md LICENSE NOTICE.md pyproject.toml setup.py
+include README.md README.vi.md LICENSE NOTICE.md MODEL_LICENSE.md CITATION.cff pyproject.toml setup.py
 graft models
 global-exclude *.pyc
 global-exclude __pycache__
