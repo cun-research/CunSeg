@@ -1,15 +1,15 @@
-# CunSeg v1.2.0: comparison with the previous version and with other tools
+# CunSeg v1.2.1: comparison with the previous version and with other tools
 
-## v1.1.0 and v1.2.0: full table
+## v1.1.0 and v1.2.1: full table
 
-The v1.1.0 and v1.2.0 columns were measured on the same machine, on the same texts, with the same scorer and the same reference labels. Each version runs its own models and its own code. A number that got worse is shown as it is.
+The v1.1.0 and v1.2.1 columns were measured on the same machine, on the same texts, with the same scorer and the same reference labels. Each version runs its own models and its own code. A number that got worse is shown as it is.
 
 - New sets with the right answer for damaged text: `vtb/...` (sentences segmented by people, changed in 17 ways), `synth/...` and `ood/...` (text from outside the training domains). Both versions were measured on them with the same scorer.
-- In the `extreme/...` sets and in `lower_silver`, `upper_silver`, `wiki_lower` and `web_lower` the reference is the output of the native engine on the changed text, which is wrong for text without diacritics or with capitals. v1.2.0 gives the segmentation of the clean text there and therefore scores lower on them. Compare the versions on `vtb/...` and `synth/...`.
+- In the `extreme/...` sets and in `lower_silver`, `upper_silver`, `wiki_lower` and `web_lower` the reference is the output of the native engine on the changed text, which is wrong for text without diacritics or with capitals. This version gives the segmentation of the clean text there and therefore scores lower on them. Compare the versions on `vtb/...` and `synth/...`.
 - `silver_test` goes from 0.9997 to 0.9959. The reference is RDRsegmenter, which splits `người ta`, `vì sao`, `ra sao` and `cô ta`. With these four pairs joined in the reference, the balanced model has 0.9991.
 Test sets named `vtb/...` are UD-VTB test sentences with their human labels, damaged in one way (the words stay the same, so the labels stay right). `synth/...` are held-out sentences changed in the same ways as `extreme/...`, but the reference is the label of the clean sentence. `ood/...` are texts from other domains that are not in the training data (law, medical, talks, subtitles, novels, poetry, products, cooking, chat): the reference of `ood_gold` was checked sentence by sentence by an AI assistant, not by a person (164 sentences; sentences without a certain answer were left out). 84 of them (`disagreement`) were picked because v1.1.0 differs from the native engine there, so they are harder for v1.1.0 than normal text; the other 80 (`random`) are sentences where both agree. `silver-...` are labels of the native engine on the clean text. In the `extreme` groups the reference is the native engine on the damaged text. The native engine is often wrong there, so a lower number in these groups can be a better segmentation; `synth/...` shows it with the right reference.
 
-Each cell is v1.1.0 → v1.2.0 (difference). The native column is the rule engine `cun-seg.bin`.
+Each cell is v1.1.0 → v1.2.1 (difference). The native column is the rule engine `cun-seg.bin`.
 
 ### Word F1
 
@@ -222,10 +222,10 @@ udd1_test has automatic labels made by Underthesea: the number there is agreemen
 |---|---:|---:|---:|---:|---:|
 | File size (MB) | 2.35 → 2.35 | 9.03 → 9.03 | 1.17 → 1.17 | 0.69 → 0.69 | 0.17 → 0.17 |
 | Parameters (counted in the ONNX file) | 2,253,674 → 2,253,674 | 2,253,674 → 2,253,674 | 1,081,738 → 1,081,738 | 610,202 → 610,202 | — |
-| Sentence, median time (ms) | 0.45 → 0.44 | 0.91 → 0.91 | 0.35 → 0.34 | 0.32 → 0.31 | 1.05 → 1.04 |
-| Long text (syllables per second) | 80,620 → 83,623 | 33,367 → 33,717 | 106,886 → 111,136 | 121,544 → 124,676 | 242,203 → 240,922 |
-| Cold start (seconds) | 0.16 → 0.17 | 0.16 → 0.17 | 0.15 → 0.17 | 0.15 → 0.17 | 0.02 → 0.04 |
-| Peak RAM (MB) | 167 → 168 | 175 → 175 | 166 → 165 | 166 → 166 | 138 → 138 |
+| Sentence, median time (ms) | 0.45 → 0.43 | 0.90 → 0.89 | 0.35 → 0.34 | 0.32 → 0.31 | 1.04 → 1.02 |
+| Long text (syllables per second) | 81,124 → 82,862 | 33,478 → 34,152 | 106,787 → 110,503 | 120,550 → 126,311 | 242,658 → 243,269 |
+| Cold start (seconds) | 0.15 → 0.17 | 0.14 → 0.16 | 0.15 → 0.17 | 0.15 → 0.17 | 0.02 → 0.04 |
+| Peak RAM (MB) | 168 → 168 | 175 → 175 | 166 → 166 | 165 → 166 | 138 → 138 |
 
 Speed: CPU, 1 thread, 200 sentences; long text is 10 sentences joined. The two versions were measured in turn for 5 rounds and the best round is shown.
 
@@ -631,16 +631,15 @@ Speed: CPU, 1 thread, 200 sentences; long text is 10 sentences joined. The two v
 - ood/silver-talks, lite, word F1: 0.9966 → 0.9949
 - ood/silver-talks, lite, exact sentences: 0.9640 → 0.9440
 - file size, balanced: 2,353,697 → 2,353,699 bytes
-- Cold start (seconds), balanced: 0.16 → 0.17
-- Peak RAM (MB), balanced: 167 → 168
-- Cold start (seconds), max: 0.16 → 0.17
+- Cold start (seconds), balanced: 0.15 → 0.17
+- Cold start (seconds), max: 0.14 → 0.16
 - file size, lite: 1,166,908 → 1,166,910 bytes
 - Cold start (seconds), lite: 0.15 → 0.17
 - Cold start (seconds), nano: 0.15 → 0.17
-- Long text (syllables per second), native: 242,203 → 240,922
+- Peak RAM (MB), nano: 165 → 166
 - Cold start (seconds), native: 0.02 → 0.04
 
-## Other Vietnamese word segmenters: accuracy (v1.2.0, word F1)
+## Other Vietnamese word segmenters: accuracy (v1.2.1, word F1)
 
 Same machine, same raw input, same scorer; references are human labels only (UD treebanks, UDD-1 gold).
 
@@ -662,14 +661,14 @@ Same machine, same raw input, same scorer; references are human labels only (UD 
 
 | System | Cold start | Sentence p50 | Sentences/s | Peak RAM* |
 |---|---:|---:|---:|---:|
-| CunSeg native (`cun-seg.bin`) | 0.04 s | 1.04 ms | 871 | 138 MB |
-| CunSeg balanced INT8 (default) | 0.17 s | 0.44 ms | 2,133 | 168 MB |
-| CunSeg max FP32 | 0.17 s | 0.91 ms | 985 | 175 MB |
-| CunSeg lite INT8 | 0.17 s | 0.34 ms | 2,709 | 165 MB |
-| CunSeg nano INT8 | 0.17 s | 0.31 ms | 2,999 | 166 MB |
-| PyVi | 1.39 s | 0.17 ms | 5,220 | 162 MB |
-| Underthesea | 4.66 s | 0.53 ms | 1,761 | 207 MB |
-| Stanza (tokenize) | 19.99 s | 2.75 ms | 361 | 894 MB |
+| CunSeg native (`cun-seg.bin`) | 0.04 s | 1.02 ms | 880 | 138 MB |
+| CunSeg balanced INT8 (default) | 0.17 s | 0.43 ms | 2,171 | 168 MB |
+| CunSeg max FP32 | 0.16 s | 0.89 ms | 1,005 | 175 MB |
+| CunSeg lite INT8 | 0.17 s | 0.34 ms | 2,691 | 166 MB |
+| CunSeg nano INT8 | 0.17 s | 0.31 ms | 3,026 | 166 MB |
+| PyVi | 1.37 s | 0.17 ms | 5,219 | 163 MB |
+| Underthesea | 4.65 s | 0.53 ms | 1,751 | 208 MB |
+| Stanza (tokenize) | 19.09 s | 2.84 ms | 352 | 894 MB |
 
 \* whole process incl. Python and the test data; compare rows with each other, not as absolute footprints.
 
@@ -685,11 +684,11 @@ Same machine, same raw input, same scorer; references are human labels only (UD 
 - UDD gold92: CunSeg balanced 0.8523, Stanza (tokenize) 0.6918
 - UD-VTB gold: CunSeg balanced 0.9830, Dictionary max-match 0.9611
 - UDD gold92: CunSeg balanced 0.8523, Dictionary max-match 0.8076
-- cold start (s): CunSeg balanced 0.17, PyVi 1.39
-- cold start (s): CunSeg balanced 0.17, Underthesea 4.66
-- sentence p50 (ms): CunSeg balanced 0.44, Underthesea 0.53
-- cold start (s): CunSeg balanced 0.17, Stanza (tokenize) 19.99
-- sentence p50 (ms): CunSeg balanced 0.44, Stanza (tokenize) 2.75
+- cold start (s): CunSeg balanced 0.17, PyVi 1.37
+- cold start (s): CunSeg balanced 0.17, Underthesea 4.65
+- sentence p50 (ms): CunSeg balanced 0.43, Underthesea 0.53
+- cold start (s): CunSeg balanced 0.17, Stanza (tokenize) 19.09
+- sentence p50 (ms): CunSeg balanced 0.43, Stanza (tokenize) 2.84
 - The native engine reproduces RDRsegmenter/VnCoreNLP tokens exactly, without a JVM (166 KB rule file).
 - 0.7–2.4 MB INT8 ONNX models; Python, Node, browser, Rust, C#, Java (parity harnesses in `examples/`).
 
@@ -697,7 +696,7 @@ Same machine, same raw input, same scorer; references are human labels only (UD 
 
 - UD-TueCL gold: CunSeg balanced 0.9046, PyVi 0.9093
 - UD-TueCL gold: CunSeg balanced 0.9046, Dictionary max-match 0.9119
-- sentence p50 (ms): CunSeg balanced 0.44, PyVi 0.17
+- sentence p50 (ms): CunSeg balanced 0.43, PyVi 0.17
 - Segmentation follows the VnCoreNLP/VLSP convention; treebanks with another convention (TueCL, UDD) score lower for that reason, not only because of errors.
 
 ## Known limitations

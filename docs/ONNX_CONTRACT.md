@@ -326,11 +326,10 @@ pre-tokenizer regex list in reference order. Runtime behavior:
    the NFC text itself.
 
 Measured exact agreement with the Java reference: 8,946/8,946 held-out
-sentences, 44/44 challenge-category inputs, 3,000/3,000 CunLM token-ID
-lines (checked again for v1.2.0 on the 8,946 sentences). Two deliberate
-differences. New in v1.2.0: punctuation between syllables is split and URLs,
-e-mail addresses and codes stay whole (step 3 above), so text with missing
-spaces gives other words than Java. New in v1.1.0: `segment_words`,
+sentences, 44/44 challenge-category inputs, 3,000/3,000 token-ID lines
+(checked again for v1.2.0 on the 8,946 sentences). The syllable splitting of
+step 3 is for the neural models only; the native engine keeps the tokenizer of
+the reference. One deliberate difference, since v1.1.0: `segment_words`,
 `segment_offsets` and the Rust core first map every Unicode space except the
 newline (no-break space, U+3000, ...) to a plain space, one for one, while the
 Java reference keeps it inside the token. The neural ONNX engine above remains available with

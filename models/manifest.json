@@ -1,6 +1,6 @@
 {
  "name": "cunseg",
- "version": "v1.2.0",
+ "version": "v1.2.1",
  "format": "onnx",
  "opset": 17,
  "profiles": {

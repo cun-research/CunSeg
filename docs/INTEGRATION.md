@@ -4,12 +4,12 @@ One model set, three channels, identical bytes:
 
 | Channel | What you get | Get it |
 |---|---|---|
-| GitHub Release `v1.2.0` | `cun-seg-v1.2.0.zip`: full repo (Python wrapper, Node example, native Rust core, docs, models) | <https://github.com/cun-research/CunSeg/releases> |
+| GitHub Release `v1.2.1` | `cun-seg-v1.2.1.zip`: full repo (Python wrapper, Node example, native Rust core, docs, models) | <https://github.com/cun-research/CunSeg/releases> |
 | Hugging Face `cun-research/CunSeg` | model files only (+ licenses, card, checksums) | <https://huggingface.co/cun-research/CunSeg> |
 | PyPI-style (`pip install .` from the GitHub tree/zip) | Python package with models bundled at build time | `pip install .` in the extracted zip |
 
 Always verify downloads against `SHA256SUMS` / `manifest.json` in the channel
-you used. All channels carry the *same* `v1.2.0` artifacts; pin by checksum
+you used. All channels carry the *same* `v1.2.1` artifacts; pin by checksum
 if you need bit-stable reproducibility.
 
 ## The artifact set (every channel, same layout)

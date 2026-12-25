@@ -37,8 +37,8 @@ Against VnCoreNLP / RDRsegmenter on 63 hand-annotated sentences (gold63):
 |---|---:|---:|---:|---:|
 | VnCoreNLP (Java, GPL) | 0.8422 | 0.413 | 0.254 | 20.92 s |
 | RDRsegmenter (Java, Apache-2.0) | 0.8422 | 0.413 | 0.421 | — |
-| CunSeg native (`cun-seg.bin`) | 0.8422 | 0.429 | 1.038 | 0.04 s |
-| CunSeg balanced INT8 (`cun-seg.onnx`) | 0.8457 | 0.444 | 0.437 | 0.17 s |
+| CunSeg native (`cun-seg.bin`) | 0.8422 | 0.429 | 1.020 | 0.04 s |
+| CunSeg balanced INT8 (`cun-seg.onnx`) | 0.8457 | 0.444 | 0.432 | 0.17 s |
 
 The two Java rows were measured once for v1.0.0 with the earlier scorer. They were not measured again.
 
@@ -46,9 +46,9 @@ CPU speed, 1 thread:
 
 | Profile | sentence, median | long text |
 |---|---:|---:|
-| balanced | 0.44 ms | 83,623 syllables/s |
-| lite | 0.34 ms | 111,136 syllables/s |
-| nano | 0.31 ms | 124,676 syllables/s |
+| balanced | 0.43 ms | 82,862 syllables/s |
+| lite | 0.34 ms | 110,503 syllables/s |
+| nano | 0.31 ms | 126,311 syllables/s |
 
 Unusual input and other domains (human labels, kept when the sentence is damaged; teencode: labels of the clean sentence), word-F1:
 
@@ -74,9 +74,9 @@ Training: distilled from the native engine (RDR) on 10.7 million rows (305 milli
 <!-- RESULTS:END -->
 
 <!-- VERSIONS:START -->
-## v1.1.0 and v1.2.0
+## v1.1.0 and v1.2.1
 
-| Word F1 | balanced v1.1.0 | balanced v1.2.0 | lite v1.1.0 | lite v1.2.0 | nano v1.1.0 | nano v1.2.0 |
+| Word F1 | balanced v1.1.0 | balanced v1.2.1 | lite v1.1.0 | lite v1.2.1 | nano v1.1.0 | nano v1.2.1 |
 |---|---:|---:|---:|---:|---:|---:|
 | UD-VTB (human labels) | 0.9810 | 0.9830 | 0.9806 | 0.9826 | 0.9800 | 0.9821 |
 | UD-TueCL (human labels) | 0.9023 | 0.9046 | 0.9023 | 0.9045 | 0.9029 | 0.9046 |
@@ -91,16 +91,16 @@ Training: distilled from the native engine (RDR) on 10.7 million rows (305 milli
 | 9 other domains, native and v1.1.0 agree (reference checked by AI) | 0.9897 | 0.9889 | 0.9901 | 0.9865 | 0.9901 | 0.9901 |
 | 9 other domains, native and v1.1.0 differ (reference checked by AI) | 0.8877 | 0.9440 | 0.8962 | 0.9473 | 0.8986 | 0.9508 |
 | File size (MB) | 2.35 | 2.35 | 1.17 | 1.17 | 0.69 | 0.69 |
-| Sentence, median time (ms) | 0.45 | 0.44 | 0.35 | 0.34 | 0.32 | 0.31 |
-| Long text (syllables per second) | 80,620 | 83,623 | 106,886 | 111,136 | 121,544 | 124,676 |
+| Sentence, median time (ms) | 0.45 | 0.43 | 0.35 | 0.34 | 0.32 | 0.31 |
+| Long text (syllables per second) | 81,124 | 82,862 | 106,787 | 110,503 | 120,550 | 126,311 |
 
-The v1.1.0 and v1.2.0 columns were measured on the same machine, on the same texts, with the same scorer and the same reference labels. Each version runs its own models and its own code. A number that got worse is shown as it is.
+The v1.1.0 and v1.2.1 columns were measured on the same machine, on the same texts, with the same scorer and the same reference labels. Each version runs its own models and its own code. A number that got worse is shown as it is.
 
 - New sets with the right answer for damaged text: `vtb/...` (sentences segmented by people, changed in 17 ways), `synth/...` and `ood/...` (text from outside the training domains). Both versions were measured on them with the same scorer.
-- In the `extreme/...` sets and in `lower_silver`, `upper_silver`, `wiki_lower` and `web_lower` the reference is the output of the native engine on the changed text, which is wrong for text without diacritics or with capitals. v1.2.0 gives the segmentation of the clean text there and therefore scores lower on them. Compare the versions on `vtb/...` and `synth/...`.
+- In the `extreme/...` sets and in `lower_silver`, `upper_silver`, `wiki_lower` and `web_lower` the reference is the output of the native engine on the changed text, which is wrong for text without diacritics or with capitals. This version gives the segmentation of the clean text there and therefore scores lower on them. Compare the versions on `vtb/...` and `synth/...`.
 - `silver_test` goes from 0.9997 to 0.9959. The reference is RDRsegmenter, which splits `người ta`, `vì sao`, `ra sao` and `cô ta`. With these four pairs joined in the reference, the balanced model has 0.9991.
 
-All test sets, all profiles, and the list of the 408 numbers that got worse: [docs/COMPARISON.md](docs/COMPARISON.md).
+All test sets, all profiles, and the list of the 407 numbers that got worse: [docs/COMPARISON.md](docs/COMPARISON.md).
 <!-- VERSIONS:END -->
 
 ## Cún Research
@@ -199,12 +199,12 @@ native = the bundled rule engine (it defines the silver references, hence 1.0).
 <!-- COMPARE:END -->
 
 Methodology: silver-test = 9,568 held-out sentences with teacher (RDR)
-labels; hard-12 = 12 essays, lowercased (CunLM condition), reference =
+labels; hard-12 = 12 essays, lowercased, reference =
 native engine on the same variant; long-join = held-out sentences joined
 into 100–140-syllable paragraphs; variant = spelling-variant subset
 (hoá/hóa, khoẻ/khỏe, kĩ/kỹ…); gold63 = 63 hand-annotated sentences, never
-used for training. Full JSON + latency in
-`docs/BENCHMARK-SUITE.md` (research repo) / `metrics.json` (HF).
+used for training. All numbers as JSON:
+`metrics.json` on Hugging Face.
 
 ## Project structure
 
@@ -213,7 +213,7 @@ models/            ONNX artifacts (balanced/max/lite/nano) + vocabs + manifest +
 src/               optional Python SDK (wheel bundles models/ at build time)
 examples/          node/ (verified + parity check), python/, browser/
 native-core/       Rust binary for the native engine
-docs/              ONNX contract, INTEGRATION guide, BENCHMARKS, SHOWCASE, PLATFORMS, model card
+docs/              ONNX contract, INTEGRATION guide, BENCHMARKS, COMPARISON, PLATFORMS, model card
 tests/             conformance: golden vectors (neural + native), API, Rust parity
 ```
 

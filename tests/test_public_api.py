@@ -172,8 +172,7 @@ def test_native_normalizer_variants_and_long_text():
 @pytest.mark.skipif(not HAS_NATIVE, reason="models/cun-seg.bin not populated (release pending)")
 def test_native_golden_conformance():
     """Native phải tái tạo đúng nhãn teacher (VnCoreNLP/RDR) trên toàn bộ
-    golden — kể cả các ca lấy từ corpus CunLM thật (626k mẫu; bản prepare
-    bằng native và bằng teacher cho file .bin giống hệt từng byte)."""
+    golden."""
     from cunseg.native import NativeRDR
     nat = NativeRDR(PUBLIC / "models" / "cun-seg.bin")
     cases = json.loads((PUBLIC / "tests" / "golden.json").read_text(encoding="utf-8"))

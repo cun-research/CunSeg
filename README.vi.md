@@ -36,8 +36,8 @@ So với VnCoreNLP / RDRsegmenter trên 63 câu gán nhãn tay (gold63):
 |---|---:|---:|---:|---:|
 | VnCoreNLP (Java, GPL) | 0.8422 | 0.413 | 0.254 | 20.92 s |
 | RDRsegmenter (Java, Apache-2.0) | 0.8422 | 0.413 | 0.421 | — |
-| CunSeg native (`cun-seg.bin`) | 0.8422 | 0.429 | 1.038 | 0.04 s |
-| CunSeg balanced INT8 (`cun-seg.onnx`) | 0.8457 | 0.444 | 0.437 | 0.17 s |
+| CunSeg native (`cun-seg.bin`) | 0.8422 | 0.429 | 1.020 | 0.04 s |
+| CunSeg balanced INT8 (`cun-seg.onnx`) | 0.8457 | 0.444 | 0.432 | 0.17 s |
 
 Hai dòng Java đo một lần cho v1.0.0 bằng bộ chấm cũ, không đo lại ở bản này.
 
@@ -45,9 +45,9 @@ Tốc độ CPU 1 luồng:
 
 | Profile | câu, thời gian giữa | văn bản dài |
 |---|---:|---:|
-| balanced | 0.44 ms | 83,623 âm tiết/s |
-| lite | 0.34 ms | 111,136 âm tiết/s |
-| nano | 0.31 ms | 124,676 âm tiết/s |
+| balanced | 0.43 ms | 82,862 âm tiết/s |
+| lite | 0.34 ms | 110,503 âm tiết/s |
+| nano | 0.31 ms | 126,311 âm tiết/s |
 
 Văn bản lạ và văn bản ngoài miền (nhãn người gán, giữ nguyên khi câu bị làm hỏng; teencode: nhãn của câu sạch), word-F1:
 
@@ -73,9 +73,9 @@ Huấn luyện: distill từ engine native (RDR) trên 10,7 triệu hàng (305 t
 <!-- RESULTS:END -->
 
 <!-- VERSIONS:START -->
-## v1.1.0 và v1.2.0
+## v1.1.0 và v1.2.1
 
-| Word F1 | balanced v1.1.0 | balanced v1.2.0 | lite v1.1.0 | lite v1.2.0 | nano v1.1.0 | nano v1.2.0 |
+| Word F1 | balanced v1.1.0 | balanced v1.2.1 | lite v1.1.0 | lite v1.2.1 | nano v1.1.0 | nano v1.2.1 |
 |---|---:|---:|---:|---:|---:|---:|
 | UD-VTB (nhãn tay) | 0.9810 | 0.9830 | 0.9806 | 0.9826 | 0.9800 | 0.9821 |
 | UD-TueCL (nhãn tay) | 0.9023 | 0.9046 | 0.9023 | 0.9045 | 0.9029 | 0.9046 |
@@ -90,16 +90,16 @@ Huấn luyện: distill từ engine native (RDR) trên 10,7 triệu hàng (305 t
 | 9 miền khác, câu mà native và v1.1.0 giống nhau (đáp án do AI duyệt) | 0.9897 | 0.9889 | 0.9901 | 0.9865 | 0.9901 | 0.9901 |
 | 9 miền khác, câu mà native và v1.1.0 khác nhau (đáp án do AI duyệt) | 0.8877 | 0.9440 | 0.8962 | 0.9473 | 0.8986 | 0.9508 |
 | Dung lượng file (MB) | 2.35 | 2.35 | 1.17 | 1.17 | 0.69 | 0.69 |
-| Câu, thời gian giữa (ms) | 0.45 | 0.44 | 0.35 | 0.34 | 0.32 | 0.31 |
-| Văn bản dài (âm tiết/giây) | 80,620 | 83,623 | 106,886 | 111,136 | 121,544 | 124,676 |
+| Câu, thời gian giữa (ms) | 0.45 | 0.43 | 0.35 | 0.34 | 0.32 | 0.31 |
+| Văn bản dài (âm tiết/giây) | 81,124 | 82,862 | 106,787 | 110,503 | 120,550 | 126,311 |
 
-Hai cột v1.1.0 và v1.2.0 được đo trên cùng một máy, cùng văn bản, cùng bộ chấm và cùng nhãn tham chiếu. Mỗi phiên bản chạy bằng model và code của chính nó. Số nào kém đi vẫn ghi nguyên như đo được.
+Hai cột v1.1.0 và v1.2.1 được đo trên cùng một máy, cùng văn bản, cùng bộ chấm và cùng nhãn tham chiếu. Mỗi phiên bản chạy bằng model và code của chính nó. Số nào kém đi vẫn ghi nguyên như đo được.
 
 - Thêm bộ đo có đáp án đúng cho văn bản bị biến dạng: `vtb/...` (câu do người tách từ, biến đổi theo 17 cách), `synth/...` và `ood/...` (văn bản ngoài miền của dữ liệu train). Cả hai phiên bản được đo bằng cùng một bộ chấm.
-- Ở các bộ `extreme/...`, `lower_silver`, `upper_silver`, `wiki_lower` và `web_lower`, tham chiếu là đầu ra của engine native trên chính văn bản đã biến đổi, vốn sai với văn bản không dấu hoặc viết hoa. v1.2.0 tách như trên văn bản sạch nên điểm ở các bộ này thấp hơn. Hãy so hai phiên bản trên `vtb/...` và `synth/...`.
+- Ở các bộ `extreme/...`, `lower_silver`, `upper_silver`, `wiki_lower` và `web_lower`, tham chiếu là đầu ra của engine native trên chính văn bản đã biến đổi, vốn sai với văn bản không dấu hoặc viết hoa. Bản này tách như trên văn bản sạch nên điểm ở các bộ này thấp hơn. Hãy so hai phiên bản trên `vtb/...` và `synth/...`.
 - `silver_test` giảm từ 0,9997 xuống 0,9959. Tham chiếu là RDRsegmenter, engine này tách rời `người ta`, `vì sao`, `ra sao` và `cô ta`. Nếu ghép bốn cặp này trong tham chiếu, bản balanced đạt 0,9991.
 
-Bảng đầy đủ (mọi bộ test, mọi profile) và danh sách 408 số kém đi: [docs/COMPARISON.vi.md](docs/COMPARISON.vi.md).
+Bảng đầy đủ (mọi bộ test, mọi profile) và danh sách 407 số kém đi: [docs/COMPARISON.vi.md](docs/COMPARISON.vi.md).
 <!-- VERSIONS:END -->
 
 ## Cún Research
@@ -198,11 +198,11 @@ native = engine luật đi kèm (nó tạo nhãn silver, nên bằng 1.0).
 <!-- COMPARE:END -->
 
 Phương pháp: silver-test = 9.568 câu held-out với nhãn teacher (RDR);
-hard-12 = 12 bài văn, hạ thường (điều kiện CunLM), ref = native trên đúng
+hard-12 = 12 bài văn, hạ thường, ref = native trên đúng
 biến thể; long-join = câu held-out nối thành đoạn 100–140 âm tiết;
 variant = subset biến thể chính tả (hoá/hóa, khoẻ/khỏe, kĩ/kỹ…); gold63 =
-63 câu gán nhãn tay, không bao giờ dùng để train. JSON đầy đủ +
-latency nằm ở `docs/BENCHMARK-SUITE.md` (repo research) / `metrics.json` (HF).
+63 câu gán nhãn tay, không bao giờ dùng để train. Mọi số liệu dạng
+JSON: `metrics.json` trên Hugging Face.
 
 ## Cấu trúc project
 
@@ -211,7 +211,7 @@ models/            artifact ONNX (balanced/max/lite/nano) + vocab + manifest + n
 src/               SDK Python tuỳ chọn (wheel tự đóng gói models/ lúc build)
 examples/          node/ (đã kiểm chứng + parity check), python/, browser/
 native-core/       binary Rust cho native engine
-docs/              hợp đồng ONNX, guide INTEGRATION, BENCHMARKS, SHOWCASE, PLATFORMS, model card
+docs/              hợp đồng ONNX, guide INTEGRATION, BENCHMARKS, COMPARISON, PLATFORMS, model card
 tests/             conformance: golden (neural + native), API, Rust parity
 ```
 

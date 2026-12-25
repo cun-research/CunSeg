@@ -1,6 +1,6 @@
 # CunSeg model card
 
-- **Version**: v1.2.0
+- **Version**: v1.2.1
 - **Author**: Nguyễn Trung Nhẫn ([nhannt201](https://github.com/nhannt201)), Cún Research.
 - **License**: Apache-2.0 with Attribution Condition, code and weights.
   Commercial use is allowed; public use must name CunSeg, its author and the
@@ -14,7 +14,7 @@
     Apache-2.0 RDRsegmenter (tokenizer, initial segmentation, rule tree,
     dictionaries) shipped as `cun-seg.bin` (168 KB gzip JSON). Measured
     **exact** agreement with the Java reference: 8,946/8,946 held-out
-    sentences, 44/44 challenge-category inputs, and 3,000/3,000 CunLM
+    sentences, 44/44 challenge-category inputs, and 3,000/3,000
     token-ID lines. It did not change in v1.2.0. A Rust runtime for the
     same asset ships in `native-core/` with golden parity.
   - **Neural enhanced engine** — syllable embedding + char multi-kernel CNN

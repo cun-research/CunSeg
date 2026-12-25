@@ -1,15 +1,15 @@
-# CunSeg v1.2.0: so sánh với bản trước và với công cụ khác
+# CunSeg v1.2.1: so sánh với bản trước và với công cụ khác
 
-## v1.1.0 và v1.2.0: bảng đầy đủ
+## v1.1.0 và v1.2.1: bảng đầy đủ
 
-Hai cột v1.1.0 và v1.2.0 được đo trên cùng một máy, cùng văn bản, cùng bộ chấm và cùng nhãn tham chiếu. Mỗi phiên bản chạy bằng model và code của chính nó. Số nào kém đi vẫn ghi nguyên như đo được.
+Hai cột v1.1.0 và v1.2.1 được đo trên cùng một máy, cùng văn bản, cùng bộ chấm và cùng nhãn tham chiếu. Mỗi phiên bản chạy bằng model và code của chính nó. Số nào kém đi vẫn ghi nguyên như đo được.
 
 - Thêm bộ đo có đáp án đúng cho văn bản bị biến dạng: `vtb/...` (câu do người tách từ, biến đổi theo 17 cách), `synth/...` và `ood/...` (văn bản ngoài miền của dữ liệu train). Cả hai phiên bản được đo bằng cùng một bộ chấm.
-- Ở các bộ `extreme/...`, `lower_silver`, `upper_silver`, `wiki_lower` và `web_lower`, tham chiếu là đầu ra của engine native trên chính văn bản đã biến đổi, vốn sai với văn bản không dấu hoặc viết hoa. v1.2.0 tách như trên văn bản sạch nên điểm ở các bộ này thấp hơn. Hãy so hai phiên bản trên `vtb/...` và `synth/...`.
+- Ở các bộ `extreme/...`, `lower_silver`, `upper_silver`, `wiki_lower` và `web_lower`, tham chiếu là đầu ra của engine native trên chính văn bản đã biến đổi, vốn sai với văn bản không dấu hoặc viết hoa. Bản này tách như trên văn bản sạch nên điểm ở các bộ này thấp hơn. Hãy so hai phiên bản trên `vtb/...` và `synth/...`.
 - `silver_test` giảm từ 0,9997 xuống 0,9959. Tham chiếu là RDRsegmenter, engine này tách rời `người ta`, `vì sao`, `ra sao` và `cô ta`. Nếu ghép bốn cặp này trong tham chiếu, bản balanced đạt 0,9991.
 Bộ `vtb/...` là câu test UD-VTB với nhãn người gán, bị làm hỏng theo một kiểu (từ không đổi nên nhãn vẫn đúng). `synth/...` là câu held-out biến đổi giống `extreme/...`, nhưng tham chiếu là nhãn của câu sạch. `ood/...` là văn bản ngoài miền, không có trong dữ liệu train (luật, y tế, diễn thuyết, phụ đề, tiểu thuyết, thơ, sản phẩm, nấu ăn, chat): đáp án của `ood_gold` do một trợ lý AI duyệt từng câu, không phải người gán (164 câu, bỏ câu không có đáp án chắc chắn). 84 câu (`disagreement`) được chọn vì v1.1.0 khác native ở đó, nên khó với v1.1.0 hơn văn bản thường; 80 câu còn lại (`random`) là câu hai bên giống nhau. `silver-...` là nhãn của engine native trên văn bản sạch. Ở nhóm `extreme`, tham chiếu là engine native chạy trên văn bản đã hỏng. Native hay sai ở đó, nên số thấp hơn trong các nhóm này có thể là tách từ đúng hơn; `synth/...` cho thấy điều đó với tham chiếu đúng.
 
-Mỗi ô là v1.1.0 → v1.2.0 (chênh lệch). Cột native là engine luật `cun-seg.bin`.
+Mỗi ô là v1.1.0 → v1.2.1 (chênh lệch). Cột native là engine luật `cun-seg.bin`.
 
 ### Word F1
 
@@ -222,10 +222,10 @@ udd1_test có nhãn do Underthesea tạo tự động: số ở đó là mức g
 |---|---:|---:|---:|---:|---:|
 | Dung lượng file (MB) | 2.35 → 2.35 | 9.03 → 9.03 | 1.17 → 1.17 | 0.69 → 0.69 | 0.17 → 0.17 |
 | Tham số (đếm trong file ONNX) | 2,253,674 → 2,253,674 | 2,253,674 → 2,253,674 | 1,081,738 → 1,081,738 | 610,202 → 610,202 | — |
-| Câu, thời gian giữa (ms) | 0.45 → 0.44 | 0.91 → 0.91 | 0.35 → 0.34 | 0.32 → 0.31 | 1.05 → 1.04 |
-| Văn bản dài (âm tiết/giây) | 80,620 → 83,623 | 33,367 → 33,717 | 106,886 → 111,136 | 121,544 → 124,676 | 242,203 → 240,922 |
-| Khởi động nguội (giây) | 0.16 → 0.17 | 0.16 → 0.17 | 0.15 → 0.17 | 0.15 → 0.17 | 0.02 → 0.04 |
-| RAM cao nhất (MB) | 167 → 168 | 175 → 175 | 166 → 165 | 166 → 166 | 138 → 138 |
+| Câu, thời gian giữa (ms) | 0.45 → 0.43 | 0.90 → 0.89 | 0.35 → 0.34 | 0.32 → 0.31 | 1.04 → 1.02 |
+| Văn bản dài (âm tiết/giây) | 81,124 → 82,862 | 33,478 → 34,152 | 106,787 → 110,503 | 120,550 → 126,311 | 242,658 → 243,269 |
+| Khởi động nguội (giây) | 0.15 → 0.17 | 0.14 → 0.16 | 0.15 → 0.17 | 0.15 → 0.17 | 0.02 → 0.04 |
+| RAM cao nhất (MB) | 168 → 168 | 175 → 175 | 166 → 166 | 165 → 166 | 138 → 138 |
 
 Tốc độ: CPU, 1 luồng, 200 câu; văn bản dài là 10 câu nối lại. Hai phiên bản được đo xen kẽ 5 vòng, lấy vòng tốt nhất.
 
@@ -631,16 +631,15 @@ Tốc độ: CPU, 1 luồng, 200 câu; văn bản dài là 10 câu nối lại. 
 - ood/silver-talks, lite, word F1: 0.9966 → 0.9949
 - ood/silver-talks, lite, câu đúng hoàn toàn: 0.9640 → 0.9440
 - dung lượng file, balanced: 2,353,697 → 2,353,699 bytes
-- Khởi động nguội (giây), balanced: 0.16 → 0.17
-- RAM cao nhất (MB), balanced: 167 → 168
-- Khởi động nguội (giây), max: 0.16 → 0.17
+- Khởi động nguội (giây), balanced: 0.15 → 0.17
+- Khởi động nguội (giây), max: 0.14 → 0.16
 - dung lượng file, lite: 1,166,908 → 1,166,910 bytes
 - Khởi động nguội (giây), lite: 0.15 → 0.17
 - Khởi động nguội (giây), nano: 0.15 → 0.17
-- Văn bản dài (âm tiết/giây), native: 242,203 → 240,922
+- RAM cao nhất (MB), nano: 165 → 166
 - Khởi động nguội (giây), native: 0.02 → 0.04
 
-## Các bộ tách từ tiếng Việt khác: độ chính xác (v1.2.0, word F1)
+## Các bộ tách từ tiếng Việt khác: độ chính xác (v1.2.1, word F1)
 
 Cùng máy, cùng input thô, cùng bộ chấm; tham chiếu chỉ gồm nhãn tay (UD treebank, UDD-1 gold).
 
@@ -662,14 +661,14 @@ Cùng máy, cùng input thô, cùng bộ chấm; tham chiếu chỉ gồm nhãn 
 
 | Hệ thống | Khởi động nguội | Câu p50 | Câu/giây | RAM đỉnh* |
 |---|---:|---:|---:|---:|
-| CunSeg native (`cun-seg.bin`) | 0.04 s | 1.04 ms | 871 | 138 MB |
-| CunSeg balanced INT8 (default) | 0.17 s | 0.44 ms | 2,133 | 168 MB |
-| CunSeg max FP32 | 0.17 s | 0.91 ms | 985 | 175 MB |
-| CunSeg lite INT8 | 0.17 s | 0.34 ms | 2,709 | 165 MB |
-| CunSeg nano INT8 | 0.17 s | 0.31 ms | 2,999 | 166 MB |
-| PyVi | 1.39 s | 0.17 ms | 5,220 | 162 MB |
-| Underthesea | 4.66 s | 0.53 ms | 1,761 | 207 MB |
-| Stanza (tokenize) | 19.99 s | 2.75 ms | 361 | 894 MB |
+| CunSeg native (`cun-seg.bin`) | 0.04 s | 1.02 ms | 880 | 138 MB |
+| CunSeg balanced INT8 (default) | 0.17 s | 0.43 ms | 2,171 | 168 MB |
+| CunSeg max FP32 | 0.16 s | 0.89 ms | 1,005 | 175 MB |
+| CunSeg lite INT8 | 0.17 s | 0.34 ms | 2,691 | 166 MB |
+| CunSeg nano INT8 | 0.17 s | 0.31 ms | 3,026 | 166 MB |
+| PyVi | 1.37 s | 0.17 ms | 5,219 | 163 MB |
+| Underthesea | 4.65 s | 0.53 ms | 1,751 | 208 MB |
+| Stanza (tokenize) | 19.09 s | 2.84 ms | 352 | 894 MB |
 
 \* cả tiến trình gồm Python và dữ liệu test; dùng để so các dòng với nhau, không phải footprint tuyệt đối.
 
@@ -685,11 +684,11 @@ Cùng máy, cùng input thô, cùng bộ chấm; tham chiếu chỉ gồm nhãn 
 - UDD gold92: CunSeg balanced 0.8523, Stanza (tokenize) 0.6918
 - UD-VTB gold: CunSeg balanced 0.9830, Dictionary max-match 0.9611
 - UDD gold92: CunSeg balanced 0.8523, Dictionary max-match 0.8076
-- khởi động nguội (giây): CunSeg balanced 0.17, PyVi 1.39
-- khởi động nguội (giây): CunSeg balanced 0.17, Underthesea 4.66
-- câu p50 (ms): CunSeg balanced 0.44, Underthesea 0.53
-- khởi động nguội (giây): CunSeg balanced 0.17, Stanza (tokenize) 19.99
-- câu p50 (ms): CunSeg balanced 0.44, Stanza (tokenize) 2.75
+- khởi động nguội (giây): CunSeg balanced 0.17, PyVi 1.37
+- khởi động nguội (giây): CunSeg balanced 0.17, Underthesea 4.65
+- câu p50 (ms): CunSeg balanced 0.43, Underthesea 0.53
+- khởi động nguội (giây): CunSeg balanced 0.17, Stanza (tokenize) 19.09
+- câu p50 (ms): CunSeg balanced 0.43, Stanza (tokenize) 2.84
 - Engine native tái tạo chính xác token RDRsegmenter/VnCoreNLP, không cần JVM (file luật 166 KB).
 - Model ONNX INT8 0.7–2.4 MB; Python, Node, trình duyệt, Rust, C#, Java (harness kiểm tra trong `examples/`).
 
@@ -697,7 +696,7 @@ Cùng máy, cùng input thô, cùng bộ chấm; tham chiếu chỉ gồm nhãn 
 
 - UD-TueCL gold: CunSeg balanced 0.9046, PyVi 0.9093
 - UD-TueCL gold: CunSeg balanced 0.9046, Dictionary max-match 0.9119
-- câu p50 (ms): CunSeg balanced 0.44, PyVi 0.17
+- câu p50 (ms): CunSeg balanced 0.43, PyVi 0.17
 - Quy ước tách từ theo VnCoreNLP/VLSP; treebank theo quy ước khác (TueCL, UDD) có điểm thấp hơn một phần vì khác quy ước chứ không chỉ do lỗi.
 
 ## Hạn chế còn lại

@@ -1,6 +1,6 @@
-# CunSeg v1.2.0
+# CunSeg v1.2.1
 
-CunSeg v1.2.0 was made for the weak points of v1.1.0: text typed without diacritics, titles and ALL CAPS, missing spaces after punctuation, chat spelling, and text from domains that are not in the training data. Author: Nguyễn Trung Nhẫn ([nhannt201](https://github.com/nhannt201)), Cún Research.
+CunSeg v1.2.1 has the same models and the same code as v1.2.0; only the documents, `metrics.json` and the version number changed. Compared with v1.1.0, both improve text typed without diacritics, titles and ALL CAPS, missing spaces after punctuation, chat spelling, and text from domains that are not in the training data. Author: Nguyễn Trung Nhẫn ([nhannt201](https://github.com/nhannt201)), Cún Research.
 
 ## What changed
 
@@ -14,9 +14,9 @@ CunSeg v1.2.0 was made for the weak points of v1.1.0: text typed without diacrit
 - The examples for Node, Java, C# and Rust now hold the complete text processing, and all of them were compared with Python on more than 30,000 texts.
 - **The license changed** from Apache-2.0 to Apache-2.0 with Attribution Condition: commercial use is allowed, and public use must be declared with the name, the author and the link. v1.1.0 and older stay under plain Apache-2.0.
 
-## v1.1.0 and v1.2.0
+## v1.1.0 and v1.2.1
 
-| Word F1 | balanced v1.1.0 | balanced v1.2.0 | lite v1.1.0 | lite v1.2.0 | nano v1.1.0 | nano v1.2.0 |
+| Word F1 | balanced v1.1.0 | balanced v1.2.1 | lite v1.1.0 | lite v1.2.1 | nano v1.1.0 | nano v1.2.1 |
 |---|---:|---:|---:|---:|---:|---:|
 | UD-VTB (human labels) | 0.9810 | 0.9830 | 0.9806 | 0.9826 | 0.9800 | 0.9821 |
 | UD-TueCL (human labels) | 0.9023 | 0.9046 | 0.9023 | 0.9045 | 0.9029 | 0.9046 |
@@ -31,16 +31,16 @@ CunSeg v1.2.0 was made for the weak points of v1.1.0: text typed without diacrit
 | 9 other domains, native and v1.1.0 agree (reference checked by AI) | 0.9897 | 0.9889 | 0.9901 | 0.9865 | 0.9901 | 0.9901 |
 | 9 other domains, native and v1.1.0 differ (reference checked by AI) | 0.8877 | 0.9440 | 0.8962 | 0.9473 | 0.8986 | 0.9508 |
 | File size (MB) | 2.35 | 2.35 | 1.17 | 1.17 | 0.69 | 0.69 |
-| Sentence, median time (ms) | 0.45 | 0.44 | 0.35 | 0.34 | 0.32 | 0.31 |
-| Long text (syllables per second) | 80,620 | 83,623 | 106,886 | 111,136 | 121,544 | 124,676 |
+| Sentence, median time (ms) | 0.45 | 0.43 | 0.35 | 0.34 | 0.32 | 0.31 |
+| Long text (syllables per second) | 81,124 | 82,862 | 106,787 | 110,503 | 120,550 | 126,311 |
 
-The v1.1.0 and v1.2.0 columns were measured on the same machine, on the same texts, with the same scorer and the same reference labels. Each version runs its own models and its own code. A number that got worse is shown as it is.
+The v1.1.0 and v1.2.1 columns were measured on the same machine, on the same texts, with the same scorer and the same reference labels. Each version runs its own models and its own code. A number that got worse is shown as it is.
 
 - New sets with the right answer for damaged text: `vtb/...` (sentences segmented by people, changed in 17 ways), `synth/...` and `ood/...` (text from outside the training domains). Both versions were measured on them with the same scorer.
-- In the `extreme/...` sets and in `lower_silver`, `upper_silver`, `wiki_lower` and `web_lower` the reference is the output of the native engine on the changed text, which is wrong for text without diacritics or with capitals. v1.2.0 gives the segmentation of the clean text there and therefore scores lower on them. Compare the versions on `vtb/...` and `synth/...`.
+- In the `extreme/...` sets and in `lower_silver`, `upper_silver`, `wiki_lower` and `web_lower` the reference is the output of the native engine on the changed text, which is wrong for text without diacritics or with capitals. This version gives the segmentation of the clean text there and therefore scores lower on them. Compare the versions on `vtb/...` and `synth/...`.
 - `silver_test` goes from 0.9997 to 0.9959. The reference is RDRsegmenter, which splits `người ta`, `vì sao`, `ra sao` and `cô ta`. With these four pairs joined in the reference, the balanced model has 0.9991.
 
-408 numbers got worse compared with v1.1.0. The first ones:
+407 numbers got worse compared with v1.1.0. The first ones:
 
 - silver_test, balanced, word F1: 0.9997 → 0.9959
 - silver_test, balanced, exact sentences: 0.9960 → 0.9546
@@ -65,7 +65,7 @@ Full tables: `docs/COMPARISON.md` and `docs/BENCHMARKS.md`.
 | `cun-seg-nano.onnx` | nano | 0.69 MB | `4886530ebb9565df…` |
 | `cun-seg.bin` | native | 0.17 MB | `17c4a8d814536990…` |
 
-## Other tools (v1.2.0, word F1)
+## Other tools (v1.2.1, word F1)
 
 | System | UD-VTB gold | UD-TueCL gold | UDD gold92 |
 |---|---:|---:|---:|
