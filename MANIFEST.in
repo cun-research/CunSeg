@@ -1,4 +1,6 @@
 include README.md README.vi.md LICENSE NOTICE.md MODEL_LICENSE.md CITATION.cff pyproject.toml setup.py
 graft models
+graft rust
+prune rust/target
 global-exclude *.pyc
 global-exclude __pycache__

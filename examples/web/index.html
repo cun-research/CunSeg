@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>CunSeg</title>
+<!-- Needs a web server with cunseg.wasm (release file) beside this page: python -m http.server in the root of the repository -->
+<h1>CunSeg</h1>
+<label for="in">Văn bản</label><br>
+<textarea id="in" rows="6" cols="60">Tôi đang nghiên cứu trí tuệ nhân tạo ở Hà Nội.</textarea><br>
+<button id="go" disabled>Tách từ</button>
+<pre id="out" role="status">Đang tải model…</pre>
+<script type="module">
+  import { load } from './cunseg.mjs';
+  const $ = (id) => document.getElementById(id);
+  const get = async (path) => {
+    const r = await fetch(new URL(path, import.meta.url));
+    if (!r.ok) throw new Error(path + ': ' + r.status);
+    return r.arrayBuffer();
+  };
+  try {
+    const run = await load(...await Promise.all(['cunseg.wasm', '../../models/cun-seg.onnx', '../../models/vocab.json'].map(get)));
+    $('go').onclick = () => { $('out').textContent = run($('in').value); };
+    $('go').disabled = false;
+    $('out').textContent = '';
+  } catch (e) {
+    $('out').textContent = String(e);
+  }
+</script>
+</html>

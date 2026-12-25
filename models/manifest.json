@@ -1,13 +1,13 @@
 {
  "name": "cunseg",
- "version": "v1.2.1",
+ "version": "v1.3.0",
  "format": "onnx",
  "opset": 17,
  "profiles": {
   "balanced": {
    "file": "cun-seg.onnx",
-   "bytes": 2353699,
-   "sha256": "e42cb91d06d8d1e3e5742d80321cb0e7a4df0643f7ba467e0abbfadf5edbaa1a",
+   "bytes": 2353697,
+   "sha256": "581472abd9299859ebb693573e9164a2291218792dc984fee5b78f67dbb8d6b0",
    "quantization": "int8-static-qdq",
    "vocab_file": "vocab.json",
    "vocab_sha256": "d2b35bdaca10f0555429609222122fe38753a516bec6ddf0ac6dfdec1e27e3d2",
@@ -29,25 +29,22 @@
    "outputs": [
     "logits"
    ],
-   "fp32_file": "cun-seg-max.onnx",
-   "fp32_bytes": 9029171,
-   "fp32_sha256": "99d76a37957f33f7788be8844479cd8168d4112efb62bac133a7229efc028a8c",
    "suite": {
     "silver_test": {
      "n": 9568,
      "align_fail": 0,
-     "word_p": 0.9971,
-     "word_r": 0.9947,
-     "word_f1": 0.9959,
-     "exact": 0.9546
+     "word_p": 0.9966,
+     "word_r": 0.9943,
+     "word_f1": 0.9955,
+     "exact": 0.9499
     },
     "silver_dev": {
      "n": 9703,
      "align_fail": 0,
-     "word_p": 0.9969,
-     "word_r": 0.9941,
-     "word_f1": 0.9955,
-     "exact": 0.9518
+     "word_p": 0.9964,
+     "word_r": 0.9937,
+     "word_f1": 0.9951,
+     "exact": 0.9474
     },
     "gold63": {
      "n": 63,
@@ -60,74 +57,223 @@
     "variant": {
      "n": 757,
      "align_fail": 0,
-     "word_p": 0.9979,
-     "word_r": 0.9965,
-     "word_f1": 0.9972,
-     "exact": 0.9657
+     "word_p": 0.9972,
+     "word_r": 0.996,
+     "word_f1": 0.9966,
+     "exact": 0.9564
     },
     "punct_digit": {
      "n": 2833,
      "align_fail": 0,
-     "word_p": 0.9981,
-     "word_r": 0.9967,
-     "word_f1": 0.9974,
-     "exact": 0.9675
+     "word_p": 0.9976,
+     "word_r": 0.9964,
+     "word_f1": 0.997,
+     "exact": 0.9615
     },
     "long_join": {
      "n": 300,
      "align_fail": 0,
-     "word_p": 0.9964,
-     "word_r": 0.9943,
-     "word_f1": 0.9953,
-     "exact": 0.7533
+     "word_p": 0.9963,
+     "word_r": 0.994,
+     "word_f1": 0.9952,
+     "exact": 0.74
     },
     "lower_silver": {
      "n": 3000,
      "align_fail": 0,
-     "word_p": 0.9968,
-     "word_r": 0.9942,
-     "word_f1": 0.9955,
-     "exact": 0.9493
+     "word_p": 0.9964,
+     "word_r": 0.9937,
+     "word_f1": 0.995,
+     "exact": 0.945
     },
     "upper_silver": {
      "n": 1000,
      "align_fail": 0,
-     "word_p": 0.9934,
-     "word_r": 0.988,
-     "word_f1": 0.9907,
-     "exact": 0.903
+     "word_p": 0.9928,
+     "word_r": 0.9873,
+     "word_f1": 0.9901,
+     "exact": 0.895
     },
     "wiki_test": {
      "n": 3013,
      "align_fail": 0,
-     "word_p": 0.9956,
-     "word_r": 0.993,
-     "word_f1": 0.9943,
-     "exact": 0.9359
+     "word_p": 0.9947,
+     "word_r": 0.9919,
+     "word_f1": 0.9933,
+     "exact": 0.9227
     },
     "wiki_lower": {
      "n": 3013,
      "align_fail": 0,
-     "word_p": 0.9766,
-     "word_r": 0.9526,
-     "word_f1": 0.9644,
-     "exact": 0.7338
+     "word_p": 0.9681,
+     "word_r": 0.9364,
+     "word_f1": 0.952,
+     "exact": 0.6236
     },
     "web_test": {
      "n": 3000,
      "align_fail": 0,
-     "word_p": 0.9963,
-     "word_r": 0.9947,
-     "word_f1": 0.9955,
-     "exact": 0.946
+     "word_p": 0.9952,
+     "word_r": 0.9937,
+     "word_f1": 0.9944,
+     "exact": 0.9327
     },
     "web_lower": {
      "n": 3000,
      "align_fail": 0,
-     "word_p": 0.9916,
-     "word_r": 0.9833,
-     "word_f1": 0.9874,
-     "exact": 0.8623
+     "word_p": 0.9873,
+     "word_r": 0.9753,
+     "word_f1": 0.9812,
+     "exact": 0.8003
+    },
+    "hard12_orig": {
+     "n": 202,
+     "align_fail": 0,
+     "word_p": 0.9995,
+     "word_r": 0.9989,
+     "word_f1": 0.9992,
+     "exact": 0.9901
+    },
+    "hard12_lower": {
+     "n": 202,
+     "align_fail": 0,
+     "word_p": 0.9959,
+     "word_r": 0.9909,
+     "word_f1": 0.9934,
+     "exact": 0.9158
+    },
+    "oov": {
+     "n": 226,
+     "align_fail": 0,
+     "word_p": 0.9944,
+     "word_r": 0.9924,
+     "word_f1": 0.9934,
+     "exact": 0.9204
+    }
+   },
+   "recommended": true
+  },
+  "max": {
+   "file": "cun-seg-max.onnx",
+   "bytes": 4078566,
+   "sha256": "52420d2b038789583aa8a6cacd08942c22050e49e36d55b2761cced66911889e",
+   "quantization": "int8-static-qdq",
+   "vocab_file": "vocab.json",
+   "vocab_sha256": "d2b35bdaca10f0555429609222122fe38753a516bec6ddf0ac6dfdec1e27e3d2",
+   "vocab_size": 8000,
+   "hash_buckets": 4096,
+   "params": 3956266,
+   "feat_dim": 6,
+   "labels": [
+    "B",
+    "I"
+   ],
+   "inputs": [
+    "syll_ids",
+    "char_ids",
+    "char_mask",
+    "feats",
+    "mask"
+   ],
+   "outputs": [
+    "logits"
+   ],
+   "suite": {
+    "silver_test": {
+     "n": 9568,
+     "align_fail": 0,
+     "word_p": 0.9967,
+     "word_r": 0.9944,
+     "word_f1": 0.9955,
+     "exact": 0.9509
+    },
+    "silver_dev": {
+     "n": 9703,
+     "align_fail": 0,
+     "word_p": 0.9966,
+     "word_r": 0.9939,
+     "word_f1": 0.9953,
+     "exact": 0.9493
+    },
+    "gold63": {
+     "n": 63,
+     "align_fail": 0,
+     "word_p": 0.8687,
+     "word_r": 0.8108,
+     "word_f1": 0.8387,
+     "exact": 0.4286
+    },
+    "variant": {
+     "n": 757,
+     "align_fail": 0,
+     "word_p": 0.9975,
+     "word_r": 0.9963,
+     "word_f1": 0.9969,
+     "exact": 0.9604
+    },
+    "punct_digit": {
+     "n": 2833,
+     "align_fail": 0,
+     "word_p": 0.9978,
+     "word_r": 0.9965,
+     "word_f1": 0.9972,
+     "exact": 0.964
+    },
+    "long_join": {
+     "n": 300,
+     "align_fail": 0,
+     "word_p": 0.996,
+     "word_r": 0.9939,
+     "word_f1": 0.9949,
+     "exact": 0.7433
+    },
+    "lower_silver": {
+     "n": 3000,
+     "align_fail": 0,
+     "word_p": 0.9963,
+     "word_r": 0.9934,
+     "word_f1": 0.9949,
+     "exact": 0.9433
+    },
+    "upper_silver": {
+     "n": 1000,
+     "align_fail": 0,
+     "word_p": 0.993,
+     "word_r": 0.9873,
+     "word_f1": 0.9902,
+     "exact": 0.898
+    },
+    "wiki_test": {
+     "n": 3013,
+     "align_fail": 0,
+     "word_p": 0.9947,
+     "word_r": 0.9922,
+     "word_f1": 0.9935,
+     "exact": 0.926
+    },
+    "wiki_lower": {
+     "n": 3013,
+     "align_fail": 0,
+     "word_p": 0.9663,
+     "word_r": 0.9331,
+     "word_f1": 0.9494,
+     "exact": 0.6044
+    },
+    "web_test": {
+     "n": 3000,
+     "align_fail": 0,
+     "word_p": 0.9956,
+     "word_r": 0.9941,
+     "word_f1": 0.9949,
+     "exact": 0.9393
+    },
+    "web_lower": {
+     "n": 3000,
+     "align_fail": 0,
+     "word_p": 0.987,
+     "word_r": 0.9742,
+     "word_f1": 0.9806,
+     "exact": 0.7953
     },
     "hard12_orig": {
      "n": 202,
@@ -140,26 +286,25 @@
     "hard12_lower": {
      "n": 202,
      "align_fail": 0,
-     "word_p": 0.997,
-     "word_r": 0.9934,
-     "word_f1": 0.9952,
-     "exact": 0.9455
+     "word_p": 0.9952,
+     "word_r": 0.99,
+     "word_f1": 0.9926,
+     "exact": 0.901
     },
     "oov": {
      "n": 226,
      "align_fail": 0,
-     "word_p": 0.9973,
-     "word_r": 0.9953,
-     "word_f1": 0.9963,
-     "exact": 0.9513
+     "word_p": 0.996,
+     "word_r": 0.9944,
+     "word_f1": 0.9952,
+     "exact": 0.9381
     }
-   },
-   "recommended": true
+   }
   },
   "lite": {
    "file": "cun-seg-lite.onnx",
-   "bytes": 1166910,
-   "sha256": "a8db6eed0bd0ef97501dc492221b51a5058bad6750823b47fbf7fd6fb92b6ab1",
+   "bytes": 1166912,
+   "sha256": "095e9ffb0f187628b7db66254d91ca90dc1e8a72a5f4ee5970336f6f8cfa0c9a",
    "quantization": "int8-static-qdq",
    "vocab_file": "vocab-lite.json",
    "vocab_sha256": "995e00fe865b204cfa6e5ace53cbd6f904f4f42017df7efdf581f6117e0dcf4f",
@@ -185,18 +330,18 @@
     "silver_test": {
      "n": 9568,
      "align_fail": 0,
-     "word_p": 0.9969,
-     "word_r": 0.9942,
-     "word_f1": 0.9955,
-     "exact": 0.9511
+     "word_p": 0.9964,
+     "word_r": 0.994,
+     "word_f1": 0.9952,
+     "exact": 0.9467
     },
     "silver_dev": {
      "n": 9703,
      "align_fail": 0,
-     "word_p": 0.9965,
-     "word_r": 0.9937,
-     "word_f1": 0.9951,
-     "exact": 0.9474
+     "word_p": 0.9962,
+     "word_r": 0.9936,
+     "word_f1": 0.9949,
+     "exact": 0.9442
     },
     "gold63": {
      "n": 63,
@@ -209,74 +354,74 @@
     "variant": {
      "n": 757,
      "align_fail": 0,
-     "word_p": 0.9978,
-     "word_r": 0.9959,
+     "word_p": 0.9974,
+     "word_r": 0.9962,
      "word_f1": 0.9968,
-     "exact": 0.9577
+     "exact": 0.959
     },
     "punct_digit": {
      "n": 2833,
      "align_fail": 0,
-     "word_p": 0.9979,
-     "word_r": 0.9962,
-     "word_f1": 0.9971,
-     "exact": 0.9633
+     "word_p": 0.9975,
+     "word_r": 0.9961,
+     "word_f1": 0.9968,
+     "exact": 0.9591
     },
     "long_join": {
      "n": 300,
      "align_fail": 0,
-     "word_p": 0.9963,
-     "word_r": 0.9939,
-     "word_f1": 0.9951,
-     "exact": 0.75
+     "word_p": 0.9951,
+     "word_r": 0.9933,
+     "word_f1": 0.9942,
+     "exact": 0.7067
     },
     "lower_silver": {
      "n": 3000,
      "align_fail": 0,
-     "word_p": 0.9966,
-     "word_r": 0.9937,
-     "word_f1": 0.9951,
-     "exact": 0.9457
+     "word_p": 0.9961,
+     "word_r": 0.9934,
+     "word_f1": 0.9947,
+     "exact": 0.9413
     },
     "upper_silver": {
      "n": 1000,
      "align_fail": 0,
-     "word_p": 0.9933,
-     "word_r": 0.9874,
-     "word_f1": 0.9904,
-     "exact": 0.9
+     "word_p": 0.993,
+     "word_r": 0.9872,
+     "word_f1": 0.9901,
+     "exact": 0.897
     },
     "wiki_test": {
      "n": 3013,
      "align_fail": 0,
-     "word_p": 0.9949,
-     "word_r": 0.992,
-     "word_f1": 0.9935,
-     "exact": 0.9243
+     "word_p": 0.9939,
+     "word_r": 0.9913,
+     "word_f1": 0.9926,
+     "exact": 0.9134
     },
     "wiki_lower": {
      "n": 3013,
      "align_fail": 0,
-     "word_p": 0.9758,
-     "word_r": 0.9516,
-     "word_f1": 0.9635,
-     "exact": 0.7269
+     "word_p": 0.9676,
+     "word_r": 0.937,
+     "word_f1": 0.9521,
+     "exact": 0.6187
     },
     "web_test": {
      "n": 3000,
      "align_fail": 0,
-     "word_p": 0.9958,
-     "word_r": 0.9941,
-     "word_f1": 0.9949,
-     "exact": 0.9377
+     "word_p": 0.9947,
+     "word_r": 0.9932,
+     "word_f1": 0.994,
+     "exact": 0.9267
     },
     "web_lower": {
      "n": 3000,
      "align_fail": 0,
-     "word_p": 0.9911,
-     "word_r": 0.9827,
-     "word_f1": 0.9869,
-     "exact": 0.8577
+     "word_p": 0.9871,
+     "word_r": 0.9756,
+     "word_f1": 0.9813,
+     "exact": 0.799
     },
     "hard12_orig": {
      "n": 202,
@@ -289,25 +434,25 @@
     "hard12_lower": {
      "n": 202,
      "align_fail": 0,
-     "word_p": 0.9959,
-     "word_r": 0.9918,
-     "word_f1": 0.9938,
-     "exact": 0.9257
+     "word_p": 0.9948,
+     "word_r": 0.99,
+     "word_f1": 0.9924,
+     "exact": 0.901
     },
     "oov": {
      "n": 226,
      "align_fail": 0,
-     "word_p": 0.9966,
-     "word_r": 0.9937,
-     "word_f1": 0.9952,
-     "exact": 0.9425
+     "word_p": 0.9955,
+     "word_r": 0.9933,
+     "word_f1": 0.9944,
+     "exact": 0.9336
     }
    }
   },
   "nano": {
    "file": "cun-seg-nano.onnx",
    "bytes": 687765,
-   "sha256": "4886530ebb9565df7f1138e101ac1b1bca18781109dcc81b57af2f4a50be6aa0",
+   "sha256": "b07a8533fed1a9720ae9e634c2961795598cfd5a32f7d43d29ff7a7e371e2920",
    "quantization": "int8-static-qdq",
    "vocab_file": "vocab-nano.json",
    "vocab_sha256": "574cd39e1713f0668791f77da144562495e584d36524154c21e12536a629c974",
@@ -333,122 +478,122 @@
     "silver_test": {
      "n": 9568,
      "align_fail": 0,
-     "word_p": 0.9964,
-     "word_r": 0.9935,
-     "word_f1": 0.9949,
-     "exact": 0.9442
+     "word_p": 0.9958,
+     "word_r": 0.9933,
+     "word_f1": 0.9945,
+     "exact": 0.9402
     },
     "silver_dev": {
      "n": 9703,
      "align_fail": 0,
-     "word_p": 0.9961,
+     "word_p": 0.9957,
      "word_r": 0.993,
-     "word_f1": 0.9945,
-     "exact": 0.9417
+     "word_f1": 0.9944,
+     "exact": 0.94
     },
     "gold63": {
      "n": 63,
      "align_fail": 0,
-     "word_p": 0.8684,
-     "word_r": 0.8086,
-     "word_f1": 0.8374,
-     "exact": 0.4127
+     "word_p": 0.871,
+     "word_r": 0.8129,
+     "word_f1": 0.8409,
+     "exact": 0.4286
     },
     "variant": {
      "n": 757,
      "align_fail": 0,
-     "word_p": 0.9969,
-     "word_r": 0.9949,
-     "word_f1": 0.9959,
-     "exact": 0.9458
+     "word_p": 0.996,
+     "word_r": 0.9947,
+     "word_f1": 0.9953,
+     "exact": 0.9392
     },
     "punct_digit": {
      "n": 2833,
      "align_fail": 0,
-     "word_p": 0.9973,
-     "word_r": 0.9952,
-     "word_f1": 0.9963,
-     "exact": 0.9541
+     "word_p": 0.9966,
+     "word_r": 0.9949,
+     "word_f1": 0.9958,
+     "exact": 0.9467
     },
     "long_join": {
      "n": 300,
      "align_fail": 0,
-     "word_p": 0.9958,
+     "word_p": 0.9955,
      "word_r": 0.9932,
-     "word_f1": 0.9945,
+     "word_f1": 0.9943,
      "exact": 0.7033
     },
     "lower_silver": {
      "n": 3000,
      "align_fail": 0,
-     "word_p": 0.996,
+     "word_p": 0.9954,
      "word_r": 0.9926,
-     "word_f1": 0.9943,
-     "exact": 0.9373
+     "word_f1": 0.994,
+     "exact": 0.9347
     },
     "upper_silver": {
      "n": 1000,
      "align_fail": 0,
-     "word_p": 0.993,
-     "word_r": 0.9867,
-     "word_f1": 0.9898,
-     "exact": 0.895
+     "word_p": 0.9927,
+     "word_r": 0.9871,
+     "word_f1": 0.9899,
+     "exact": 0.894
     },
     "wiki_test": {
      "n": 3013,
      "align_fail": 0,
-     "word_p": 0.994,
-     "word_r": 0.9913,
-     "word_f1": 0.9927,
-     "exact": 0.9147
+     "word_p": 0.9928,
+     "word_r": 0.9901,
+     "word_f1": 0.9914,
+     "exact": 0.9001
     },
     "wiki_lower": {
      "n": 3013,
      "align_fail": 0,
-     "word_p": 0.9754,
-     "word_r": 0.9513,
-     "word_f1": 0.9632,
-     "exact": 0.7249
+     "word_p": 0.9656,
+     "word_r": 0.9341,
+     "word_f1": 0.9496,
+     "exact": 0.6034
     },
     "web_test": {
      "n": 3000,
      "align_fail": 0,
-     "word_p": 0.995,
-     "word_r": 0.9929,
-     "word_f1": 0.994,
-     "exact": 0.9263
+     "word_p": 0.9942,
+     "word_r": 0.9923,
+     "word_f1": 0.9933,
+     "exact": 0.918
     },
     "web_lower": {
      "n": 3000,
      "align_fail": 0,
-     "word_p": 0.9902,
-     "word_r": 0.9811,
-     "word_f1": 0.9856,
-     "exact": 0.8477
+     "word_p": 0.9857,
+     "word_r": 0.9728,
+     "word_f1": 0.9792,
+     "exact": 0.785
     },
     "hard12_orig": {
      "n": 202,
      "align_fail": 0,
-     "word_p": 0.9975,
-     "word_r": 0.9968,
-     "word_f1": 0.9971,
+     "word_p": 0.998,
+     "word_r": 0.9971,
+     "word_f1": 0.9976,
      "exact": 0.9604
     },
     "hard12_lower": {
      "n": 202,
      "align_fail": 0,
-     "word_p": 0.9945,
-     "word_r": 0.9899,
-     "word_f1": 0.9922,
-     "exact": 0.9059
+     "word_p": 0.9927,
+     "word_r": 0.9867,
+     "word_f1": 0.9897,
+     "exact": 0.8812
     },
     "oov": {
      "n": 488,
      "align_fail": 0,
-     "word_p": 0.9964,
-     "word_r": 0.9935,
-     "word_f1": 0.995,
-     "exact": 0.9385
+     "word_p": 0.9953,
+     "word_r": 0.9926,
+     "word_f1": 0.9939,
+     "exact": 0.9303
     }
    }
   }
@@ -463,13 +608,13 @@
  "files": [
   {
    "file": "config-lite.json",
-   "bytes": 256,
-   "sha256": "a3accd243c261503855f9037278784be28e57e9152004cc129a7f31505668083"
+   "bytes": 255,
+   "sha256": "3b54828b294854992de2cd95eea6cd2fb4b541e0a37de08cce63a8db19b71700"
   },
   {
    "file": "config-nano.json",
-   "bytes": 255,
-   "sha256": "16cde4f5218c0381a4a3dd53aec8989d2a5497486fd2e4d400c69d6f323a738b"
+   "bytes": 254,
+   "sha256": "c0fcd38637ce475631a1cda5b95be8e071fa627d1247bf32c4a924b25e61eb9d"
   },
   {
    "file": "config.json",
@@ -478,18 +623,18 @@
   },
   {
    "file": "cun-seg-lite.onnx",
-   "bytes": 1166910,
-   "sha256": "a8db6eed0bd0ef97501dc492221b51a5058bad6750823b47fbf7fd6fb92b6ab1"
+   "bytes": 1166912,
+   "sha256": "095e9ffb0f187628b7db66254d91ca90dc1e8a72a5f4ee5970336f6f8cfa0c9a"
   },
   {
    "file": "cun-seg-max.onnx",
-   "bytes": 9029171,
-   "sha256": "99d76a37957f33f7788be8844479cd8168d4112efb62bac133a7229efc028a8c"
+   "bytes": 4078566,
+   "sha256": "52420d2b038789583aa8a6cacd08942c22050e49e36d55b2761cced66911889e"
   },
   {
    "file": "cun-seg-nano.onnx",
    "bytes": 687765,
-   "sha256": "4886530ebb9565df7f1138e101ac1b1bca18781109dcc81b57af2f4a50be6aa0"
+   "sha256": "b07a8533fed1a9720ae9e634c2961795598cfd5a32f7d43d29ff7a7e371e2920"
   },
   {
    "file": "cun-seg.bin",
@@ -498,8 +643,8 @@
   },
   {
    "file": "cun-seg.onnx",
-   "bytes": 2353699,
-   "sha256": "e42cb91d06d8d1e3e5742d80321cb0e7a4df0643f7ba467e0abbfadf5edbaa1a"
+   "bytes": 2353697,
+   "sha256": "581472abd9299859ebb693573e9164a2291218792dc984fee5b78f67dbb8d6b0"
   },
   {
    "file": "vocab-lite.json",

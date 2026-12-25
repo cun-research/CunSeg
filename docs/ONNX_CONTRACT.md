@@ -1,30 +1,11 @@
-# CunSeg inference contract (language-neutral)
+# CunSeg: what goes into the ONNX file and what to do with the result
 
-Any runtime that implements this document produces identical segmentations
-from the same `cun-seg.onnx` + `vocab.json`. The Python module
-`src/cunseg/features.py` is the reference implementation.
+You need this only to run the ONNX files in a runtime of your own. The library in `rust/` does all of it, on every
+platform of [INTEGRATION.md](INTEGRATION.md), and is the reference: a program that follows this page gives the same words.
+The code: `rust/src/neural.rs`.
 
-## Deployment format decision
-
-Evaluated options for putting preprocessing inside the model:
-
-- **A. Standard ONNX + a small adapter (chosen).** The graph consumes integer
-  ids/masks. Text→syllable splitting, NFC, vocab lookup and the stable OOV
-  hash are ~250 lines in any language and are specified below bit-exactly.
-- **B. Fully self-contained graph.** Not practical with standard operators:
-  ONNX has no blake2b/hash op and no dictionary string→id lookup for an
-  arbitrary syllable vocabulary, so the OOV scheme cannot be expressed
-  without changing the model (and re-verifying quality).
-- **C. ONNX Runtime Extensions / custom ops.** Its tokenizer ops target
-  BPE/WordPiece text tokenizers, not syllable+hash featurization, and would
-  tie consumers to a specific runtime build. Rejected: integration cost
-  outweighs saving one small adapter file.
-- **D. Native rule runtime + ONNX.** Unneeded; the neural model alone
-  (1.7MB int8) already replaces the JVM stack.
-
-Conclusion: preprocessing/postprocessing are **not** embedded in the graph;
-there are **no custom operators**. Total consumer footprint = ONNX Runtime
-for their platform + cun-seg.onnx (~2.1MB static INT8; 0.7MB nano) + vocab.json.
+The files are standard ONNX (opset 17) without custom operators. Text handling is not in the graph, because ONNX has
+neither a dictionary for syllables nor the hash for unknown ones.
 
 ## Inputs
 
@@ -102,12 +83,12 @@ The five lines are tried in this order at each position, greedy, case-sensitive.
    paraphrase — curly quotes and CJK brackets are included):
    LEAD = `([{“‘„‚‹「『《【〝"'` + "`" + `«*#`
    TRAIL = `.,;:?!)]}%”’›」』》】〞"»*` + "`"
-   (Reference: `_LEAD_PUNCT` / `_TRAIL_PUNCT` in features.py.)
+   (Reference: `LEAD` / `TRAIL`.)
    Two exceptions keep one trailing char in the core (same convention as
    the native engine): a `%` right after an ASCII digit (`12,5%`), and a `.`
    right after a core that is exactly one of
    `BT Co Corp Dr Inc Ltd MISS MR MRS MS Miss Mr Mrs Ms Ng Prof St TBT TP TT Th Tp v.v`
-   (`TP.`, `v.v.`). Reference: `token_edges` / `ABBREV_DOT` in features.py.
+   (`TP.`, `v.v.`). Reference: `edge_split` / `ABBREV_DOT`.
 
 **3c. Cuts inside the core.** Only for a core with at least one alnum and at least one other char. Any other core is one
 syllable. "Before", "after", "start" and "end" mean inside the core. Collect the cuts of
@@ -198,7 +179,7 @@ A number glued to its unit is one syllable: `50m2`, `5km/h`, `20.000đ`, `2tỷ`
    contains a newline (`\n`), that syllable starts a new chunk and is always
    B, so no word spans two lines. Exception: if its first character is
    lowercase (Unicode `Lowercase` property) the newline is a soft wrap and
-   counts as a space. Reference: `line_starts` in features.py.
+   counts as a space. Reference: `split_syllables`.
 6. **Model view (new in v1.2.0).** In a text written in Title Every Word, rAnDoM case or ALL CAPS, capitals do not mark
    names. The model then gets the lowercase syllables. Decide this per chunk of step 5, and use the result only for step 4.
    Count over the syllables of the chunk that consist of letters only; `n` is their number:
@@ -214,11 +195,10 @@ A number glued to its unit is one syllable: `50m2`, `5km/h`, `20.000đ`, `2tỷ`
 
    Integer forms such as 5 `mixed` ≥ `n` give the same result. FUNCTION =
    `bị bởi cho có các cách cùng của hoặc hơn khi không là mà một những nhiều nhất này nên nếu phải ra rất sau sẽ theo thì trong trên tại và vào về với xem đang đã được đến để ở`.
-   Reference: `model_view` in features.py.
+   Reference: `reads_lowercase`.
 7. Batching: the shipped INT8 files are **statically** quantized (QDQ,
    fixed activation scales), so batched and batch=1 runs give identical
-   labels. Since v1.1.0 the reference wrapper sorts the chunks by length and
-   runs up to 8 per call (about 15% faster on 1 CPU thread).
+   labels.
 
 Empty/whitespace-only input → empty output (do not call the model).
 
@@ -236,7 +216,7 @@ Decoding: argmax per syllable (I only if logit 1 > logit 0), then force B for:
 There are no exceptions (changed in v1.2.0). Earlier versions let the argmax decide for `)`, `]`, `}`, `` ` `` and `**`.
 Words = maximal B→I… runs, syllables joined with `_`, original surface preserved. Character offsets
 (start of first syllable … end of last syllable, into the NFC text) are
-derivable from step 3 spans. Reference: `decode_words` in infer.py.
+derivable from step 3 spans. Reference: `words`.
 
 **Output step (new in v1.1.0).** Applied to the decoded words, spans follow
 the pieces; syllables and model inputs do not change.
@@ -249,8 +229,11 @@ the pieces; syllables and model inputs do not change.
 2. From any other word, the trailing `…` and `'` chars are taken off, each as
    its own word (`chờ…` → `chờ` `…`).
 
-Nothing else is split inside a word. Reference: `decode_spans` in infer.py,
-`outputWords` in examples/node/featurize.mjs.
+3. An initial keeps its dot (new in v1.3.0): a `.` that is a syllable of its own joins the word before it when that word is
+   one uppercase char, nothing stands between the two, and the text goes on after the dot. `H. Nam` gives `H.` `Nam`; at
+   the end of the text the dot stays a word (`nhóm A .`).
+
+Nothing else is split or joined. Reference: `segment_offsets`.
 
 ## Artifact profiles (vocab pairing is contractual)
 
@@ -262,9 +245,7 @@ Nothing else is split inside a word. Reference: `decode_spans` in infer.py,
 | `cun-seg-nano.onnx` (nano, static INT8) | `vocab-nano.json` | smallest/fastest (512 buckets) |
 
 Feeding the wrong vocab to a graph does not raise — it silently produces
-wrong ids for OOV syllables. `manifest.json` declares the pairing per
-profile (with SHA-256). The Python wrapper enforces it via
-`Segmenter(profile=...)`; other runtimes must pair files the same way.
+wrong ids for OOV syllables. `manifest.json` has the pairs, with SHA-256.
 
 ## Errors / edge cases
 
@@ -284,24 +265,13 @@ end-to-end output), `words_native` (native engine output) and `spans`
 (neural). A conforming neural implementation must match `words`/`spans`;
 a native implementation must match `words_native`.
 
-`examples/fixture.json` covers the rules above for ports of the neural engine. Each case has `text`, `syllables`,
-`chunks` (syllables per chunk), the five model inputs of the balanced model as flat lists (chunk after chunk, batch 1,
-no padding), `labels` (raw argmax) and `words`. The checks in `examples/{node,rust,csharp,java}` read it.
-
-Both files depend on the models and the vocabulary. After a change in `models/` or `src/cunseg/` run:
-
-```bash
-python examples/make_fixture.py            # examples/fixture.json
-python examples/make_fixture.py --golden   # tests/golden.json, same texts, new expected values
-```
-
-Characters that differ between two Unicode versions can give different results in two runtimes. The files above avoid them.
+Characters that differ between two Unicode versions can give different results in two runtimes. The file above avoids them.
 
 
 ## Native compatibility mode (`cun-seg.bin`)
 
-The default engine in the Python wrapper is a faithful port of the
-Apache-2.0 RDRsegmenter. Its artifact is `cun-seg.bin`: gzip-compressed
+`mode="native"` is a faithful port of the Apache-2.0 RDRsegmenter; it was the
+default until v1.2.1. Its artifact is `cun-seg.bin`: gzip-compressed
 JSON containing the tokenize/segmentation rule tree (from `Model.RDR`),
 the dictionaries (word list, locations, country/company/name sets,
 abbreviations/exceptions), the tone-placement normalizer pairs, and the
@@ -330,9 +300,9 @@ sentences, 44/44 challenge-category inputs, 3,000/3,000 token-ID lines
 (checked again for v1.2.0 on the 8,946 sentences). The syllable splitting of
 step 3 is for the neural models only; the native engine keeps the tokenizer of
 the reference. One deliberate difference, since v1.1.0: `segment_words`,
-`segment_offsets` and the Rust core first map every Unicode space except the
+and `segment_offsets` first map every Unicode space except the
 newline (no-break space, U+3000, ...) to a plain space, one for one, while the
-Java reference keeps it inside the token. The neural ONNX engine above remains available with
-`mode="neural"`; its `normalize_surface=True` option applies the same
+Java reference keeps it inside the token. The option
+`normalize_surface` of the neural engine applies the same
 tone-placement normalization to output syllables (also to the `text` of
 `segment_offsets` spans, new in v1.1.0).

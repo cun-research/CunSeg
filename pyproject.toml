@@ -1,22 +1,31 @@
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools>=77", "setuptools-rust>=1.10"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "cunseg"
-version = "1.2.1"
-description = "CunSeg: portable Vietnamese word segmentation — ONNX model first, optional Python wrapper"
+version = "1.3.0"
+description = "CunSeg: Vietnamese word segmentation, neural models with a runtime in Rust"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0 with Attribution Condition (see LICENSE); model weights: see MODEL_LICENSE.md" }
 authors = [{ name = "Nguyễn Trung Nhẫn" }]
-dependencies = ["numpy>=1.26", "onnxruntime>=1.17"]
 
 [project.scripts]
-cunseg = "cunseg.cli:main"
+cunseg = "cunseg.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 cunseg = ["models/*.onnx", "models/*.json", "models/*.bin"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "cunseg._core"
+path = "rust/Cargo.toml"
+binding = "PyO3"
+features = ["python"]
+py-limited-api = "auto"
+
+[tool.distutils.bdist_wheel]
+py-limited-api = "cp310"

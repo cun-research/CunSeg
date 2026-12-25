@@ -15,7 +15,7 @@ This is a condition of the license, see LICENSE. For papers, use CITATION.cff.
 
 ## Code and model weights: Apache-2.0 with Attribution Condition
 
-The code in `src/`, `native-core/` and `examples/` and the files in `models/`
+The code in `rust/`, `src/` and `examples/` and the files in `models/`
 are under the terms in LICENSE. See also MODEL_LICENSE.md.
 
 ## Upstream references (teacher)
@@ -28,9 +28,18 @@ are under the terms in LICENSE. See also MODEL_LICENSE.md.
 - VnCoreNLP (GPL-3.0, https://github.com/vncorenlp/VnCoreNLP) was used only
   as a comparison reference during early experiments. No VnCoreNLP code, jar,
   rules or model files are included in this repository or its releases.
+- UD Vietnamese-VTB (CC BY-SA 4.0), contributors Nguyễn Thị Lương, Hà Mỹ Linh,
+  Lê Hồng Phương and Nguyễn Thị Minh Huyền,
+  https://github.com/UniversalDependencies/UD_Vietnamese-VTB, a conversion of
+  the VLSP treebank (Nguyen et al., "Building a Large Syntactically-Annotated
+  Corpus of Vietnamese", LAW 2009). 1,350 sentences of its train part, with the
+  word boundaries of its annotators, are in the training data. The documents
+  up to v1.2.1 did not say so. Its test part was never used for training.
 - Training text: FineWeb-2 (ODC-By 1.0) and Vietnamese Wikipedia (CC BY-SA
-  4.0). Not redistributed.
-- Runtime: ONNX Runtime (MIT), NumPy (BSD). Not vendored.
+  4.0), and since v1.3.0 about 1,300 sentences written by Qwen3.5-9B
+  (Apache-2.0). Not redistributed.
+- Libraries inside of the programs, wheels and `.wasm` file: Rust crates under
+  the MIT, BSD, Zlib and Unicode licenses, listed in `rust/THIRD_PARTY.md`.
 
 ## What is not in this repository
 

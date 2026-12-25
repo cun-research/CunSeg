@@ -1,0 +1,14 @@
+[package]
+name = "cun-core"
+description = "Runs the CunCAPU and CunSeg ONNX files (dilated TCN, INT8 and FP32) without ONNX Runtime"
+version = "1.3.0"
+edition = "2021"
+license-file = "../../LICENSE"
+rust-version = "1.89"
+publish = false
+
+[dependencies]
+blake2 = { version = "0.10", default-features = false }
+sha2 = { version = "0.10", default-features = false }
+unicode-normalization = "0.1"
+unicode-properties = "0.1"

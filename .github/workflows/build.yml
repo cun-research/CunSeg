@@ -1,0 +1,67 @@
+# Programs and libraries of a release: Windows x64, Android ARM64, WebAssembly. Files of a run: "Artifacts" on its page.
+name: build
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      RUSTFLAGS: -C target-feature=+crt-static
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.10"
+      - run: cargo test --release --locked && cargo test --release --locked -p cun-core && cargo build --release --locked
+        working-directory: rust
+      - run: pip install build pytest && python -m build --wheel && pip install dist/*.whl && pytest tests
+      - name: Collect
+        run: |
+          out=cunseg-windows-x64
+          mkdir $out
+          cp rust/target/release/cunseg.{exe,dll} rust/target/release/cunseg.dll.lib rust/include/cunseg.h rust/THIRD_PARTY.md LICENSE NOTICE.md MODEL_LICENSE.md README.md $out
+          cp -r models $out/models
+          echo "học sinh học sinh học" | $out/cunseg.exe
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-x64
+          path: |
+            cunseg-windows-x64
+            dist/*.whl
+
+  android-and-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup target add aarch64-linux-android wasm32-unknown-unknown
+      - run: |
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang
+          cargo build --release --locked --target aarch64-linux-android
+        working-directory: rust
+        env:
+          RUSTFLAGS: -C link-arg=-Wl,-z,max-page-size=16384 # pages of 16 KB, Android 15
+      - run: cargo build --release --locked --lib --target wasm32-unknown-unknown
+        working-directory: rust
+        env:
+          RUSTFLAGS: -C target-feature=+simd128
+      - name: Collect
+        run: |
+          out=cunseg-android-arm64
+          mkdir $out
+          cp rust/target/aarch64-linux-android/release/{cunseg,libcunseg.so} rust/include/cunseg.h rust/THIRD_PARTY.md LICENSE NOTICE.md MODEL_LICENSE.md README.md $out
+          cp -r models $out/models
+          cp rust/target/wasm32-unknown-unknown/release/cunseg.wasm .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-arm64-and-web
+          path: |
+            cunseg-android-arm64
+            cunseg.wasm

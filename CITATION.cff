@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use CunSeg, also in a commercial product, please cite it as below."
 type: software
-title: "CunSeg: portable Vietnamese word segmentation"
-version: 1.2.0
+title: "CunSeg: Vietnamese word segmentation"
+version: 1.3.0
 authors:
   - family-names: "Nguyễn"
     given-names: "Trung Nhẫn"

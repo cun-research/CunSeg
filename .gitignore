@@ -6,6 +6,7 @@ __pycache__/
 build/
 dist/
 node_modules/
+rust/target/
 # The recommended production model in models/ IS tracked (small, ~2MB).
 examples/rust/target/
 examples/rust/Cargo.lock

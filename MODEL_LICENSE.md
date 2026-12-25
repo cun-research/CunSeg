@@ -30,13 +30,19 @@ published with them.
   weights depends on GPL-licensed components.
 - Training text: FineWeb-2 by Hugging Face (ODC-By 1.0),
   https://huggingface.co/datasets/HuggingFaceFW/fineweb-2, and Vietnamese
-  Wikipedia contributors (CC BY-SA 4.0). The text itself is not redistributed.
+  Wikipedia contributors (CC BY-SA 4.0). About 1,300 sentences were written by
+  a language model, Qwen3.5-9B (Apache-2.0). The text itself is not redistributed.
+- Human word boundaries: 1,350 training sentences of **UD Vietnamese-VTB**
+  (CC BY-SA 4.0), https://github.com/UniversalDependencies/UD_Vietnamese-VTB,
+  see NOTICE.md. The sentences are not redistributed.
 
 ## Changes made
 
 The weights are independently implemented student models (syllable embedding,
 character CNN with several kernel sizes, dilated TCN) trained on labels that
-the Apache-2.0 teacher produced locally. For a few words and for text with
+the Apache-2.0 teacher produced locally, and on a small part with the labels of
+human annotators (UD Vietnamese-VTB). For a few words and for text with
 unusual capitals, spelling or missing diacritics, the labels were corrected
-or carried over from the clean sentence. Parameter counts are in
+or carried over from the clean sentence. In about 52,000 rows, strings that can
+be one word or two (`bàn là`) have labels that follow from the words around them. Parameter counts are in
 `models/manifest.json`.
